@@ -158,6 +158,8 @@ From influential champion of [OKRs](https://en.wikipedia.org/wiki/Objectives_and
 
 ![](/images/content/image-books-climate.jpg)
 
+After publishing this article, we got many recommendations. Check out our follow-up article: [12 more books for people who want to work on hard problems](/articles/more-books-designers-hard-problems).
+
 ## Have suggestions for more books that we should include? {#have-suggestions-for-more-books}
 
 Please send us your recommendations to [contact@hardproblems.com](mailto:contact@hardproblems.com).
