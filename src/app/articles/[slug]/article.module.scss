@@ -257,6 +257,10 @@
       var(--font-sans);
     font-size: var(--font-size-md);
     font-weight: 400;
+    // A touch more air than the generic h3 (0.2rem) so the book title
+    // and author line reads as a label for the paragraph beneath it
+    // rather than sitting on top of it.
+    margin-bottom: 0.6rem;
   }
 
   p {
