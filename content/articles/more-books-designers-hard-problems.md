@@ -58,7 +58,7 @@ _These books make great gifts for people who are looking for inspiration._{.intr
 
 When we published our [first reading list](/articles/books-designers-hard-problems), our readers weren't quiet. People told us that we were missing books! So here is a second list of books for designers, PMs and technologists who want to apply themselves to the most challenging problems in the world today.
 
-Let us know on [LinkedIn](https://www.linkedin.com/company/hardproblems/) if we're missing your favorite book. We will add it to our next list!
+Let us know on [LinkedIn](https://lnkd.in/p/ewWDNAq5) if we're missing your favorite book. We will add it to our next list!
 
 ## Best for <span class="highlight-underline">public health</span> {#best-for-public-health}
 
@@ -154,4 +154,4 @@ I've already written quite a bit about why I think this book is good, so read [m
 
 ## Have suggestions for more books that we should include? {#have-suggestions-for-more-books}
 
-Please send us your recommendations to [contact@hardproblems.com](mailto:contact@hardproblems.com).
+Please add your recommendations to [this LinkedIn post](https://lnkd.in/p/ewWDNAq5).
