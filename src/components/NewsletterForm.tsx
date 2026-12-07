@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { Mail, X, Check, AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
+import FormHoneypot from './FormHoneypot';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -173,16 +174,11 @@ export default function NewsletterForm({
     <>
       <form className="newsletter-form" onSubmit={handleSubmit} noValidate>
         {/* Honeypot — hidden from real users, filled in by dumb bots. */}
-        <label className="newsletter-form-honeypot" aria-hidden="true">
-          Leave this field empty
-          <input
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-          />
-        </label>
+        <FormHoneypot
+          className="newsletter-form-honeypot"
+          value={honeypot}
+          onChange={setHoneypot}
+        />
 
         {!hideLabel && (
           <span className="newsletter-form-label">

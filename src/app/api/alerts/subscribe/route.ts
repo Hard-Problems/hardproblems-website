@@ -13,6 +13,7 @@ import {
   MAX_EMAIL_LENGTH,
   clientIp,
   isAllowedOrigin,
+  logSilentDrop,
   looksLikeBot,
   rateLimit,
   siteUrl,
@@ -38,7 +39,9 @@ export async function POST(request: Request) {
   }
 
   if (looksLikeBot(request)) {
-    // Silent 200 — no signal that the bot filter caught them.
+    // Silent 200 — no signal that the bot filter caught them, but
+    // logged so a person caught by it is not invisible.
+    logSilentDrop('alerts/subscribe', 'bot user-agent', request);
     return NextResponse.json({ ok: true });
   }
 
@@ -68,15 +71,12 @@ export async function POST(request: Request) {
 
   // Honeypot: real users leave `hp` blank; bots fill everything.
   if (typeof rec.hp === 'string' && rec.hp.trim()) {
+    logSilentDrop('alerts/subscribe', 'honeypot', request);
     return NextResponse.json({ ok: true });
   }
 
   const email = String(rec.email ?? '').trim();
-  if (
-    !email ||
-    email.length > MAX_EMAIL_LENGTH ||
-    !EMAIL_RE.test(email)
-  ) {
+  if (!email || email.length > MAX_EMAIL_LENGTH || !EMAIL_RE.test(email)) {
     return NextResponse.json(
       { ok: false, error: 'Please enter a valid email address.' },
       { status: 400 }

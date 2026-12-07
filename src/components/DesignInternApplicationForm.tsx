@@ -5,6 +5,7 @@ import { Check, Loader2 } from 'lucide-react';
 import formStyles from '../app/jobs/jobSubmit.module.scss';
 import styles from './DesignInternApplicationForm.module.scss';
 import { isValidUrl } from '../lib/validateUrl';
+import FormHoneypot from './FormHoneypot';
 
 // Inline job-application form embedded in
 // content/articles/design-intern.md via the
@@ -180,9 +181,8 @@ export default function DesignInternApplicationForm() {
       <div>
         <strong>Application received</strong>
         <p className={formStyles.sentBody}>
-          Thank you for applying for the design intern role. We
-          review applications as they come in and will be in touch
-          by email.
+          Thank you for applying for the design intern role. We review
+          applications as they come in and will be in touch by email.
         </p>
       </div>
     </div>
@@ -280,15 +280,14 @@ export default function DesignInternApplicationForm() {
             />
           </span>
           <span className={styles.fieldHint}>
-            If your portfolio is a file, please upload to the cloud
-            and share a link.
+            If your portfolio is a file, please upload to the cloud and share a
+            link.
           </span>
         </label>
 
         <label className={formStyles.labeledField}>
           <span className={formStyles.fieldLabel}>
-            Link to an example of your writing that you&rsquo;re proud
-            of
+            Link to an example of your writing that you&rsquo;re proud of
             <span className={styles.optionalHint}>
               (optional but preferred)
             </span>
@@ -327,8 +326,8 @@ export default function DesignInternApplicationForm() {
 
         <label className={formStyles.labeledField}>
           <span className={formStyles.fieldLabel}>
-            What project that you worked on are you most proud of?
-            Please explain why.
+            What project that you worked on are you most proud of? Please
+            explain why.
             <span className={styles.requiredMark} aria-label="required">
               *
             </span>
@@ -347,8 +346,7 @@ export default function DesignInternApplicationForm() {
 
         <label className={formStyles.labeledField}>
           <span className={formStyles.fieldLabel}>
-            What kind of role is your dream job in the future? Please
-            explain.
+            What kind of role is your dream job in the future? Please explain.
             <span className={styles.requiredMark} aria-label="required">
               *
             </span>
@@ -385,8 +383,7 @@ export default function DesignInternApplicationForm() {
             />
           </span>
           <span className={styles.fieldHint}>
-            If your CV is a file, please upload to the cloud and
-            share a link.
+            If your CV is a file, please upload to the cloud and share a link.
           </span>
         </label>
 
@@ -474,18 +471,13 @@ export default function DesignInternApplicationForm() {
             </label>
           </div>
           {availableSchedule === 'other' && (
-            <span
-              className={formStyles.field}
-              style={{ marginTop: '0.5rem' }}
-            >
+            <span className={formStyles.field} style={{ marginTop: '0.5rem' }}>
               <input
                 type="text"
                 required
                 placeholder="Tell us about your availability"
                 value={availableScheduleOther}
-                onChange={(e) =>
-                  setAvailableScheduleOther(e.target.value)
-                }
+                onChange={(e) => setAvailableScheduleOther(e.target.value)}
                 disabled={disabled}
                 className={formStyles.input}
                 aria-label="Describe your availability"
@@ -532,16 +524,11 @@ export default function DesignInternApplicationForm() {
         </fieldset>
 
         {/* Honeypot — hidden from real users, tempting to bots. */}
-        <label className={formStyles.honeypot} aria-hidden="true">
-          Company
-          <input
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-          />
-        </label>
+        <FormHoneypot
+          className={formStyles.honeypot}
+          value={honeypot}
+          onChange={setHoneypot}
+        />
 
         <button
           type="submit"

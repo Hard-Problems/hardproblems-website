@@ -125,7 +125,6 @@ export default function BookClaimForm({
   const [postcode, setPostcode] = useState('');
   const [country, setCountry] = useState('');
   const [note, setNote] = useState('');
-  const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState<string | null>(null);
   const topRef = useRef<HTMLDivElement | null>(null);
@@ -213,8 +212,7 @@ export default function BookClaimForm({
             postcode,
             country
           }),
-          note,
-          hp: honeypot
+          note
         })
       });
       const data = await res.json().catch(() => ({}));
@@ -247,17 +245,23 @@ export default function BookClaimForm({
       <div ref={topRef} className={styles.wrap} role="status">
         <h1 className="page-title">Thank you!</h1>
         <div className={styles.done}>
-          {/* Decorative: the text beside it already says the book is on
-              its way, so an alt would only repeat it. Sits before the
-              text because it floats: a float only pushes aside the
-              content that follows it. */}
-          <Image
-            className={styles.doneIllustration}
-            src="/images/illustration-delivery.svg"
-            alt=""
-            width={444}
-            height={444}
-          />
+          {/* Posted claims only — the illustration is a parcel being
+              handed over, which says the wrong thing to someone
+              collecting the book themselves.
+
+              Decorative: the text beside it already says the book is
+              on its way, so an alt would only repeat it. Sits before
+              the text because it floats: a float only pushes aside
+              the content that follows it. */}
+          {byPost && (
+            <Image
+              className={styles.doneIllustration}
+              src="/images/illustration-delivery.svg"
+              alt=""
+              width={444}
+              height={444}
+            />
+          )}
           {byPost ? (
             <>
               <p>
@@ -601,21 +605,13 @@ export default function BookClaimForm({
           </div>
         )}
 
-        <label className={formStyles.honeypot} aria-hidden="true">
-          Company
-          <input
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-          />
-        </label>
-
+        {/* Keyed off `byPost`, not off office pickup: until a delivery
+            method is chosen neither is true, and promising to delete an
+            address we have not asked for yet reads as a non-sequitur. */}
         <p className={styles.privacyNote}>
-          {delivery === 'office'
-            ? 'We use your details only to arrange your book, and delete them once you have it.'
-            : 'We use your address only to post your book, and delete it once the book has arrived.'}{' '}
+          {byPost
+            ? 'We use your address only to post your book, and delete it once the book has arrived.'
+            : 'We use your details only to get your book to you, and delete them once you have it.'}{' '}
           See our <Link href="/privacy">Privacy notice</Link>.
         </p>
 
@@ -636,7 +632,7 @@ export default function BookClaimForm({
               <span>Sending…</span>
             </>
           ) : (
-            <span>{delivery === 'office' ? 'Send' : 'Send my address'}</span>
+            <span>{byPost ? 'Send my address' : 'Send'}</span>
           )}
         </button>
         {error && (

@@ -3,12 +3,39 @@
 // signup flows behave consistently.
 
 import { SITE_URL } from '../siteUrl';
+import { logError } from '../posthog-server';
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const MAX_EMAIL_LENGTH = 254;
 
 const BOT_UA_RE =
   /^$|curl|wget|python-requests|scrapy|httpclient|bot|spider|crawler/i;
+
+// A submission we answer `ok` to without storing it. Lying to a script
+// is the point — it learns nothing and does not retry — but the same
+// answer given to a person throws their work away in silence, and that
+// is only acceptable if we can see it happening. On 2026-12-07 a
+// book-draw winner's postal address was lost this way: Chrome
+// autofilled the hidden "Company" honeypot along with the rest of his
+// address profile, and nothing anywhere recorded it.
+//
+// Every silent drop goes through here, so the count is visible in
+// PostHog. A steady trickle is bots. A jump is a form filling its own
+// honeypot again.
+export function logSilentDrop(
+  tag: string,
+  reason: 'bot user-agent' | 'honeypot',
+  request: Request
+): void {
+  logError(
+    `[${tag}] submission silently dropped: ${reason}`,
+    new Error(reason),
+    {
+      reason,
+      userAgent: request.headers.get('user-agent') ?? ''
+    }
+  );
+}
 
 export function looksLikeBot(request: Request): boolean {
   const ua = request.headers.get('user-agent') ?? '';

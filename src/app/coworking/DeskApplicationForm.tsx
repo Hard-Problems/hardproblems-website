@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { Check, Loader2, X } from 'lucide-react';
 import styles from '../jobs/jobSubmit.module.scss';
 import { isValidUrl } from '../../lib/validateUrl';
+import FormHoneypot from '../../components/FormHoneypot';
 
 type Status = 'idle' | 'submitting' | 'sent' | 'error';
 
@@ -117,8 +118,8 @@ export default function DeskApplicationForm() {
       <div>
         <strong>Thank you</strong>
         <p className={styles.sentBody}>
-          Thanks for applying for a desk at Hard Problems. We&rsquo;ll
-          review and be in touch by email as soon as we can.
+          Thanks for applying for a desk at Hard Problems. We&rsquo;ll review
+          and be in touch by email as soon as we can.
         </p>
       </div>
     </div>
@@ -155,9 +156,7 @@ export default function DeskApplicationForm() {
         </span>
       </label>
       <label className={styles.labeledField}>
-        <span className={styles.fieldLabel}>
-          LinkedIn or website URL
-        </span>
+        <span className={styles.fieldLabel}>LinkedIn or website URL</span>
         <span className={styles.field}>
           <input
             type="url"
@@ -236,16 +235,11 @@ export default function DeskApplicationForm() {
         </span>
       </label>
       {/* Honeypot — hidden from real users, tempting to bots. */}
-      <label className={styles.honeypot} aria-hidden="true">
-        Company
-        <input
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(e) => setHoneypot(e.target.value)}
-        />
-      </label>
+      <FormHoneypot
+        className={styles.honeypot}
+        value={honeypot}
+        onChange={setHoneypot}
+      />
       <button
         type="submit"
         className={styles.formSubmit}
@@ -312,9 +306,8 @@ export default function DeskApplicationForm() {
                   <div>
                     <strong id="desk-modal-title">Apply for a desk</strong>
                     <p className={styles.headerBody}>
-                      Tell us a bit about you and the hard problem you
-                      work on. We&rsquo;ll review and get back to you by
-                      email.
+                      Tell us a bit about you and the hard problem you work on.
+                      We&rsquo;ll review and get back to you by email.
                     </p>
                   </div>
                 </div>

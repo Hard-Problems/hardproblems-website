@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { Link as LinkIcon, Mail, Check, Loader2, X } from 'lucide-react';
 import styles from './jobSubmit.module.scss';
 import { isValidUrl } from '../../lib/validateUrl';
+import FormHoneypot from '../../components/FormHoneypot';
 
 type Status = 'idle' | 'submitting' | 'sent' | 'error';
 
@@ -98,9 +99,9 @@ export default function JobSubmitForm() {
       <div>
         <strong>Thank you</strong>
         <p className={styles.sentBody}>
-          Thank you for submitting this job. We will review and post it on
-          the job board soon if it fits our criteria. Please feel free to
-          submit more roles. Thanks.
+          Thank you for submitting this job. We will review and post it on the
+          job board soon if it fits our criteria. Please feel free to submit
+          more roles. Thanks.
         </p>
       </div>
     </div>
@@ -109,8 +110,8 @@ export default function JobSubmitForm() {
   const renderForm = (): ReactNode => (
     <>
       <p className={styles.hint}>
-        Paste the URL of the job listing (company&rsquo;s page, LinkedIn
-        post, etc).
+        Paste the URL of the job listing (company&rsquo;s page, LinkedIn post,
+        etc).
       </p>
       <form className={styles.form} onSubmit={onSubmit} noValidate>
         <label className={styles.field}>
@@ -152,16 +153,11 @@ export default function JobSubmitForm() {
           />
         </label>
         {/* Honeypot — hidden from real users, tempting to bots. */}
-        <label className={styles.honeypot} aria-hidden="true">
-          Company
-          <input
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-          />
-        </label>
+        <FormHoneypot
+          className={styles.honeypot}
+          value={honeypot}
+          onChange={setHoneypot}
+        />
         <button
           type="submit"
           className={styles.formSubmit}
@@ -233,8 +229,8 @@ export default function JobSubmitForm() {
                   <div>
                     <strong id="submit-modal-title">Submit a job</strong>
                     <p className={styles.headerBody}>
-                      Know a role that fits our mission? Send us the URL
-                      and we&rsquo;ll review it for the board.
+                      Know a role that fits our mission? Send us the URL and
+                      we&rsquo;ll review it for the board.
                     </p>
                   </div>
                 </div>
