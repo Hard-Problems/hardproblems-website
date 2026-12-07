@@ -1,0 +1,415 @@
+// The winners' claim form at /giveaway/<code>. Builds on the shared
+// field / button styles in jobs/jobSubmit.module.scss, and follows the
+// research screening form's section / privacy-note / done-screen
+// conventions so the two hidden forms feel like one family.
+
+.wrap {
+  padding-bottom: 3rem;
+}
+
+.intro p {
+  font-size: var(--font-size-base);
+  line-height: 1.55;
+  margin: 0 0 0.75rem 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.5rem 1.25rem;
+  background: var(--color-pale-green);
+  border-radius: 12px;
+}
+
+.sectionTitle {
+  font-family: var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
+  font-size: var(--font-size-xl);
+  font-weight: 400;
+  color: var(--color-dark-green);
+  line-height: 1.2;
+  margin: 0;
+}
+
+// --- Book selector -------------------------------------------------
+//
+// Two radio cards side by side. The <input> itself is visually hidden
+// but still focusable, so the keyboard path is the native one: arrow
+// keys move between the two, space selects. The visible tick lives in
+// .bookCheck and is driven by the input's state.
+
+.bookPicker {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.bookGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+// One option: the white card, with its link sitting underneath it.
+.bookOption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+// Three columns: the tick in the top-left corner, the text, and the
+// cover floated out to the right.
+.bookCard {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 96px;
+  column-gap: 0.85rem;
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+  // The grid stretches both options to the taller one; the card takes
+  // that slack so the two cards match and the two links beneath them
+  // sit on the same line, however long the descriptions are.
+  flex: 1;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid var(--color-light-green);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+}
+
+.bookCard:hover {
+  border-color: var(--color-mid-green);
+  transform: translateY(-1px);
+}
+
+// Focus lives on the hidden radio, so lift the ring onto the card.
+.bookCard:focus-within {
+  border-color: var(--color-mid-green);
+  box-shadow: 0 0 0 3px rgba(47, 139, 83, 0.25);
+}
+
+.bookCardChosen,
+.bookCardChosen:hover {
+  border-color: var(--color-dark-green);
+  box-shadow: 0 2px 12px rgba(35, 83, 55, 0.18);
+}
+
+// Hidden, not removed: `display: none` would take it out of the tab
+// order and break the arrow-key group.
+.bookRadio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bookCover {
+  width: 96px;
+  height: auto;
+  display: block;
+  border-radius: 1px 3px 3px 1px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.15),
+    0 2px 6px rgba(35, 83, 55, 0.18);
+}
+
+.bookBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+// Empty circle until chosen, then a filled tick. Sits in the card's
+// first column, top-aligned with the cover beside it.
+.bookCheck {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid var(--color-light-green);
+  border-radius: 50%;
+  background: #fff;
+  color: transparent;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.bookCardChosen .bookCheck {
+  background: var(--color-dark-green);
+  border-color: var(--color-dark-green);
+  color: #fff;
+}
+
+.bookTitle {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-dark-green);
+}
+
+.bookAuthor {
+  margin: 0.2rem 0 0 0;
+  font-size: var(--font-size-xs);
+  line-height: 1.3;
+  color: var(--color-text);
+  opacity: 0.7;
+}
+
+.bookDescription {
+  margin: 0.5rem 0 0 0;
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+// Inline rather than inline-flex: as a flex container the icon is a
+// sibling of the whole text, so a label that wraps leaves the icon
+// stranded on the far right of the first line. Inline keeps it on the
+// heels of the last word wherever that lands.
+.bookLink {
+  display: inline;
+  align-self: flex-start;
+  margin: 0.7rem 0 0 1rem;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--color-dark-green);
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 83, 55, 0.35);
+  text-underline-offset: 2px;
+}
+
+.bookLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.bookLink svg {
+  display: inline-block;
+  margin-left: 0.3rem;
+  vertical-align: -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookCard,
+  .bookCheck {
+    transition: none;
+  }
+
+  .bookCard:hover {
+    transform: none;
+  }
+}
+
+// One column below the site's mobile breakpoint, where two cards would
+// squeeze the cover and the description against each other.
+@media only screen and (max-width: 740px) {
+  .bookGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// On a phone the cover and the text cannot share a line: 96px of cover
+// leaves the description about twenty characters wide. Stack them, and
+// let the cover be a little larger now that it has the room.
+@media only screen and (max-width: 480px) {
+  .bookCard {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.9rem;
+    text-align: center;
+  }
+
+  // Centred content leaves no column to sit in; pin it to the corner.
+  .bookCheck {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+  }
+
+  // Stacked, the cover belongs above the text it illustrates — it only
+  // sits last in the DOM so that it floats right on a wider screen.
+  .bookCover {
+    order: -1;
+  }
+
+  .bookCover {
+    width: 120px;
+  }
+
+  .bookBody {
+    align-items: center;
+  }
+
+  .bookLink {
+    align-self: center;
+    margin-left: 0;
+  }
+}
+
+// --- Address fields ------------------------------------------------
+
+// Matches .form's gap in jobSubmit.module.scss, so this form keeps the
+// same rhythm between fields as the modals that share its field styles.
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fieldHint {
+  margin: 0.1rem 0 0.25rem 0;
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+  opacity: 0.7;
+}
+
+.selectField select {
+  cursor: pointer;
+}
+
+// Dialling code and number share one pill, divided by a hairline so it
+// reads as one field rather than two boxes jammed together.
+.phoneField {
+  gap: 0;
+}
+
+.dialCode {
+  flex: 0 0 auto;
+  // Wide enough for the longest code in the list (+1869) plus room to
+  // type, without leaving a gap before the divider.
+  width: 3.6rem;
+  padding: 0.4rem 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.phoneDivider {
+  flex: 0 0 auto;
+  align-self: stretch;
+  width: 1px;
+  margin: 0.3rem 0.6rem 0.3rem 0;
+  background: #84d9a6;
+}
+
+// The shared .field pill centres its child; a textarea needs to fill
+// the pill and sit on its own line instead.
+.textarea {
+  align-self: stretch;
+  padding: 0.4rem 0;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.optionalHint {
+  font-weight: 400;
+  opacity: 0.7;
+  margin-left: 0.35em;
+}
+
+.requiredMark {
+  color: var(--color-error);
+  font-weight: 400;
+  margin-left: 0.25em;
+}
+
+.privacyNote {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  opacity: 0.8;
+}
+
+.submit {
+  align-self: flex-start;
+  padding: 12px 28px;
+  font-size: var(--font-size-base);
+}
+
+// Finished screen, matching the research form's: body text under the
+// page title, with a small sans subheading for what happens next.
+.done {
+  margin-top: 1.5rem;
+}
+
+// The illustration floats, so it is out of flow and cannot hold the
+// box open on its own; without this the green page edge would cut
+// across it whenever it is taller than the text beside it.
+.done::after {
+  content: '';
+  display: block;
+  clear: both;
+}
+
+.done p {
+  margin: 0 0 0.75rem 0;
+  font-size: var(--font-size-base);
+  line-height: 1.55;
+}
+
+// Square illustration beside the thank-you text, floated right so the
+// paragraphs wrap around it. Sized in percent so the text keeps a
+// readable measure however wide the page gets. The negative top margin
+// lifts it alongside the "Thank you!" title: the title is a block
+// before it, so it cannot wrap around the float, but it is short and
+// left-aligned and the two never meet.
+.doneIllustration {
+  float: right;
+  width: 56%;
+  max-width: 400px;
+  height: auto;
+  margin: -5.5rem 0 1rem 2rem;
+  shape-outside: margin-box;
+}
+
+// Too narrow for two columns: a 56% float would leave the text barely
+// half the line. Drop it below the text and centre it. The column is a
+// flex container purely so `order` can send the image to the end — it
+// sits first in the DOM for the float above.
+@media only screen and (max-width: 700px) {
+  .done {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .doneIllustration {
+    order: 1;
+    float: none;
+    width: 320px;
+    max-width: 100%;
+    margin: 2rem auto 0;
+  }
+}
+
+.doneHeading {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-dark-green);
+  margin: 2rem 0 0.5rem 0;
+}

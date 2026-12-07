@@ -44,9 +44,18 @@ yarn-error.log*
 # Survey data exports (scripts/survey-export.ts). Responses include
 # free text and must never be committed.
 /survey-exports/
-# Analysis results (derived from responses) and the Python venv.
-/analysis/output/
-/analysis/.venv/
+# Analysis working directories. Everything under /analysis/ is ignored
+# by default — each survey run drops a dated folder there holding a
+# venv, intermediate data and a report derived from the responses
+# (december-2026 alone is 298 MB / 9.7k files), and those must never be
+# committed. The checked-in scripts are listed back in below; a NEW
+# script here needs its own `!` line, which is the point: nothing in
+# this directory gets committed by accident.
+/analysis/*
+!/analysis/README.md
+!/analysis/compare.py
+!/analysis/R/
+!/analysis/python/
 
 # Editor swap/backup files. A Vim swap file of .env.local was committed
 # once (June 2026) and is still in the repo's history — `.env*` above

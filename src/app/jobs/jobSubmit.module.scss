@@ -194,10 +194,13 @@
   font-weight: 600;
   color: var(--color-dark-green);
   letter-spacing: 0.01em;
-  // Extra breathing room above each label so successive fields don't
-  // feel cramped. Stacks with .form's own gap (0.5rem) → ~1rem total
+  // Breathing room above each label so successive fields don't feel
+  // cramped. Stacks with .form's own gap (0.5rem) → 1.5rem total
   // between the previous field's input and the next field's label.
-  margin-top: 0.5rem;
+  // Shared by every labelled form on the site — the coworking and
+  // podcast modals, the design-intern application and the book-draw
+  // claim form — so this is the one place to tune that rhythm.
+  margin-top: 1rem;
 }
 
 .fieldIcon {
