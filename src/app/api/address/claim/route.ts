@@ -21,12 +21,12 @@ import {
   MAX_PHONE,
   bookTitle,
   isValidAccessCode
-} from '../../../../lib/giveaway';
+} from '../../../../lib/address';
 
-// POST /api/giveaway/claim
+// POST /api/address/claim
 //
 // Stores a survey book-draw winner's choice and mailing address from
-// /giveaway/<code> in `book_giveaway_claims` (Supabase) and pings the
+// /address/<code> in `book_giveaway_claims` (Supabase) and pings the
 // private forms channel in Slack. Same origin / bot / rate-limit stack
 // as the other public form routes, plus the page's own access code:
 // without it this route is a 404, so the form cannot be submitted by
@@ -147,7 +147,7 @@ export async function POST(request: Request) {
     // No address, name or email in the log line — this route's whole
     // payload is personal data, and logs are the one place it has no
     // reason to be. `book` and `country` are enough to find the run.
-    logError('[giveaway/claim] db insert failed', err, { book, country });
+    logError('[address/claim] db insert failed', err, { book, country });
     return NextResponse.json(
       {
         ok: false,
@@ -174,7 +174,7 @@ export async function POST(request: Request) {
     if (note) lines.push(`*Notes:* ${note}`);
     await postToSlackForms({ text: lines.join('\n'), unfurl_links: false });
   } catch (err) {
-    logError('[giveaway/claim] slack post failed', err, { book, country });
+    logError('[address/claim] slack post failed', err, { book, country });
   }
 
   return NextResponse.json({ ok: true });
