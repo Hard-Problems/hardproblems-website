@@ -1,18 +1,22 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { COUNTRY_NAMES } from '../../../lib/countries';
-import { GIVEAWAY_BOOKS, isValidAccessCode } from '../../../lib/giveaway';
+import { GIVEAWAY_BOOKS, isValidAccessCode } from '../../../lib/address';
 import ClaimForm from './ClaimForm';
 
 // Where the winners of the survey book draw send us a mailing address.
 //
 // Hidden: not linked anywhere, left out of the sitemap, and noindex so
 // search engines drop it even if the link leaks. The address itself is
-// the lock — /giveaway/<code> renders only for the code in
-// GIVEAWAY_ACCESS_CODE, and every other /giveaway/* URL 404s, which is
+// the lock — /address/<code> renders only for the code in
+// ADDRESS_ACCESS_CODE, and every other /address/* URL 404s, which is
 // what a path that was never there looks like too.
 //
-// /giveaway with no code has no page of its own, so it 404s as well.
+// /address with no code has no page of its own, so it 404s as well.
+//
+// The path says "address" rather than "giveaway" on purpose: the URL
+// goes out by email to every winner, and giveaway/prize/free wording
+// in a link is what spam filters are built to catch. Keep it dull.
 
 type Params = { params: Promise<{ code: string }> };
 

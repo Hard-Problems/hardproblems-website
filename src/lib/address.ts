@@ -1,20 +1,20 @@
 // The book giveaway for the winners of the annual survey draw.
 //
 // A hidden page: not linked anywhere, left out of the sitemap, marked
-// noindex, and reachable only at /giveaway/<code>. Winners are sent the
+// noindex, and reachable only at /address/<code>. Winners are sent the
 // full URL directly; anyone without it gets a 404, indistinguishable
 // from a path that was never there.
 //
-// SERVER ONLY. The code lives in the GIVEAWAY_ACCESS_CODE environment
+// SERVER ONLY. The code lives in the ADDRESS_ACCESS_CODE environment
 // variable — deliberately not NEXT_PUBLIC_, so it is never in the
 // JavaScript sent to browsers, and never in this repository, which is
 // public. Unset, or shorter than MIN_CODE_LENGTH, the page is simply
-// off and every /giveaway/* URL 404s.
+// off and every /address/* URL 404s.
 //
 // Generate a code with:
 //   node -e "console.log(require('crypto').randomBytes(16).toString('base64url'))"
 //
-// Both the page and /api/giveaway/claim check the same code, so the
+// Both the page and /api/address/claim check the same code, so the
 // form cannot be submitted by anyone who never had the URL.
 
 import { timingSafeEqual } from 'crypto';
@@ -23,7 +23,7 @@ import { timingSafeEqual } from 'crypto';
 const MIN_CODE_LENGTH = 12;
 
 export function isValidAccessCode(code: unknown): boolean {
-  const expected = process.env.GIVEAWAY_ACCESS_CODE ?? '';
+  const expected = process.env.ADDRESS_ACCESS_CODE ?? '';
   if (expected.length < MIN_CODE_LENGTH) return false;
   if (typeof code !== 'string') return false;
   const a = Buffer.from(code);
@@ -96,7 +96,7 @@ export const MAX_NOTE = 1000;
 // for all three and requires none of them — the safe shape for a
 // country whose conventions we have not checked.
 //
-// The form and /api/giveaway/claim both read this, so what the page
+// The form and /api/address/claim both read this, so what the page
 // asks for and what the server insists on cannot drift apart.
 
 export type AddressFieldSpec = { label: string; required: boolean };

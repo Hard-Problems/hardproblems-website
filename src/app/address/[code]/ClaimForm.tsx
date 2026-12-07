@@ -14,10 +14,10 @@ import {
   MAX_NOTE,
   MAX_PHONE,
   type GiveawayBook
-} from '../../../lib/giveaway';
+} from '../../../lib/address';
 
 // The winner's claim form. Client-side checks catch obvious slips;
-// /api/giveaway/claim re-checks everything, including the access code,
+// /api/address/claim re-checks everything, including the access code,
 // and is the only authority.
 
 type Status = 'idle' | 'submitting' | 'sent' | 'error';
@@ -171,7 +171,7 @@ export default function ClaimForm({
 
     setStatus('submitting');
     try {
-      const res = await fetch('/api/giveaway/claim', {
+      const res = await fetch('/api/address/claim', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
