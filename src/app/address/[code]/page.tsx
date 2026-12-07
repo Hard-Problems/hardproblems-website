@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { COUNTRY_NAMES } from '../../../lib/countries';
 import { GIVEAWAY_BOOKS, isValidAccessCode } from '../../../lib/address';
-import ClaimForm from './ClaimForm';
+import BookClaimForm from '../../../components/BookClaimForm';
 
 // Where the winners of the survey book draw send us a mailing address.
 //
@@ -39,10 +39,19 @@ export default async function Page({ params }: Params) {
     // `ph-no-capture` keeps PostHog autocapture from recording what is
     // typed into the form — this page collects postal addresses.
     <section className="page-narrow ph-no-capture">
-      <ClaimForm
+      <BookClaimForm
         accessCode={code}
         books={GIVEAWAY_BOOKS}
         countries={[...COUNTRY_NAMES]}
+        endpoint="/api/address/claim"
+        heading="You won a book!"
+        intro={
+          <p>
+            You&rsquo;re one of the winners of the Hard Problems survey book
+            draw. Congratulations &mdash; and thank you for taking the survey.
+            Pick the book you&rsquo;d like and tell us where to send it.
+          </p>
+        }
       />
     </section>
   );

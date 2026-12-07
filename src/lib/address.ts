@@ -22,8 +22,13 @@ import { timingSafeEqual } from 'crypto';
 // Long enough that it cannot be guessed against the rate limit.
 const MIN_CODE_LENGTH = 12;
 
-export function isValidAccessCode(code: unknown): boolean {
-  const expected = process.env.ADDRESS_ACCESS_CODE ?? '';
+// `envVar` names the variable holding the code, so each hidden address
+// page has its own: the research page uses RESEARCH_ADDRESS_ACCESS_CODE.
+export function isValidAccessCode(
+  code: unknown,
+  envVar: string = 'ADDRESS_ACCESS_CODE'
+): boolean {
+  const expected = process.env[envVar] ?? '';
   if (expected.length < MIN_CODE_LENGTH) return false;
   if (typeof code !== 'string') return false;
   const a = Buffer.from(code);
@@ -62,17 +67,15 @@ export const GIVEAWAY_BOOKS = [
   }
 ] as const;
 
-export type GiveawayBook = (typeof GIVEAWAY_BOOKS)[number];
-export type GiveawayBookId = GiveawayBook['id'];
-
-export const GIVEAWAY_BOOK_IDS: readonly string[] = GIVEAWAY_BOOKS.map(
-  (b) => b.id
-);
-
-/** The stored, human-readable title for a posted book id. */
-export function bookTitle(id: string): string | null {
-  return GIVEAWAY_BOOKS.find((b) => b.id === id)?.title ?? null;
-}
+/** A book offered on a claim form (/address or /research/address). */
+export type ClaimBook = {
+  readonly id: string;
+  readonly title: string;
+  readonly author: string;
+  readonly cover: string;
+  readonly url: string;
+  readonly description: string;
+};
 
 // Field limits. The page and the API route share them so the client
 // stops an over-long value before it is sent, and the server still
