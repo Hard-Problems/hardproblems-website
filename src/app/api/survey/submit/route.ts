@@ -3,6 +3,7 @@ import { randomUUID } from 'crypto';
 import {
   clientIp,
   isAllowedOrigin,
+  logSilentDrop,
   looksLikeBot,
   rateLimit
 } from '../../../../lib/alerts/http';
@@ -77,6 +78,7 @@ export async function POST(request: Request) {
   // Silently accepted and dropped: telling a bot it was detected only
   // helps it try again differently.
   if (looksLikeBot(request)) {
+    logSilentDrop('survey/submit', 'bot user-agent', request);
     return NextResponse.json({ ok: true, token: '' });
   }
 
@@ -116,6 +118,7 @@ export async function POST(request: Request) {
   // The honeypot again, this time from the JSON body — the header check
   // above only sees request shape.
   if (typeof payload.hp === 'string' && payload.hp.trim() !== '') {
+    logSilentDrop('survey/submit', 'honeypot', request);
     return NextResponse.json({ ok: true, token: '' });
   }
 

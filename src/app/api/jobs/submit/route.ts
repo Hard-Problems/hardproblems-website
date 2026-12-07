@@ -4,6 +4,7 @@ import {
   MAX_EMAIL_LENGTH,
   clientIp,
   isAllowedOrigin,
+  logSilentDrop,
   looksLikeBot,
   rateLimit
 } from '../../../../lib/alerts/http';
@@ -31,7 +32,9 @@ export async function POST(request: Request) {
   }
 
   if (looksLikeBot(request)) {
-    // Silent 200 — no signal that the bot filter caught them.
+    // Silent 200 — no signal that the bot filter caught them, but
+    // logged so a person caught by it is not invisible.
+    logSilentDrop('jobs/submit', 'bot user-agent', request);
     return NextResponse.json({ ok: true });
   }
 
@@ -58,10 +61,13 @@ export async function POST(request: Request) {
 
   // Honeypot: real users leave `hp` blank.
   if (typeof rec.hp === 'string' && rec.hp.trim()) {
+    logSilentDrop('jobs/submit', 'honeypot', request);
     return NextResponse.json({ ok: true });
   }
 
-  const url = String(rec.url ?? '').trim().slice(0, MAX_URL);
+  const url = String(rec.url ?? '')
+    .trim()
+    .slice(0, MAX_URL);
   const urlCheck = validateAndNormalizeUrl(url);
   if (!urlCheck.ok) {
     return NextResponse.json(
@@ -75,11 +81,7 @@ export async function POST(request: Request) {
   const normalizedUrl = urlCheck.url;
 
   const email = String(rec.email ?? '').trim();
-  if (
-    !email ||
-    email.length > MAX_EMAIL_LENGTH ||
-    !EMAIL_RE.test(email)
-  ) {
+  if (!email || email.length > MAX_EMAIL_LENGTH || !EMAIL_RE.test(email)) {
     return NextResponse.json(
       { ok: false, error: 'Please enter a valid email address.' },
       { status: 400 }
@@ -97,7 +99,10 @@ export async function POST(request: Request) {
       email
     });
     return NextResponse.json(
-      { ok: false, error: "We couldn't submit that right now. Please try again." },
+      {
+        ok: false,
+        error: "We couldn't submit that right now. Please try again."
+      },
       { status: 502 }
     );
   }

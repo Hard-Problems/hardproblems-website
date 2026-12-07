@@ -4,6 +4,7 @@ import {
   MAX_EMAIL_LENGTH,
   clientIp,
   isAllowedOrigin,
+  logSilentDrop,
   looksLikeBot,
   rateLimit
 } from '../../../../lib/alerts/http';
@@ -54,6 +55,7 @@ export async function POST(request: Request) {
     );
   }
   if (looksLikeBot(request)) {
+    logSilentDrop('design-intern/apply', 'bot user-agent', request);
     return NextResponse.json({ ok: true });
   }
 
@@ -79,6 +81,7 @@ export async function POST(request: Request) {
 
   // Honeypot — real users leave `hp` blank.
   if (typeof rec.hp === 'string' && rec.hp.trim()) {
+    logSilentDrop('design-intern/apply', 'honeypot', request);
     return NextResponse.json({ ok: true });
   }
 
@@ -105,11 +108,7 @@ export async function POST(request: Request) {
       { status: 400 }
     );
   }
-  if (
-    !email ||
-    email.length > MAX_EMAIL_LENGTH ||
-    !EMAIL_RE.test(email)
-  ) {
+  if (!email || email.length > MAX_EMAIL_LENGTH || !EMAIL_RE.test(email)) {
     return NextResponse.json(
       { ok: false, error: 'Please enter a valid email address.' },
       { status: 400 }
@@ -182,8 +181,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        error:
-          'Please confirm whether you have the right to work in the UK.'
+        error: 'Please confirm whether you have the right to work in the UK.'
       },
       { status: 400 }
     );
@@ -256,8 +254,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        error:
-          "We couldn't save your application right now. Please try again."
+        error: "We couldn't save your application right now. Please try again."
       },
       { status: 502 }
     );

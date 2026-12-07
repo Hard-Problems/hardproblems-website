@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import {
   clientIp,
   isAllowedOrigin,
+  logSilentDrop,
   looksLikeBot,
   rateLimit
 } from '../../../../lib/alerts/http';
@@ -50,7 +51,10 @@ function invalid(status = 400) {
 
 export async function POST(request: Request) {
   if (!isAllowedOrigin(request)) return invalid(403);
-  if (looksLikeBot(request)) return NextResponse.json({ ok: true });
+  if (looksLikeBot(request)) {
+    logSilentDrop('survey/bonus', 'bot user-agent', request);
+    return NextResponse.json({ ok: true });
+  }
 
   const ip = clientIp(request);
   const upstashOk = await isAllowedByRateLimit(

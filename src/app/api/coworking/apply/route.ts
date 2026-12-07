@@ -4,6 +4,7 @@ import {
   MAX_EMAIL_LENGTH,
   clientIp,
   isAllowedOrigin,
+  logSilentDrop,
   looksLikeBot,
   rateLimit
 } from '../../../../lib/alerts/http';
@@ -48,6 +49,7 @@ export async function POST(request: Request) {
     );
   }
   if (looksLikeBot(request)) {
+    logSilentDrop('coworking/apply', 'bot user-agent', request);
     return NextResponse.json({ ok: true });
   }
 
@@ -73,6 +75,7 @@ export async function POST(request: Request) {
 
   // Honeypot — real users leave `hp` blank.
   if (typeof rec.hp === 'string' && rec.hp.trim()) {
+    logSilentDrop('coworking/apply', 'honeypot', request);
     return NextResponse.json({ ok: true });
   }
 
@@ -109,7 +112,10 @@ export async function POST(request: Request) {
   const normalizedProfileUrl = profileUrlCheck.url;
   if (!DESK_TYPES.includes(deskType)) {
     return NextResponse.json(
-      { ok: false, error: 'Please choose the type of desk you are applying for.' },
+      {
+        ok: false,
+        error: 'Please choose the type of desk you are applying for.'
+      },
       { status: 400 }
     );
   }
@@ -124,16 +130,18 @@ export async function POST(request: Request) {
   // cost us the applicant's data. Slack failure only triggers a warn
   // log, not a 5xx.
   try {
-    const { error } = await alertsDb().from('desk_applications').insert({
-      email,
-      full_name: fullName,
-      profile_url: normalizedProfileUrl,
-      desk_type: deskType,
-      hard_problem: hardProblem,
-      organization: organization || null,
-      note: note || null,
-      source: 'website'
-    });
+    const { error } = await alertsDb()
+      .from('desk_applications')
+      .insert({
+        email,
+        full_name: fullName,
+        profile_url: normalizedProfileUrl,
+        desk_type: deskType,
+        hard_problem: hardProblem,
+        organization: organization || null,
+        note: note || null,
+        source: 'website'
+      });
     if (error) throw new Error(error.message);
   } catch (err) {
     logError('[coworking/apply] db insert failed', err, {

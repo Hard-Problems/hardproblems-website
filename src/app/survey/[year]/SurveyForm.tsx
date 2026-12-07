@@ -90,6 +90,9 @@ import type { SurveyUi } from '../../../lib/survey/i18n/types';
 import NewsletterForm from '../../../components/NewsletterForm';
 import styles from './page.module.scss';
 import { SHARE_ICON_PATHS } from './shareIcons';
+// NO_AUTOFILL lives with the honeypot it was written for: the
+// reasoning, and what happens when a form loses it, is in that file.
+import FormHoneypot, { NO_AUTOFILL } from '../../../components/FormHoneypot';
 
 // 'bonus' is the optional bonus round, after the answers are sent.
 type Phase = 'start' | 'questions' | 'sending' | 'bonus' | 'done';
@@ -101,18 +104,6 @@ type Saved = {
   /** When the first question was shown (ms since epoch), for the whole-survey time. */
   startedAt?: number;
 };
-
-// Keeps password managers off the survey's text fields. 1Password,
-// LastPass and Bitwarden all ignore autocomplete="off" and decide for
-// themselves, so each needs its own opt-out. It matters most on the
-// honeypot: a manager that filled it in would get the whole response
-// silently discarded as spam.
-const NO_AUTOFILL = {
-  autoComplete: 'off',
-  'data-1p-ignore': true,
-  'data-lpignore': 'true',
-  'data-bwignore': true
-} as const;
 
 function storageKey(year: number) {
   return `hp-survey-${year}`;
@@ -1238,18 +1229,11 @@ function SurveyFormInner({
         </div>
 
         {/* Honeypot — visually hidden, never announced, never tabbable. */}
-        <div className={styles.honeypot} aria-hidden="true">
-          <label htmlFor="hp-field">Leave this field empty</label>
-          <input
-            id="hp-field"
-            type="text"
-            name="hp"
-            tabIndex={-1}
-            {...NO_AUTOFILL}
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-          />
-        </div>
+        <FormHoneypot
+          className={styles.honeypot}
+          value={honeypot}
+          onChange={setHoneypot}
+        />
 
         {submitError && (
           <p className={styles.errorSummary} role="alert">

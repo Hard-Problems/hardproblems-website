@@ -7,6 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import { Mail, Check, Loader2, X, MailPlus, BadgeInfo } from 'lucide-react';
 import { filtersSummary, serializeFilters } from '../../lib/alerts/filters';
 import styles from './jobAlerts.module.scss';
+import FormHoneypot from '../../components/FormHoneypot';
 
 type Status = 'idle' | 'submitting' | 'sent' | 'error';
 
@@ -101,8 +102,8 @@ export default function JobAlertsForm() {
       <div>
         <strong>Check your inbox</strong>
         <p className={styles.sentBody}>
-          We sent a confirmation link to <em>{email}</em>. Click it to
-          activate your daily job alerts.
+          We sent a confirmation link to <em>{email}</em>. Click it to activate
+          your daily job alerts.
         </p>
       </div>
     </div>
@@ -169,16 +170,11 @@ export default function JobAlertsForm() {
           </button>
         </label>
         {/* Honeypot — hidden from real users, tempting to bots. */}
-        <label className={styles.honeypot} aria-hidden="true">
-          Company
-          <input
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-          />
-        </label>
+        <FormHoneypot
+          className={styles.honeypot}
+          value={honeypot}
+          onChange={setHoneypot}
+        />
       </form>
       {error && <p className={styles.error}>{error}</p>}
       <p className={styles.terms}>

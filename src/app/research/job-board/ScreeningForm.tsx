@@ -20,6 +20,7 @@ import {
   type SessionDate,
   type TimeZoneOption
 } from '../../../lib/research/screening';
+import FormHoneypot from '../../../components/FormHoneypot';
 
 // The participant screening form. Client-side checks catch obvious
 // slips; /api/research/screening re-checks everything and is the only
@@ -622,16 +623,11 @@ export default function ScreeningForm({
           </div>
         )}
 
-        <label className={formStyles.honeypot} aria-hidden="true">
-          Company
-          <input
-            type="text"
-            tabIndex={-1}
-            autoComplete="off"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-          />
-        </label>
+        <FormHoneypot
+          className={formStyles.honeypot}
+          value={honeypot}
+          onChange={setHoneypot}
+        />
 
         <p className={styles.privacyNote}>
           We&rsquo;ll only use your details for this research. See our{' '}

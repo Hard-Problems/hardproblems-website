@@ -4,6 +4,7 @@ import {
   MAX_EMAIL_LENGTH,
   clientIp,
   isAllowedOrigin,
+  logSilentDrop,
   looksLikeBot,
   rateLimit
 } from '../../../../lib/alerts/http';
@@ -39,6 +40,7 @@ export async function POST(request: Request) {
     );
   }
   if (looksLikeBot(request)) {
+    logSilentDrop('podcast/suggest', 'bot user-agent', request);
     return NextResponse.json({ ok: true });
   }
 
@@ -63,6 +65,7 @@ export async function POST(request: Request) {
   const rec = (body ?? {}) as Record<string, unknown>;
 
   if (typeof rec.hp === 'string' && rec.hp.trim()) {
+    logSilentDrop('podcast/suggest', 'honeypot', request);
     return NextResponse.json({ ok: true });
   }
 
@@ -102,7 +105,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         ok: false,
-        error: "Please add a valid LinkedIn or website URL for the guest."
+        error: 'Please add a valid LinkedIn or website URL for the guest.'
       },
       { status: 400 }
     );

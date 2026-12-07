@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { Check, Loader2, X } from 'lucide-react';
 import styles from '../jobs/jobSubmit.module.scss';
 import { isValidUrl } from '../../lib/validateUrl';
+import FormHoneypot from '../../components/FormHoneypot';
 
 type Status = 'idle' | 'submitting' | 'sent' | 'error';
 
@@ -58,7 +59,9 @@ export default function PodcastGuestForm() {
     if (status === 'submitting') return;
     setError(null);
     if (!isValidUrl(guestProfileUrl)) {
-      setError("Please enter a valid URL for the guest, like https://linkedin.com/in/them");
+      setError(
+        'Please enter a valid URL for the guest, like https://linkedin.com/in/them'
+      );
       setStatus('error');
       return;
     }
@@ -100,8 +103,8 @@ export default function PodcastGuestForm() {
       <div>
         <strong>Thank you</strong>
         <p className={styles.sentBody}>
-          Thanks for suggesting a guest. We read every suggestion and
-          reach out when we&rsquo;re ready to schedule interviews.
+          Thanks for suggesting a guest. We read every suggestion and reach out
+          when we&rsquo;re ready to schedule interviews.
         </p>
       </div>
     </div>
@@ -137,9 +140,7 @@ export default function PodcastGuestForm() {
         </span>
       </label>
       <label className={styles.labeledField}>
-        <span className={styles.fieldLabel}>
-          Podcast guest&rsquo;s name
-        </span>
+        <span className={styles.fieldLabel}>Podcast guest&rsquo;s name</span>
         <span className={styles.field}>
           <input
             type="text"
@@ -182,16 +183,11 @@ export default function PodcastGuestForm() {
           />
         </span>
       </label>
-      <label className={styles.honeypot} aria-hidden="true">
-        Company
-        <input
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={honeypot}
-          onChange={(e) => setHoneypot(e.target.value)}
-        />
-      </label>
+      <FormHoneypot
+        className={styles.honeypot}
+        value={honeypot}
+        onChange={setHoneypot}
+      />
       <button
         type="submit"
         className={styles.formSubmit}
@@ -256,12 +252,10 @@ export default function PodcastGuestForm() {
               {status !== 'sent' && (
                 <div className={styles.header}>
                   <div>
-                    <strong id="podcast-modal-title">
-                      Suggest a guest
-                    </strong>
+                    <strong id="podcast-modal-title">Suggest a guest</strong>
                     <p className={styles.headerBody}>
-                      Know someone who should be on the podcast? Tell
-                      us about them and why.
+                      Know someone who should be on the podcast? Tell us about
+                      them and why.
                     </p>
                   </div>
                 </div>

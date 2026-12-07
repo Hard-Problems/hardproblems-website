@@ -56,32 +56,47 @@ export const SESSION_TIMES: string[] = Array.from({ length: 23 }, (_, i) => {
 });
 
 // Thank-you books offered to participants who take part in a session.
-// Covers are the publishers' front covers, saved in public/images/content;
-// `url` is each book's official site.
+// Shown on the screening form, and picked from on the participants'
+// address form at /research/address/<code>. Covers are the publishers'
+// front covers, saved in public/images/content; `url` is each book's
+// official site. `id` is what the address form posts and stores, so a
+// row stays readable if a title is ever reworded.
 export const BOOKS = [
   {
+    id: 'sprint',
     title: 'Sprint',
     author: 'Jake Knapp, John Zeratsky & Braden Kowitz',
     cover: '/images/content/book-cover-sprint.jpg',
-    url: 'https://www.character.vc/sprint'
+    url: 'https://www.character.vc/sprint',
+    description:
+      'The five-day process from Google Ventures for answering big questions fast: map the problem, sketch solutions, decide, prototype, and test it with real people before committing to build.'
   },
   {
+    id: 'factfulness',
     title: 'Factfulness',
     author: 'Hans Rosling',
     cover: '/images/content/book-cover-factfulness.jpg',
-    url: 'https://www.gapminder.org/factfulness-book/'
+    url: 'https://www.gapminder.org/factfulness-book/',
+    description:
+      'Why we are so often wrong about the state of the world, the instincts that skew our picture of it, and how to look at the data instead.'
   },
   {
+    id: 'incorruptible',
     title: 'Incorruptible',
     author: 'Eric Ries',
     cover: '/images/content/book-cover-incorruptible.jpg',
-    url: 'https://www.incorruptible.co/'
+    url: 'https://www.incorruptible.co/',
+    description:
+      'Throws a wrench in the typical way businesses are run, with advice for founders and boards on holding to a mission against the pressure to trade it for short-term profit.'
   },
   {
+    id: 'why-design-is-hard',
     title: 'Why Design Is Hard',
     author: 'Scott Berkun & Bryan Zug',
     cover: '/images/content/book-cover-why-design-is-hard.jpg',
-    url: 'https://scottberkun.com/why-design-is-hard/'
+    url: 'https://scottberkun.com/why-design-is-hard/',
+    description:
+      'Most design work is really advising people with more power than you. A practical book about the organisational obstacles that block good work, and how to turn the frustration into problems you can actually solve.'
   }
 ] as const;
 

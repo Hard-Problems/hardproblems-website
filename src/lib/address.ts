@@ -16,6 +16,13 @@
 //
 // Both the page and /api/address/claim check the same code, so the
 // form cannot be submitted by anyone who never had the URL.
+//
+// ONE code for every claim form, on purpose — the survey winners' page
+// and the research participants' page share it, and so should any form
+// added later. These are low-security: the worst a leaked link buys is
+// a free book, and the real cost of a second code is a second variable
+// to set in Vercel and forget. If a form ever guards something that
+// matters, give that one its own code rather than splitting them all.
 
 import { timingSafeEqual } from 'crypto';
 
@@ -62,17 +69,15 @@ export const GIVEAWAY_BOOKS = [
   }
 ] as const;
 
-export type GiveawayBook = (typeof GIVEAWAY_BOOKS)[number];
-export type GiveawayBookId = GiveawayBook['id'];
-
-export const GIVEAWAY_BOOK_IDS: readonly string[] = GIVEAWAY_BOOKS.map(
-  (b) => b.id
-);
-
-/** The stored, human-readable title for a posted book id. */
-export function bookTitle(id: string): string | null {
-  return GIVEAWAY_BOOKS.find((b) => b.id === id)?.title ?? null;
-}
+/** A book offered on a claim form (/address or /research/address). */
+export type ClaimBook = {
+  readonly id: string;
+  readonly title: string;
+  readonly author: string;
+  readonly cover: string;
+  readonly url: string;
+  readonly description: string;
+};
 
 // Field limits. The page and the API route share them so the client
 // stops an over-long value before it is sent, and the server still
