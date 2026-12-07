@@ -423,6 +423,15 @@ export default function Page() {
           subscriber.
         </p>
         <p>
+          <strong>If you win the book draw.</strong> Winners are sent a private
+          link to a form asking for a name, postal address, phone number and
+          email address, so that we can post the book &mdash; the phone number
+          is there because couriers ask for one on international parcels. These
+          details are stored separately from the survey answers and are never
+          linked to them, and we delete them once the books have arrived. Our
+          lawful basis is your consent, which you give by sending us the form.
+        </p>
+        <p>
           Our lawful basis for the anonymous answers is legitimate interest
           (understanding the design profession in order to publish research).
           Our lawful basis for the newsletter is your consent, which you can
@@ -489,9 +498,13 @@ export default function Page() {
           User research applications, including your email address, are deleted
           within 3 months of the research round ending.
         </p>
+        <p>
+          Addresses given by book-draw winners are deleted once the books have
+          arrived, and within 3 months of the draw at the latest.
+        </p>
 
         <h2 className="heading-section space-top-large">Last updated</h2>
-        <p>11 November 2026</p>
+        <p>7 December 2026</p>
       </section>
       <section className="right">
         <h2 className="heading-section" id="complain">
