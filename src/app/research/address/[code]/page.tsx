@@ -11,16 +11,11 @@ import BookClaimForm from '../../../../components/BookClaimForm';
 // own books, copy and access code.
 //
 // Hidden the same way: not linked anywhere, left out of the sitemap,
-// noindex, and rendered only for the code in RESEARCH_ADDRESS_ACCESS_CODE
-// — every other /research/address/* URL 404s. Kept separate from
-// ADDRESS_ACCESS_CODE so neither group's link opens the other's form.
-//
-// Generate a code with:
-//   node -e "console.log(require('crypto').randomBytes(16).toString('base64url'))"
+// noindex, and rendered only for the code in ADDRESS_ACCESS_CODE —
+// every other /research/address/* URL 404s. The same code as the survey
+// winners' /address/<code>: see lib/address.ts for why they share one.
 
 type Params = { params: Promise<{ code: string }> };
-
-const ACCESS_CODE_ENV = 'RESEARCH_ADDRESS_ACCESS_CODE';
 
 export const metadata: Metadata = {
   title: 'Choose your book — Hard Problems',
@@ -34,7 +29,7 @@ export const dynamic = 'force-dynamic';
 
 export default async function Page({ params }: Params) {
   const { code } = await params;
-  if (!isValidAccessCode(code, ACCESS_CODE_ENV)) notFound();
+  if (!isValidAccessCode(code)) notFound();
 
   return (
     // `ph-no-capture` keeps PostHog autocapture from recording what is

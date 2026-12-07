@@ -37,8 +37,6 @@ import {
 // correction. Post to the most recent row per email.
 
 export type BookClaimConfig = {
-  /** Env var holding this page's access code. */
-  accessCodeEnv: string;
   /** The books this page offers; a posted id must be one of them. */
   books: readonly ClaimBook[];
   /** Stored in `book_giveaway_claims.source`. */
@@ -69,7 +67,6 @@ export async function handleBookClaim(
   config: BookClaimConfig
 ): Promise<Response> {
   const {
-    accessCodeEnv,
     books,
     source,
     slackHeading,
@@ -113,7 +110,7 @@ export async function handleBookClaim(
 
   // The page's own lock, re-checked here. 404 rather than 403: the
   // route gives nothing away that the URL did not already.
-  if (!isValidAccessCode(rec.accessCode, accessCodeEnv)) {
+  if (!isValidAccessCode(rec.accessCode)) {
     return NextResponse.json(
       { ok: false, error: 'Not found.' },
       { status: 404 }

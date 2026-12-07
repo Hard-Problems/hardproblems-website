@@ -9,7 +9,6 @@ import { handleBookClaim } from '../../../../lib/book-claim';
 
 export async function POST(request: Request) {
   return handleBookClaim(request, {
-    accessCodeEnv: 'ADDRESS_ACCESS_CODE',
     books: GIVEAWAY_BOOKS,
     source: 'survey-book-draw',
     slackHeading: 'New book-draw claim',

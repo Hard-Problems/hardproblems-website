@@ -22,7 +22,12 @@ alter table book_giveaway_claims alter column address_line1 drop not null;
 alter table book_giveaway_claims alter column city drop not null;
 alter table book_giveaway_claims alter column country drop not null;
 
--- Posted claims still need the address every country has.
+-- Posted claims still need the address every country has. Dropped
+-- first because Postgres has no `add constraint if not exists`, and
+-- the rest of this file is re-runnable: without it a second run fails
+-- here, after the column changes above have already been applied.
+alter table book_giveaway_claims
+  drop constraint if exists book_giveaway_claims_post_has_address;
 alter table book_giveaway_claims
   add constraint book_giveaway_claims_post_has_address
     check (

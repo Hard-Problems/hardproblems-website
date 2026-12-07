@@ -16,19 +16,21 @@
 //
 // Both the page and /api/address/claim check the same code, so the
 // form cannot be submitted by anyone who never had the URL.
+//
+// ONE code for every claim form, on purpose — the survey winners' page
+// and the research participants' page share it, and so should any form
+// added later. These are low-security: the worst a leaked link buys is
+// a free book, and the real cost of a second code is a second variable
+// to set in Vercel and forget. If a form ever guards something that
+// matters, give that one its own code rather than splitting them all.
 
 import { timingSafeEqual } from 'crypto';
 
 // Long enough that it cannot be guessed against the rate limit.
 const MIN_CODE_LENGTH = 12;
 
-// `envVar` names the variable holding the code, so each hidden address
-// page has its own: the research page uses RESEARCH_ADDRESS_ACCESS_CODE.
-export function isValidAccessCode(
-  code: unknown,
-  envVar: string = 'ADDRESS_ACCESS_CODE'
-): boolean {
-  const expected = process.env[envVar] ?? '';
+export function isValidAccessCode(code: unknown): boolean {
+  const expected = process.env.ADDRESS_ACCESS_CODE ?? '';
   if (expected.length < MIN_CODE_LENGTH) return false;
   if (typeof code !== 'string') return false;
   const a = Buffer.from(code);

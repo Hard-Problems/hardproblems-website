@@ -464,6 +464,19 @@ export default function Page() {
           guaranteed, and taking part is always optional.
         </p>
         <p>
+          <strong>Thank-you books.</strong> People who take part in a session
+          are offered a book to thank them. Choosing one takes you to a private
+          link asking for your name and email address, and, if you would like
+          the book posted to you, a postal address and phone number &mdash; the
+          phone number is there because couriers ask for one on international
+          parcels. If you would rather collect the book from our office, we ask
+          only for your name and email address and store no address at all.
+          These details are kept separately from your research answers, we use
+          them only to get the book to you, and we delete them once you have it.
+          Our lawful basis is your consent, which you give by sending us the
+          form.
+        </p>
+        <p>
           To withdraw or have your answers deleted at any time, contact us using
           the details at the top of this privacy notice.
         </p>
@@ -499,8 +512,11 @@ export default function Page() {
           within 3 months of the research round ending.
         </p>
         <p>
-          Addresses given by book-draw winners are deleted once the books have
-          arrived, and within 3 months of the draw at the latest.
+          Details given so that we can get a book to you &mdash; an address from
+          a book-draw winner, or the name, email address and any address given
+          by a user research participant choosing a thank-you book &mdash; are
+          deleted once the book has reached you, and within 3 months at the
+          latest.
         </p>
 
         <h2 className="heading-section space-top-large">Last updated</h2>
