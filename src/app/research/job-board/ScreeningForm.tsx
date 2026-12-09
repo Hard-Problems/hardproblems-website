@@ -21,6 +21,7 @@ import {
   type TimeZoneOption
 } from '../../../lib/research/screening';
 import FormHoneypot from '../../../components/FormHoneypot';
+import { useFormSubmitted } from '../../../lib/formEvents';
 
 // The participant screening form. Client-side checks catch obvious
 // slips; /api/research/screening re-checks everything and is the only
@@ -232,6 +233,7 @@ export default function ScreeningForm({
   dates: SessionDate[];
   timeZones: TimeZoneOption[];
 }) {
+  const formSubmitted = useFormSubmitted('research-screening');
   const [visited, setVisited] = useState('');
   const [role, setRole] = useState('');
   const [roleOther, setRoleOther] = useState('');
@@ -335,6 +337,7 @@ export default function ScreeningForm({
       if (!res.ok || !data.ok) {
         return fail(data.error || 'Something went wrong. Please try again.');
       }
+      formSubmitted();
       setStatus('sent');
     } catch {
       fail('We couldn’t reach the server. Please try again.');

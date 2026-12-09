@@ -6,6 +6,7 @@ import { Check, Loader2, X } from 'lucide-react';
 import styles from '../jobs/jobSubmit.module.scss';
 import { isValidUrl } from '../../lib/validateUrl';
 import FormHoneypot from '../../components/FormHoneypot';
+import { useFormSubmitted } from '../../lib/formEvents';
 
 type Status = 'idle' | 'submitting' | 'sent' | 'error';
 
@@ -22,6 +23,7 @@ const DESK_TYPES = [
 // trap and honeypot conventions so the whole site's form UX stays
 // consistent.
 export default function DeskApplicationForm() {
+  const formSubmitted = useFormSubmitted('coworking-desk');
   const [email, setEmail] = useState('');
   const [fullName, setFullName] = useState('');
   const [profileUrl, setProfileUrl] = useState('');
@@ -100,6 +102,7 @@ export default function DeskApplicationForm() {
         setStatus('error');
         return;
       }
+      formSubmitted();
       setStatus('sent');
     } catch {
       setError("We couldn't reach the server. Please try again.");

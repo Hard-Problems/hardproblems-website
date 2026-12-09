@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { Mail, X, Check, AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
 import FormHoneypot from './FormHoneypot';
+import { useFormSubmitted } from '../lib/formEvents';
 
 type Status = 'idle' | 'loading' | 'success' | 'error';
 
@@ -68,6 +69,7 @@ export default function NewsletterForm({
   labels
 }: Props = {}) {
   const t = labels ?? ENGLISH;
+  const formSubmitted = useFormSubmitted('newsletter');
   const [email, setEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<Status>('idle');
@@ -112,6 +114,7 @@ export default function NewsletterForm({
         error?: string;
       };
       if (res.ok && data.ok) {
+        formSubmitted();
         setStatus('success');
         setMessage(t.successBody);
         setEmail('');

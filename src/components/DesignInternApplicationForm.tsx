@@ -6,6 +6,7 @@ import formStyles from '../app/jobs/jobSubmit.module.scss';
 import styles from './DesignInternApplicationForm.module.scss';
 import { isValidUrl } from '../lib/validateUrl';
 import FormHoneypot from './FormHoneypot';
+import { useFormSubmitted } from '../lib/formEvents';
 
 // Inline job-application form embedded in
 // content/articles/design-intern.md via the
@@ -27,6 +28,7 @@ type Schedule = '' | 'yes' | 'no' | 'other';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function DesignInternApplicationForm() {
+  const formSubmitted = useFormSubmitted('design-intern');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [location, setLocation] = useState('');
@@ -157,6 +159,7 @@ export default function DesignInternApplicationForm() {
         setStatus('error');
         return;
       }
+      formSubmitted();
       setStatus('sent');
     } catch {
       setError("We couldn't reach the server. Please try again.");

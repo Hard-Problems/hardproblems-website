@@ -6,6 +6,7 @@ import { Check, Loader2, X } from 'lucide-react';
 import styles from '../jobs/jobSubmit.module.scss';
 import { isValidUrl } from '../../lib/validateUrl';
 import FormHoneypot from '../../components/FormHoneypot';
+import { useFormSubmitted } from '../../lib/formEvents';
 
 type Status = 'idle' | 'submitting' | 'sent' | 'error';
 
@@ -13,6 +14,7 @@ type Status = 'idle' | 'submitting' | 'sent' | 'error';
 // previously linked from /podcast. Same modal / portal / focus trap /
 // honeypot conventions as the coworking + jobs modals.
 export default function PodcastGuestForm() {
+  const formSubmitted = useFormSubmitted('podcast-guest');
   const [suggesterName, setSuggesterName] = useState('');
   const [suggesterEmail, setSuggesterEmail] = useState('');
   const [guestName, setGuestName] = useState('');
@@ -85,6 +87,7 @@ export default function PodcastGuestForm() {
         setStatus('error');
         return;
       }
+      formSubmitted();
       setStatus('sent');
     } catch {
       setError("We couldn't reach the server. Please try again.");

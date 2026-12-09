@@ -6,6 +6,7 @@ import { Link as LinkIcon, Mail, Check, Loader2, X } from 'lucide-react';
 import styles from './jobSubmit.module.scss';
 import { isValidUrl } from '../../lib/validateUrl';
 import FormHoneypot from '../../components/FormHoneypot';
+import { useFormSubmitted } from '../../lib/formEvents';
 
 type Status = 'idle' | 'submitting' | 'sent' | 'error';
 
@@ -14,6 +15,7 @@ type Status = 'idle' | 'submitting' | 'sent' | 'error';
 // pipes the link into Slack (#website) for the team to triage.
 // Same modal / portal / focus-trap conventions as JobAlertsForm.
 export default function JobSubmitForm() {
+  const formSubmitted = useFormSubmitted('job-submit');
   const [url, setUrl] = useState('');
   const [email, setEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
@@ -78,6 +80,7 @@ export default function JobSubmitForm() {
         setStatus('error');
         return;
       }
+      formSubmitted();
       setStatus('sent');
       // Clear inputs so a follow-up submission starts empty.
       setUrl('');
