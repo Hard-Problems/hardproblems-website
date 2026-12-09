@@ -40,6 +40,7 @@ export default async function Page({ params }: Params) {
         books={BOOKS}
         countries={[...COUNTRY_NAMES]}
         endpoint="/api/research/address"
+        formName="book-claim-research"
         heading="Thank you for taking part!"
         officePickup
         intro={

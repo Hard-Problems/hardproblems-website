@@ -7,6 +7,7 @@ import { Check, ExternalLink, Loader2 } from 'lucide-react';
 import formStyles from '../app/jobs/jobSubmit.module.scss';
 import styles from './BookClaimForm.module.scss';
 import { countryDialCode } from '../lib/countries';
+import { useFormSubmitted } from '../lib/formEvents';
 import {
   addressFormat,
   MAX_LINE,
@@ -91,6 +92,7 @@ export default function BookClaimForm({
   books,
   countries,
   endpoint,
+  formName,
   heading,
   intro,
   officePickup = false
@@ -100,6 +102,8 @@ export default function BookClaimForm({
   countries: string[];
   /** The API route the form posts to, e.g. /api/address/claim. */
   endpoint: string;
+  /** Identifies this page in the `form_submitted` event. */
+  formName: string;
   heading: string;
   intro: ReactNode;
   /**
@@ -109,6 +113,7 @@ export default function BookClaimForm({
    */
   officePickup?: boolean;
 }) {
+  const formSubmitted = useFormSubmitted(formName);
   const [book, setBook] = useState('');
   // Without the office option every claim is posted, so start there.
   const [delivery, setDelivery] = useState<'' | Delivery>(
@@ -219,6 +224,7 @@ export default function BookClaimForm({
       if (!res.ok || !data.ok) {
         return fail(data.error || 'Something went wrong. Please try again.');
       }
+      formSubmitted();
       setStatus('sent');
     } catch {
       fail('We couldn’t reach the server. Please try again.');

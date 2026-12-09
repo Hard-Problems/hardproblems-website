@@ -44,6 +44,7 @@ export default async function Page({ params }: Params) {
         books={GIVEAWAY_BOOKS}
         countries={[...COUNTRY_NAMES]}
         endpoint="/api/address/claim"
+        formName="book-claim-survey"
         heading="You won a book!"
         intro={
           <p>

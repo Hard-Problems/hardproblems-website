@@ -8,6 +8,7 @@ import { Mail, Check, Loader2, X, MailPlus, BadgeInfo } from 'lucide-react';
 import { filtersSummary, serializeFilters } from '../../lib/alerts/filters';
 import styles from './jobAlerts.module.scss';
 import FormHoneypot from '../../components/FormHoneypot';
+import { useFormSubmitted } from '../../lib/formEvents';
 
 type Status = 'idle' | 'submitting' | 'sent' | 'error';
 
@@ -18,6 +19,7 @@ type Status = 'idle' | 'submitting' | 'sent' | 'error';
 // that opens a modal containing the same form.
 export default function JobAlertsForm() {
   const searchParams = useSearchParams();
+  const formSubmitted = useFormSubmitted('job-alerts');
   const [email, setEmail] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [status, setStatus] = useState<Status>('idle');
@@ -83,6 +85,7 @@ export default function JobAlertsForm() {
         setStatus('error');
         return;
       }
+      formSubmitted();
       setStatus('sent');
     } catch {
       setError("We couldn't reach the server. Please try again.");
