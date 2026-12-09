@@ -77,7 +77,6 @@
     height: 100%;
     object-fit: cover;
   }
-
 }
 
 .newsletterSkeleton .newsletterImage {
@@ -184,3 +183,22 @@
   background-size: contain;
 }
 
+// Sits under the recent-issues grid, pointing at the Beehiiv archive —
+// the feed at /api/newsletters only carries the latest handful.
+//
+// Deliberately outside the `newslettersLoaded` check that guards the
+// grid: the fetch has no error path, so a failed feed leaves skeletons
+// on screen forever, and this link is then the only way through to the
+// issues at all.
+// Shown instead of the issue grid when the feed could not be read. The
+// archive button below it is the way out, which is why that button is
+// rendered whatever the feed does.
+.feedError {
+  margin: 1.5rem 0 0 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+}
+
+.archive {
+  margin: 2rem 0 0 0;
+}
