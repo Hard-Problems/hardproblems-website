@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CalendarDays } from 'lucide-react';
+import { usePostHog } from 'posthog-js/react';
 import Parser from 'rss-parser';
 import NewsletterSkeleton from './newsletterSkeleton';
 import NewsletterModule from '../../components/NewsletterModule';
@@ -18,13 +19,25 @@ type Newsletter = {
   pubDate: Date;
 };
 
+// Stateless, so it does not belong in the component — it was being
+// rebuilt on every render.
+const parser = new Parser();
+
+type FeedStatus = 'loading' | 'ready' | 'error';
+
 export default function Page() {
   const [newsletters, setNewsletters] = useState<Newsletter[]>([]);
-  const [newslettersLoaded, setNewslettersLoaded] = useState<boolean>(false);
-  const parser = new Parser();
+  const [feedStatus, setFeedStatus] = useState<FeedStatus>('loading');
+  const posthog = usePostHog();
+
+  // Runs once. It used to have no dependency array at all, so it fired
+  // after every render and leaned on a `loaded` guard to stop itself.
   useEffect(() => {
-    if (!newslettersLoaded) {
-      parser.parseURL('/api/newsletters').then((feed) => {
+    let cancelled = false;
+    parser
+      .parseURL('/api/newsletters')
+      .then((feed) => {
+        if (cancelled) return;
         setNewsletters(
           feed.items.map((item) => {
             return {
@@ -37,10 +50,23 @@ export default function Page() {
             };
           })
         );
-        setNewslettersLoaded(true);
+        setFeedStatus('ready');
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        // Without this the rejection went unhandled and the page sat on
+        // its loading skeletons indefinitely. Reported as well as shown:
+        // a caught error nobody hears about is how the last silent
+        // failure on this site went unnoticed for months.
+        posthog?.capture('newsletter_feed_failed', {
+          reason: err instanceof Error ? err.message : 'unknown'
+        });
+        setFeedStatus('error');
       });
-    }
-  });
+    return () => {
+      cancelled = true;
+    };
+  }, [posthog]);
 
   const dateFormat: Intl.DateTimeFormatOptions = {
     year: 'numeric',
@@ -75,7 +101,7 @@ export default function Page() {
 
         <h2 className="heading-section space-top-large">Recent newsletters</h2>
         <div className={styles.newsletters}>
-          {!newslettersLoaded && (
+          {feedStatus === 'loading' && (
             <>
               <NewsletterSkeleton />
               <NewsletterSkeleton />
@@ -83,8 +109,7 @@ export default function Page() {
             </>
           )}
 
-          {newslettersLoaded &&
-            newsletters &&
+          {feedStatus === 'ready' &&
             newsletters.map((newsletter) => {
               return (
                 <div key={newsletter.id} className={styles.newsletter}>
@@ -125,6 +150,24 @@ export default function Page() {
               );
             })}
         </div>
+
+        {feedStatus === 'error' && (
+          <p className={styles.feedError}>
+            We couldn&rsquo;t load the recent issues just now. Every issue is in
+            the archive.
+          </p>
+        )}
+
+        <p className={styles.archive}>
+          <a
+            href="https://newsletter.hardproblems.com/archive"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="black-button"
+          >
+            Browse the full archive <span aria-hidden="true">&rarr;</span>
+          </a>
+        </p>
       </section>
     </>
   );
