@@ -325,6 +325,7 @@ export function surveyAsArticle(survey: SurveyDefinition): Article {
     slug: `survey-${survey.year}`,
     title: survey.title,
     excerpt: survey.intro,
+    authors: [{ name: 'Hard Problems' }],
     author: 'Hard Problems',
     publishedAt: opens,
     updatedAt: opens,

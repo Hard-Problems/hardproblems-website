@@ -14,15 +14,8 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import ArticleCard from '../../../components/ArticleCard';
 import { SITE_URL } from '../../../lib/siteUrl';
-import {
-  AUTHORS,
-  authorSameAs,
-  getAuthorBySlug
-} from '../../../lib/authors';
-import {
-  getAllArticles,
-  getAuthorImage
-} from '../../../lib/articles';
+import { AUTHORS, authorSameAs, getAuthorBySlug } from '../../../lib/authors';
+import { getAllArticles, getAuthorImage } from '../../../lib/articles';
 import articleStyles from '../../articles/page.module.scss';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,9 +24,7 @@ export function generateStaticParams() {
   return AUTHORS.map((a) => ({ slug: a.slug }));
 }
 
-export async function generateMetadata({
-  params
-}: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const author = getAuthorBySlug(slug);
   if (!author) return { title: 'Author — Hard Problems' };
@@ -118,8 +109,8 @@ export default async function AuthorPage({ params }: Props) {
   if (!author) notFound();
 
   // Every article this author has written on the site.
-  const articles = getAllArticles().filter(
-    (a) => a.author?.trim() === author.name
+  const articles = getAllArticles().filter((a) =>
+    a.authors.some((entry) => entry.name === author.name)
   );
   const avatar = getAuthorImage(author.slug);
   const bioParagraphs = author.bio
