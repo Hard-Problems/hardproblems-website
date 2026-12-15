@@ -42,7 +42,6 @@
   }
 }
 
-
 .header {
   // 5em of breathing room above the frontmatter (between the top bar and
   // the title block).
@@ -100,7 +99,6 @@
     margin-bottom: 0.75em;
   }
 
-
   .byline > span:last-child {
     margin-bottom: 0;
   }
@@ -131,29 +129,48 @@
   text-decoration: underline;
 }
 
-// Author headshot rendered to the left of "By <Author>" at the top of
-// every article. The avatar is a plain inline element with
-// `vertical-align: middle` so it shares a baseline with every other
-// byline piece (date, reading time, etc.) on the same line.
-.authorAvatarLink {
-  display: inline-block;
-  line-height: 0;
+// Author headshots rendered to the left of "By <Author>" at the top of
+// every article. The wrapper owns the spacing so one headshot and three
+// sit identically next to the name; `vertical-align: middle` keeps them
+// on a baseline with every other byline piece (date, reading time).
+.authorAvatars {
+  display: inline-flex;
   margin-right: 1em;
+  line-height: 0;
   vertical-align: middle;
 }
 
-// Mobile: stack the avatar on its own row above the author's name so
+.authorAvatarLink {
+  display: inline-block;
+  line-height: 0;
+}
+
+// A co-written article overlaps the headshots slightly, the way a row
+// of faces usually reads. The white ring stops the two from merging
+// into one blurred shape where they meet — it has to sit outside the
+// avatar's own hairline border, so it is a box-shadow rather than a
+// second border. Both rules key off there being a *second* avatar, so
+// a single-author byline is left exactly as it was.
+.authorAvatarLink + .authorAvatarLink {
+  margin-left: -0.7em;
+}
+
+.authorAvatarLink + .authorAvatarLink .authorAvatar {
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
+// Mobile: stack the avatars on their own row above the author names so
 // the whole byline reads vertically. Lives after the base rule above
 // so the cascade picks this up at narrow viewports.
 @media only screen and (max-width: 999px) {
-  .authorAvatarLink {
+  .authorAvatars {
     display: flex;
     justify-content: center;
     margin: 0 auto 0.5em auto;
   }
 
   .authorAvatar {
-    margin: 0 auto;
+    margin: 0;
   }
 }
 
@@ -218,7 +235,8 @@
   // markdown like *italics* in it). Spacing above is provided by `.header`
   // so the title sits flush at the top of the body.
   h1 {
-    font-family: var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
+    font-family:
+      var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
     font-size: var(--font-size-3xl);
     line-height: 1.05;
     font-weight: 400;
@@ -231,7 +249,8 @@
   }
 
   h2 {
-    font-family: var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
+    font-family:
+      var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
     font-size: var(--font-size-2xl);
     line-height: 1.15;
     font-weight: 400;
@@ -253,8 +272,7 @@
   }
 
   h3:global(.book-heading) {
-    font-family:
-      var(--font-sans);
+    font-family: var(--font-sans);
     font-size: var(--font-size-md);
     font-weight: 400;
     // A touch more air than the generic h3 (0.2rem) so the book title
@@ -890,7 +908,9 @@
   // follow — the row then reads as one band rather than four steps.
   // Opt in per image with `{.cell-illustration}`.
   :global(.content-cell)
-    img:global(.cell-illustration):not(:global(.float-right)):not(.authorAvatar) {
+    img:global(.cell-illustration):not(:global(.float-right)):not(
+      .authorAvatar
+    ) {
     height: 169px;
     width: auto;
   }

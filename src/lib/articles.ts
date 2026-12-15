@@ -4,6 +4,7 @@ import matter from 'gray-matter';
 import MarkdownIt from 'markdown-it';
 import sanitizeHtml from 'sanitize-html';
 import markdownItAttrs from 'markdown-it-attrs';
+import { getAuthorByName } from './authors';
 
 // All articles live as Markdown files under content/articles/. Adding a new
 // file there is the entire workflow for publishing an article — the file
@@ -23,6 +24,46 @@ export function getAuthorImage(authorSlug: string | undefined): string | null {
     }
   }
   return null;
+}
+
+// Reads the byline out of an article's frontmatter. Two shapes are
+// supported:
+//
+//   authors:                  # preferred — one name or several
+//     - 'Daniel Burka'
+//     - 'Kane Lincoln'
+//
+//   author: 'Daniel Burka'    # legacy single-author form
+//   authorSlug: 'daniel-burka'
+//
+// Slugs are resolved from the AUTHORS registry by name, so a byline
+// cannot drift from the profile page it links to. A name with no
+// registry entry still appears on the byline — it simply gets no avatar
+// and no link, which is what the single-author form already did.
+function parseAuthors(data: Record<string, unknown>): ArticleAuthor[] {
+  const listed = Array.isArray(data.authors);
+  const names: string[] = listed
+    ? (data.authors as unknown[]).filter(
+        (n): n is string => typeof n === 'string'
+      )
+    : typeof data.author === 'string'
+      ? [data.author]
+      : [];
+
+  // Only the legacy form carries a hand-written slug, and only for its
+  // one author. Everything else resolves by name.
+  const legacySlug =
+    !listed && typeof data.authorSlug === 'string'
+      ? data.authorSlug
+      : undefined;
+
+  return names
+    .map((n) => n.trim())
+    .filter(Boolean)
+    .map((name) => ({
+      name,
+      slug: getAuthorByName(name)?.slug ?? legacySlug
+    }));
 }
 
 // markdown-it-attrs gives us the Pandoc-style `{#id .class key=val}` syntax
@@ -93,9 +134,26 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
       'role',
       'focusable'
     ],
-    path: ['d', 'fill', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin'],
+    path: [
+      'd',
+      'fill',
+      'stroke',
+      'stroke-width',
+      'stroke-linecap',
+      'stroke-linejoin'
+    ],
     circle: ['cx', 'cy', 'r', 'fill', 'stroke', 'stroke-width'],
-    rect: ['x', 'y', 'width', 'height', 'rx', 'ry', 'fill', 'stroke', 'stroke-width'],
+    rect: [
+      'x',
+      'y',
+      'width',
+      'height',
+      'rx',
+      'ry',
+      'fill',
+      'stroke',
+      'stroke-width'
+    ],
     line: ['x1', 'y1', 'x2', 'y2', 'stroke', 'stroke-width', 'stroke-linecap'],
     polyline: ['points', 'fill', 'stroke', 'stroke-width'],
     polygon: ['points', 'fill', 'stroke', 'stroke-width'],
@@ -171,10 +229,23 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
 // once the date arrives — `unlisted` never does.
 export type ArticleStatus = 'draft' | 'review' | 'published' | 'unlisted';
 
+// One name on an article's byline. `slug` is set when the name matches
+// an entry in the AUTHORS registry, and is what gives that author an
+// avatar and a link to /authors/<slug>.
+export type ArticleAuthor = {
+  name: string;
+  slug?: string;
+};
+
 export type Article = {
   slug: string;
   title: string;
   excerpt: string;
+  // Every name on the byline, in the order they should be credited.
+  authors: ArticleAuthor[];
+  // The first author. Kept because plenty of callers only ever want a
+  // single name, and because it is what the legacy `author` frontmatter
+  // field has always meant.
   author: string;
   authorSlug?: string;
   publishedAt: string; // ISO date string (YYYY-MM-DD)
@@ -241,7 +312,9 @@ function wrapQaSections(html: string): string {
   headings.forEach((h, i) => {
     const answerStart = (h.index ?? 0) + h[0].length;
     const answerEnd =
-      i + 1 < headings.length ? (headings[i + 1].index ?? html.length) : html.length;
+      i + 1 < headings.length
+        ? (headings[i + 1].index ?? html.length)
+        : html.length;
     const answer = html.slice(answerStart, answerEnd);
     out += `<div class="qa">${h[0]}<div class="qa-answer">${answer}</div></div>`;
   });
@@ -302,6 +375,7 @@ function readArticleFile(filename: string): Article | null {
   // `qa: true` renders the article as a Q&A — see wrapQaSections().
   // Applied AFTER sanitising so the wrapper divs and their classes are
   // ours and cannot be injected from article markdown.
+  const authors = parseAuthors(data);
   const isQa = data.qa === true;
   const rendered = sanitizeHtml(
     wrapImagesInLinks(md.render(content)),
@@ -313,17 +387,16 @@ function readArticleFile(filename: string): Article | null {
     slug: typeof data.slug === 'string' && data.slug ? data.slug : slug,
     title: data.title ?? slug,
     excerpt: data.excerpt ?? '',
-    author: data.author ?? '',
-    authorSlug: data.authorSlug,
+    authors,
+    author: authors[0]?.name ?? '',
+    authorSlug: authors[0]?.slug,
     publishedAt: data.publishedAt ?? '',
     updatedAt: data.updatedAt ?? data.publishedAt ?? '',
     expiresAt: data.expiresAt,
     status: (data.status as ArticleStatus) ?? 'draft',
     articleType: data.articleType ?? 'Article',
     topics: Array.isArray(data.topics) ? data.topics : [],
-    organizations: Array.isArray(data.organizations)
-      ? data.organizations
-      : [],
+    organizations: Array.isArray(data.organizations) ? data.organizations : [],
     people: Array.isArray(data.people) ? data.people : [],
     readingTime:
       typeof data.readingTime === 'number'
@@ -474,18 +547,15 @@ export function pluralize(label: string): string {
 // a topic or article type. Unmapped slugs fall back to no subtitle.
 const TOPIC_SUBTITLES: Record<string, string> = {
   careers: 'Building a career around the problems that matter.',
-  'social-impact':
-    'Writing on impact-driven work and the people doing it.',
+  'social-impact': 'Writing on impact-driven work and the people doing it.',
   'job-search':
     'Practical advice for finding meaningful roles at orgs doing meaningful work.',
   design: 'How designers can apply themselves to hard problems.',
   'decision-making':
     'Approaches for making big career decisions with more clarity.',
-  frameworks:
-    'Tools and rubrics for approaching hard problems.',
+  frameworks: 'Tools and rubrics for approaching hard problems.',
   'tech-for-good': 'Using technology to make a positive difference.',
-  leadership:
-    'Running and governing organisations that keep their mission.'
+  leadership: 'Running and governing organisations that keep their mission.'
 };
 
 export function topicSubtitle(topic: string): string | undefined {
@@ -499,21 +569,16 @@ const ARTICLE_TYPE_SUBTITLES: Record<string, string> = {
     'Practical guidance for navigating impact-driven careers and the work that matters.',
   'book-reviews':
     'Books and reading recommendations for impact-driven careers and the work that matters.',
-  tools:
-    'Practical tools and rubrics for thinking through impact-driven work.',
-  opinion:
-    'Personal takes on careers, design, and the work that matters.',
-  podcast:
-    'Conversations with designers working on hard problems.',
+  tools: 'Practical tools and rubrics for thinking through impact-driven work.',
+  opinion: 'Personal takes on careers, design, and the work that matters.',
+  podcast: 'Conversations with designers working on hard problems.',
   video:
     'Talks, conference sessions, and videos on design and the hard problems that matter.',
   announcements:
     'Updates and stories about Hard Problems — what we’re building and why.'
 };
 
-export function articleTypeSubtitle(
-  typeSlug: string
-): string | undefined {
+export function articleTypeSubtitle(typeSlug: string): string | undefined {
   return ARTICLE_TYPE_SUBTITLES[typeSlug];
 }
 

@@ -4,8 +4,9 @@ slug: 'hard-problems-job-board'
 
 excerpt: 'We have a curated job board with design, product, research, and copywriting roles at orgs solving hard problems.'
 
-author: 'Kane Lincoln'
-authorSlug: 'kane-lincoln'
+authors:
+  - 'Daniel Burka'
+  - 'Kane Lincoln'
 
 publishedAt: '2026-06-20'
 updatedAt: '2026-06-15'

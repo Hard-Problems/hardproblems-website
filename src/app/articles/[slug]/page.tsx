@@ -13,6 +13,7 @@ import {
   getArticleBySlug,
   isViewableAtPermalink,
   getAuthorImage,
+  type ArticleAuthor,
   topicDisplay
 } from '../../../lib/articles';
 import {
@@ -78,10 +79,7 @@ function splitAtSlot(
   html: string,
   slotId: string
 ): { before: string; after: string } | null {
-  const re = new RegExp(
-    `<div\\s+id=["']${slotId}["']\\s*>\\s*</div>`,
-    'i'
-  );
+  const re = new RegExp(`<div\\s+id=["']${slotId}["']\\s*>\\s*</div>`, 'i');
   const m = re.exec(html);
   if (!m) return null;
   return {
@@ -96,9 +94,7 @@ export function generateStaticParams() {
   return getAllArticles().map((a) => ({ slug: a.slug }));
 }
 
-export async function generateMetadata({
-  params
-}: Props): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   if (!article || !isViewableAtPermalink(article.status)) {
@@ -131,7 +127,9 @@ export async function generateMetadata({
       description,
       publishedTime: article.publishedAt || undefined,
       modifiedTime: article.updatedAt || undefined,
-      authors: article.author ? [article.author] : undefined,
+      authors: article.authors.length
+        ? article.authors.map((a) => a.name)
+        : undefined,
       images: article.image ? [article.image] : undefined
     },
     twitter: {
@@ -208,10 +206,7 @@ export default async function ArticlePage({ params }: Props) {
   const topicCounts = new Map<string, number>();
   for (const a of allArticles) {
     if (a.articleType) {
-      typeCounts.set(
-        a.articleType,
-        (typeCounts.get(a.articleType) || 0) + 1
-      );
+      typeCounts.set(a.articleType, (typeCounts.get(a.articleType) || 0) + 1);
     }
     for (const t of a.topics) {
       topicCounts.set(t, (topicCounts.get(t) || 0) + 1);
@@ -229,23 +224,26 @@ export default async function ArticlePage({ params }: Props) {
     '@type': 'Article',
     headline: titleAsText(article.title),
     description: article.excerpt || article.seoDescription || undefined,
-    image: article.image
-      ? [`${SITE_URL}${article.image}`]
-      : undefined,
+    image: article.image ? [`${SITE_URL}${article.image}`] : undefined,
     datePublished: article.publishedAt || undefined,
     dateModified: article.updatedAt || article.publishedAt || undefined,
+    // schema.org takes either a single Person or an array of them, so
+    // a co-written article credits both rather than dropping one.
     author: (() => {
-      if (!article.author) return undefined;
-      const profile = getAuthorByName(article.author);
-      const sameAs = profile ? authorSameAs(profile) : [];
-      return {
-        '@type': 'Person',
-        name: article.author,
-        url: profile
-          ? `${SITE_URL}${authorInternalUrl(profile.slug)}`
-          : undefined,
-        sameAs: sameAs.length > 0 ? sameAs : undefined
-      };
+      const people = article.authors.map((a) => {
+        const profile = getAuthorByName(a.name);
+        const sameAs = profile ? authorSameAs(profile) : [];
+        return {
+          '@type': 'Person',
+          name: a.name,
+          url: profile
+            ? `${SITE_URL}${authorInternalUrl(profile.slug)}`
+            : undefined,
+          sameAs: sameAs.length > 0 ? sameAs : undefined
+        };
+      });
+      if (people.length === 0) return undefined;
+      return people.length === 1 ? people[0] : people;
     })(),
     publisher: {
       '@type': 'Organization',
@@ -274,114 +272,108 @@ export default async function ArticlePage({ params }: Props) {
       <NewsletterModule variant="under-nav" />
       <section className={styles.articleWrap}>
         <article className={styles.article}>
-        <header className={styles.header}>
-          {article.articleType && (
-            <p className={styles.preTitleLabel}>
-              <Link
-                href={`/articles/type/${articleTypeSlug(article.articleType)}`}
-              >
-                {article.articleType}
-              </Link>
-            </p>
-          )}
-        </header>
+          <header className={styles.header}>
+            {article.articleType && (
+              <p className={styles.preTitleLabel}>
+                <Link
+                  href={`/articles/type/${articleTypeSlug(article.articleType)}`}
+                >
+                  {article.articleType}
+                </Link>
+              </p>
+            )}
+          </header>
 
-        <div className={styles.body}>
-          <div dangerouslySetInnerHTML={{ __html: before }} />
-          <ArticleByline article={article} />
-          {(() => {
-            const formSlot = splitAtSlot(
-              after,
-              'design-intern-application-form'
-            );
-            if (!formSlot) {
-              return (
-                <div dangerouslySetInnerHTML={{ __html: after }} />
+          <div className={styles.body}>
+            <div dangerouslySetInnerHTML={{ __html: before }} />
+            <ArticleByline article={article} />
+            {(() => {
+              const formSlot = splitAtSlot(
+                after,
+                'design-intern-application-form'
               );
-            }
-            return (
-              <>
-                <div
-                  dangerouslySetInnerHTML={{ __html: formSlot.before }}
-                />
-                {/* Application window closed — see the note-alert at the
+              if (!formSlot) {
+                return <div dangerouslySetInnerHTML={{ __html: after }} />;
+              }
+              return (
+                <>
+                  <div dangerouslySetInnerHTML={{ __html: formSlot.before }} />
+                  {/* Application window closed — see the note-alert at the
                     top of the article. To reopen: re-import
                     DesignInternApplicationForm from
                     '../../../components/DesignInternApplicationForm' and
                     render it here instead. The component, its API route
                     and the `design-intern-application-form` slot marker
                     in the markdown are all left in place. */}
-                <div className={styles.applicationsClosed}>
-                  Sorry, the application form is now closed.
-                </div>
-                <div
-                  dangerouslySetInnerHTML={{ __html: formSlot.after }}
-                />
-              </>
-            );
-          })()}
-        </div>
+                  <div className={styles.applicationsClosed}>
+                    Sorry, the application form is now closed.
+                  </div>
+                  <div dangerouslySetInnerHTML={{ __html: formSlot.after }} />
+                </>
+              );
+            })()}
+          </div>
 
-        {(() => {
-          // Only render "Related content…" if at least one tag row
-          // would land on a listing page with articles other than
-          // this one. If every tag row's count is 1 (i.e. this
-          // article is the sole occupant of each category it belongs
-          // to — common for a first-of-its-kind post like a job
-          // opening), the section would just point back to itself
-          // and adds no navigation value, so hide it.
-          const hasSiblingContent =
-            (!!article.articleType &&
-              (typeCounts.get(article.articleType) ?? 0) > 1) ||
-            article.topics.some((t) => (topicCounts.get(t) ?? 0) > 1);
-          return hasSiblingContent;
-        })() && (
-          <>
-            <h2 className={`${styles.tagsLabel} section-label`}>
-              Related content&hellip;
-            </h2>
-            <ul className={styles.topics}>
-              {article.articleType && (
-                <li>
-                  <Link
-                    href={`/articles/type/${articleTypeSlug(article.articleType)}`}
-                    className={styles.topicTag}
-                  >
-                    <span>{article.articleType}</span>
-                    <span className={styles.topicTagMeta}>
-                      <span className={styles.topicTagCount}>
-                        {typeCounts.get(article.articleType) ?? 0}
+          {(() => {
+            // Only render "Related content…" if at least one tag row
+            // would land on a listing page with articles other than
+            // this one. If every tag row's count is 1 (i.e. this
+            // article is the sole occupant of each category it belongs
+            // to — common for a first-of-its-kind post like a job
+            // opening), the section would just point back to itself
+            // and adds no navigation value, so hide it.
+            const hasSiblingContent =
+              (!!article.articleType &&
+                (typeCounts.get(article.articleType) ?? 0) > 1) ||
+              article.topics.some((t) => (topicCounts.get(t) ?? 0) > 1);
+            return hasSiblingContent;
+          })() && (
+            <>
+              <h2 className={`${styles.tagsLabel} section-label`}>
+                Related content&hellip;
+              </h2>
+              <ul className={styles.topics}>
+                {article.articleType && (
+                  <li>
+                    <Link
+                      href={`/articles/type/${articleTypeSlug(article.articleType)}`}
+                      className={styles.topicTag}
+                    >
+                      <span>{article.articleType}</span>
+                      <span className={styles.topicTagMeta}>
+                        <span className={styles.topicTagCount}>
+                          {typeCounts.get(article.articleType) ?? 0}
+                        </span>
+                        <BookOpen
+                          className={styles.topicTagIcon}
+                          aria-hidden="true"
+                        />
                       </span>
-                      <BookOpen
-                        className={styles.topicTagIcon}
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </Link>
-                </li>
-              )}
-              {article.topics.map((t) => (
-                <li key={t}>
-                  <Link
-                    href={`/articles/type/${t}`}
-                    className={styles.topicTag}
-                  >
-                    <span>{topicDisplay(t)}</span>
-                    <span className={styles.topicTagMeta}>
-                      <span className={styles.topicTagCount}>
-                        {topicCounts.get(t) ?? 0}
+                    </Link>
+                  </li>
+                )}
+                {article.topics.map((t) => (
+                  <li key={t}>
+                    <Link
+                      href={`/articles/type/${t}`}
+                      className={styles.topicTag}
+                    >
+                      <span>{topicDisplay(t)}</span>
+                      <span className={styles.topicTagMeta}>
+                        <span className={styles.topicTagCount}>
+                          {topicCounts.get(t) ?? 0}
+                        </span>
+                        <BookOpen
+                          className={styles.topicTagIcon}
+                          aria-hidden="true"
+                        />
                       </span>
-                      <BookOpen
-                        className={styles.topicTagIcon}
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
         </article>
 
         {topArticles.length > 0 && (
@@ -401,72 +393,100 @@ export default async function ArticlePage({ params }: Props) {
   );
 }
 
+// Where an author's name should link. The internal profile page wins
+// (keeps readers on-site and feeds the author page some internal link
+// equity); an author with no registry entry falls back to their
+// LinkedIn/external URL, which is the pre-registry behaviour.
+function authorHref(name: string): { href: string | null; internal: boolean } {
+  const profile = getAuthorByName(name);
+  if (profile) return { href: authorInternalUrl(profile.slug), internal: true };
+  return { href: getAuthorUrl(name), internal: false };
+}
+
+// "A", "A and B", "A, B and C" — no serial comma, to match the rest of
+// the site's copy.
+function joinNames(nodes: React.ReactNode[]): React.ReactNode[] {
+  return nodes.map((node, i) => (
+    <span key={i}>
+      {i > 0 && (i === nodes.length - 1 ? ' and ' : ', ')}
+      {node}
+    </span>
+  ));
+}
+
 // Byline row shown above the article body: "By <Author> · <Date> · N min read".
 // Each piece is conditional, so the dot separators only appear between pieces
-// that are actually rendered. Author becomes a link when we have a URL for them.
+// that are actually rendered. Authors become links when we have a URL for them.
 function ArticleByline({
   article
 }: {
   article: ReturnType<typeof getArticleBySlug>;
 }) {
   if (!article) return null;
-  // Prefer the internal author profile page (keeps readers on-site and
-  // strengthens internal link equity for the author page). Falls back to
-  // the LinkedIn/external URL if the author isn't in the AUTHORS
-  // registry — matches the pre-registry behaviour so existing bylines
-  // don't regress.
-  const authorProfile = getAuthorByName(article.author);
-  const authorUrl = authorProfile
-    ? authorInternalUrl(authorProfile.slug)
-    : article.author
-      ? getAuthorUrl(article.author)
-      : null;
-  const authorLinkIsInternal = !!authorProfile;
   const parts: React.ReactNode[] = [];
 
-  if (article.author) {
-    const name = <strong>{article.author}</strong>;
-    const avatarSrc = getAuthorImage(article.authorSlug);
-    const avatar = avatarSrc ? (
-      <Image
-        src={avatarSrc}
-        width={64}
-        height={64}
-        alt=""
-        className={styles.authorAvatar}
-      />
-    ) : null;
+  if (article.authors.length > 0) {
+    // Only authors with a headshot on disk contribute an avatar, so a
+    // co-written article never shows a gap where one is missing.
+    const avatars = article.authors
+      .map((author) => ({ author, src: getAuthorImage(author.slug) }))
+      .filter((entry): entry is { author: ArticleAuthor; src: string } =>
+        Boolean(entry.src)
+      );
+
     parts.push(
       <span key="author">
-        {avatar &&
-          (authorUrl ? (
-            <Link
-              href={authorUrl}
-              {...(authorLinkIsInternal
-                ? {}
-                : { target: '_blank', rel: 'noreferrer' })}
-              aria-hidden="true"
-              tabIndex={-1}
-              className={`${styles.authorAvatarLink} hover-saturate`}
-            >
-              {avatar}
-            </Link>
-          ) : (
-            avatar
-          ))}
+        {avatars.length > 0 && (
+          <span className={styles.authorAvatars}>
+            {avatars.map(({ author, src }) => {
+              const { href, internal } = authorHref(author.name);
+              const avatar = (
+                <Image
+                  src={src}
+                  width={64}
+                  height={64}
+                  alt=""
+                  className={styles.authorAvatar}
+                />
+              );
+              // Hidden from assistive tech either way: the name
+              // immediately after it is the real link.
+              return href ? (
+                <Link
+                  key={author.name}
+                  href={href}
+                  {...(internal ? {} : { target: '_blank', rel: 'noreferrer' })}
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  className={`${styles.authorAvatarLink} hover-saturate`}
+                >
+                  {avatar}
+                </Link>
+              ) : (
+                <span key={author.name} className={styles.authorAvatarLink}>
+                  {avatar}
+                </span>
+              );
+            })}
+          </span>
+        )}
         By{' '}
-        {authorUrl ? (
-          <Link
-            href={authorUrl}
-            {...(authorLinkIsInternal
-              ? {}
-              : { target: '_blank', rel: 'noreferrer' })}
-            className={styles.authorLink}
-          >
-            {name}
-          </Link>
-        ) : (
-          name
+        {joinNames(
+          article.authors.map((author) => {
+            const { href, internal } = authorHref(author.name);
+            const name = <strong>{author.name}</strong>;
+            return href ? (
+              <Link
+                href={href}
+                {...(internal ? {} : { target: '_blank', rel: 'noreferrer' })}
+                className={styles.authorLink}
+              >
+                {name}
+              </Link>
+            ) : (
+              name
+            );
+          })
         )}
       </span>
     );
