@@ -13,7 +13,7 @@ authors:
 publishedAt: '2026-12-16'
 updatedAt: '2026-12-16'
 
-status: 'unlisted' # draft | review | published | unlisted
+status: 'published' # draft | review | published | unlisted
 
 articleType: 'Report' # Article | Advice | Opinion | Book reviews | Report
 
