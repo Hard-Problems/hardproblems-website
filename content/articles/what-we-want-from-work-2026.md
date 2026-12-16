@@ -133,7 +133,7 @@ There isn't just one answer to that question, but we found some patterns. Many p
 
 We designed this survey to compare against job satisfaction reporting in wider professional fields than just design and product. In a [2015 international survey of workers](https://www.gesis.org/en/issp/data-and-documentation/work-orientations/2015) in 37 countries, 18% were less than fairly satisfied with their job, compared with 42% of our respondents who are working.<sup id="fnref-1"><a href="#fn-1">1</a></sup>
 
-This year, we found that <mark>29% of designers and PMs who are working said they are dissatisfied with their job</mark>, and <mark>17% of designers aren't proud of anything they made this year</mark>. Those numbers seem alarmingly high to us.
+This year, we found that <mark>30% of designers and PMs who are working said they are dissatisfied with their job</mark>, and <mark>17% of designers aren't proud of anything they made this year</mark>. Those numbers seem alarmingly high to us.
 
 <div id="tabs-satisfaction"></div>
 
@@ -153,9 +153,9 @@ We surveyed across role, sector, and region, with differing results on insecurit
 
 ### Many of us aren't proud of our work {#not-proud}
 
-While there are a lot of factors that make people satisfied at work, we also asked designers and PMs if they were proud of something that they made in 2026. Shipping good work that makes our users happy can be really satisfying. Our data shows a strong correlation<sup id="fnref-2"><a href="#fn-2">2</a></sup> between people who are proud of their work and people who are very satisfied. Our data also shows that people who were not proud of something they made in 2026 are much more likely to be burnt out<sup id="fnref-4"><a href="#fn-4">4</a></sup> and twice as likely to leave the industry in the next 5 years.
+While there are a lot of factors that make people satisfied at work, we also asked designers and PMs if they were proud of something that they made in 2026. Shipping good work that makes our users happy can be really satisfying. Our data shows a strong correlation<sup id="fnref-2"><a href="#fn-2">2</a></sup> between people who are proud of their work and people who are very satisfied. Our data also shows that people who were not proud of something they made in 2026 are much more likely to be burnt out<sup id="fnref-3"><a href="#fn-3">3</a></sup> and twice as likely to leave the industry in the next 5 years.
 
-The good news is 83% of people made something they're proud of. But that also means that 1 in 6 of people<sup id="fnref-3"><a href="#fn-3">3</a></sup> aren't proud of anything they made this entire year! If you narrow it down by role, almost a third of UX designers and a quarter of content designers (4 out of 16) weren't proud of anything they made all year. That's distressing.
+The good news is 83% of people made something they're proud of. But that also means that 1 in 6 of people<sup id="fnref-4"><a href="#fn-4">4</a></sup> aren't proud of anything they made this entire year! If you narrow it down by role, almost a third of UX designers and a quarter of content designers (4 out of 16) weren't proud of anything they made all year. That's distressing.
 
 ![30% of UX designers aren't proud of a thing they made in 2026, against an average of 17%.](/images/content/report-2026-proud.jpg){.normal-width}
 
@@ -438,9 +438,9 @@ We are certainly not the only group to do a survey of technologists or designers
 
 <li id="fn-2">People who are proud of something they made are much more likely to be satisfied in their jobs. Among people who are proud of their work, 64% are satisfied. Among those who aren't proud of anything they made, 74% aren't satisfied (54% are dissatisfied). The link holds even when we account for other things that shape satisfaction, like purpose, enjoyment and fair pay, so pride is not just a stand-in for having a good job. We can't say which way it works though. Making work that you're proud of may make a job more satisfying or people in satisfying jobs may get more chances to make work they're proud of. Likely, it's a bit of both. <a class="footnote-back" href="#fnref-2">↩</a></li>
 
-<li id="fn-3">For calculations related to people's pride in their work in 2026, we intentionally excluded people who aren't currently in a job. <a class="footnote-back" href="#fnref-3">↩</a></li>
+<li id="fn-3">Among people working now, those who aren't proud of anything they made this year are much more likely to be burnt out than those who are: 56% against 35%. <a class="footnote-back" href="#fnref-3">↩</a></li>
 
-<li id="fn-4">Among people working now, those who aren't proud of anything they made this year are much more likely to be burnt out than those who are: 56% against 35%. <a class="footnote-back" href="#fnref-4">↩</a></li>
+<li id="fn-4">For calculations related to people's pride in their work in 2026, we intentionally excluded people who aren't currently in a job. <a class="footnote-back" href="#fnref-4">↩</a></li>
 
 <li id="fn-5">About 6 in 10 (62%) of respondents (n=66) who said AI had "replaced me" would not recommend their career to a younger friend, compared with 37% of those who didn't. The gap was similar for feeling isolated (54% vs 34%), AI taking the fun parts (54% vs 35%) and reduced quality (50% vs 34%). Yet how much people use AI made no difference: those who would and wouldn't recommend their career reported the same average AI use (3.7 out of 5), and the not-recommend rate was 34–40% at every level of use from "occasionally" upward. <a class="footnote-back" href="#fnref-5">↩</a></li>
 
