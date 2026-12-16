@@ -1,0 +1,108 @@
+// Tabbed graphic inside an article body. See ArticleTabs.tsx for why
+// every panel stays mounted instead of only the active one.
+
+.tabs {
+  margin: 2.5em 0;
+}
+
+// Plain text labels rather than buttons or pills: the row should read
+// as part of the article, not as a piece of app chrome sitting on top
+// of it. The active label carries a green underline and everything
+// else is simply muted.
+.tabList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  // A light green rule closes the row, so the labels read as a menu
+  // belonging to the graphic below rather than as loose text floating
+  // above it. The padding gives the active tab's 4px underline room to
+  // sit clear of the rule instead of doubling up against it.
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-mid-green) 30%, transparent);
+  // The tabs own the space above the rule, not the row: each one needs
+  // its own padding so its marker can sit down on the rule itself.
+  margin-bottom: 0.9rem;
+}
+
+// The selected marker is a bottom border rather than an underline, so
+// it lands exactly on the row's rule and reads as one line picking out
+// the active tab. An underline sits at a text offset instead, which
+// left it floating in the gap above the rule.
+.tab,
+.tabActive {
+  appearance: none;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  // Pulls the marker down over the row's 1px rule so the two meet
+  // instead of stacking into a double line.
+  margin-bottom: -1px;
+  padding: 0.15rem 0 0.5rem;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.tab {
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+
+  &:hover {
+    color: var(--color-mid-green);
+    border-bottom-color: color-mix(in srgb, #aed8c1 90%, transparent);
+  }
+}
+
+.tabActive {
+  color: var(--color-dark-green);
+  // Heavier than the row's hairline so the selected tab reads clearly
+  // as the state of the graphic, not just as a pointer affordance.
+  border-bottom-color: var(--color-mid-green);
+}
+
+.tab:focus-visible,
+.tabActive:focus-visible {
+  outline: 2px solid var(--color-mid-green);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+// Every panel occupies the same grid cell, so the box is as tall as the
+// tallest chart in the set and switching tabs never moves the page.
+.panels {
+  display: grid;
+}
+
+.panel,
+.panelActive {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.panel {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.panelActive {
+  visibility: visible;
+}
+
+// Charts stay inside the reading column at every width — these are
+// detailed graphics, and the article's full-bleed image treatment would
+// push them past the text measure.
+.panel img,
+.panelActive img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  transform: none;
+}

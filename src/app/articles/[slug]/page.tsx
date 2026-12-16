@@ -23,6 +23,11 @@ import {
   getAuthorUrl
 } from '../../../lib/authors';
 import { titleAsText } from '../../../lib/articleTitle';
+import ArticleTabs from './ArticleTabs';
+import AdmiredPeople from './AdmiredPeople';
+import AdmiredProjects from './AdmiredProjects';
+import CareerQuotes from './CareerQuotes';
+import MarginFootnotes from './MarginFootnotes';
 import styles from './article.module.scss';
 
 // Regenerate at most every hour so a scheduled article's own URL
@@ -86,6 +91,33 @@ function splitAtSlot(
     before: html.slice(0, m.index),
     after: html.slice(m.index + m[0].length)
   };
+}
+
+// Same marker convention as splitAtSlot, but for several slots at once:
+// returns the body in document order as alternating HTML chunks and the
+// slot that followed each one. Used for tabbed graphics, where one
+// article can carry any number of markers.
+function splitAtSlots(
+  html: string,
+  slotIds: string[]
+): { html: string; slot?: string }[] {
+  if (!slotIds.length) return [{ html }];
+  const alternatives = slotIds
+    .map((id) => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
+  const re = new RegExp(
+    `<div\\s+id=["'](${alternatives})["']\\s*>\\s*</div>`,
+    'gi'
+  );
+  const parts: { html: string; slot?: string }[] = [];
+  let last = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(html)) !== null) {
+    parts.push({ html: html.slice(last, m.index), slot: m[1] });
+    last = m.index + m[0].length;
+  }
+  parts.push({ html: html.slice(last) });
+  return parts;
 }
 
 // Pre-render every published article at build time. New articles ship by
@@ -284,35 +316,67 @@ export default async function ArticlePage({ params }: Props) {
             )}
           </header>
 
-          <div className={styles.body}>
-            <div dangerouslySetInnerHTML={{ __html: before }} />
-            <ArticleByline article={article} />
-            {(() => {
-              const formSlot = splitAtSlot(
-                after,
-                'design-intern-application-form'
-              );
-              if (!formSlot) {
-                return <div dangerouslySetInnerHTML={{ __html: after }} />;
-              }
-              return (
-                <>
-                  <div dangerouslySetInnerHTML={{ __html: formSlot.before }} />
-                  {/* Application window closed — see the note-alert at the
+          <MarginFootnotes>
+            <div className={styles.body}>
+              <div dangerouslySetInnerHTML={{ __html: before }} />
+              <ArticleByline article={article} />
+              {(() => {
+                // Rich blocks an article can drop into its body with
+                // an empty marker div: tabbed graphics, named per
+                // article in the `tabSets` frontmatter, plus the two
+                // long paginated lists the annual report carries. A
+                // marker with no matching component renders as nothing.
+                const bySlot = new Map(
+                  article.tabSets.map((set) => [
+                    set.slot,
+                    <ArticleTabs key={set.slot} tabs={set.tabs} />
+                  ])
+                );
+                bySlot.set('admired-people', <AdmiredPeople key="admired" />);
+                bySlot.set(
+                  'admired-projects',
+                  <AdmiredProjects key="admired-projects" />
+                );
+                bySlot.set('career-quotes', <CareerQuotes key="quotes" />);
+                const slots = [...bySlot.keys()].filter((id) =>
+                  after.includes(id)
+                );
+                if (slots.length) {
+                  return splitAtSlots(after, slots).map((part, i) => (
+                    <div key={i}>
+                      <div dangerouslySetInnerHTML={{ __html: part.html }} />
+                      {part.slot ? bySlot.get(part.slot) : null}
+                    </div>
+                  ));
+                }
+                const formSlot = splitAtSlot(
+                  after,
+                  'design-intern-application-form'
+                );
+                if (!formSlot) {
+                  return <div dangerouslySetInnerHTML={{ __html: after }} />;
+                }
+                return (
+                  <>
+                    <div
+                      dangerouslySetInnerHTML={{ __html: formSlot.before }}
+                    />
+                    {/* Application window closed — see the note-alert at the
                     top of the article. To reopen: re-import
                     DesignInternApplicationForm from
                     '../../../components/DesignInternApplicationForm' and
                     render it here instead. The component, its API route
                     and the `design-intern-application-form` slot marker
                     in the markdown are all left in place. */}
-                  <div className={styles.applicationsClosed}>
-                    Sorry, the application form is now closed.
-                  </div>
-                  <div dangerouslySetInnerHTML={{ __html: formSlot.after }} />
-                </>
-              );
-            })()}
-          </div>
+                    <div className={styles.applicationsClosed}>
+                      Sorry, the application form is now closed.
+                    </div>
+                    <div dangerouslySetInnerHTML={{ __html: formSlot.after }} />
+                  </>
+                );
+              })()}
+            </div>
+          </MarginFootnotes>
 
           {(() => {
             // Only render "Related content…" if at least one tag row
@@ -423,7 +487,10 @@ function ArticleByline({
   article: ReturnType<typeof getArticleBySlug>;
 }) {
   if (!article) return null;
+  // `parts` is the author line; `meta` is the date and reading time, which
+  // sit together on their own line beneath it.
   const parts: React.ReactNode[] = [];
+  const meta: React.ReactNode[] = [];
 
   if (article.authors.length > 0) {
     // Only authors with a headshot on disk contribute an avatar, so a
@@ -492,7 +559,7 @@ function ArticleByline({
     );
   }
   if (article.publishedAt) {
-    parts.push(
+    meta.push(
       <time key="date" dateTime={article.publishedAt}>
         {formatPublishedDate(article.publishedAt)}
       </time>
@@ -506,7 +573,7 @@ function ArticleByline({
         : articleTypeLower === 'podcast'
           ? 'podcast'
           : 'read';
-    parts.push(
+    meta.push(
       <span key="read" className={styles.bylineReadingTime}>
         {article.readingTime} min {unit}
       </span>
@@ -521,6 +588,16 @@ function ArticleByline({
           {part}
         </span>
       ))}
+      {meta.length > 0 && (
+        <span className={styles.bylineMeta}>
+          {meta.map((part, i) => (
+            <span key={i}>
+              {i > 0 && <span aria-hidden="true"> · </span>}
+              {part}
+            </span>
+          ))}
+        </span>
+      )}
     </p>
   );
 }

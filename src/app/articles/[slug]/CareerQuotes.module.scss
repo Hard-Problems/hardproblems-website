@@ -1,0 +1,191 @@
+// Wall of "My career in 2026 feels like…" answers.
+//
+// CSS multi-column, so the cards tile as bricks at their natural heights
+// rather than padding out to a shared row height. The hard black rule and
+// square corners are what make the uneven bottoms read as a deliberate
+// wall rather than as a broken grid.
+//
+// Note the trade-off columns bring: reading order runs DOWN each column,
+// not across, so the strongest answers lead the first column.
+
+.wrap {
+  margin: 2.5em 0 3em;
+}
+
+.wall {
+  column-count: 1;
+  column-gap: 1rem;
+}
+
+@media only screen and (min-width: 700px) {
+  .wall {
+    column-count: 2;
+  }
+}
+
+// Past the reading column, the wall widens into the page margins on the
+// same steps as the article's full-width images, so the cards keep a
+// comfortable measure instead of three cramped columns.
+@media only screen and (min-width: 1000px) {
+  .wrap {
+    width: calc(100% + 160px);
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  // Three across as soon as the wall breaks out of the reading column.
+  // It only widens to 920px here, so the cards are narrow — but three
+  // short bricks tile better than two wide ones.
+  .wall {
+    column-count: 3;
+  }
+}
+
+@media only screen and (min-width: 1500px) {
+  .wrap {
+    width: calc(100% + 480px);
+  }
+}
+
+.card {
+  // `break-inside` keeps a card whole instead of splitting it across a
+  // column boundary. Deliberately NOT `inline-block` + `width: 100%`:
+  // that old masonry trick measures the width before padding here, so
+  // every card spilled a border's worth into the next gutter. A plain
+  // block child just fills its column.
+  break-inside: avoid;
+  box-sizing: border-box;
+  margin: 0 0 1rem;
+  padding: 1.15rem 1.3rem;
+  background: #fff;
+  border: 1.5px solid #000;
+  border-radius: 0;
+  // Hard offset shadow, no blur — reads as a printed card rather than a
+  // soft UI panel, which suits the square corners.
+  box-shadow: 2px 2px 0 #d9d9d9;
+}
+
+// The question this person was answering, set above the quote as a small
+// label so the card reads as prompt-then-answer. `.card p.prompt` rather
+// than `.prompt`: the article stylesheet sets `.body p { margin: 0 0
+// 1.2rem }`, which outweighs a bare class and would push the quote a
+// line and a half down inside every card.
+.card p.prompt {
+  margin: 0 0 0.5rem 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--color-mid-green);
+}
+
+// `.card blockquote.quote` rather than `.quote` on purpose: the article
+// stylesheet sets `.body blockquote { margin: 2.5em 0 }`, which has the
+// same weight as a bare class and would otherwise open a 40px hole
+// inside every card.
+.card blockquote.quote {
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-style: normal;
+  color: var(--color-text);
+
+  // Curly quotes, so each card reads as something a person said.
+  &::before {
+    content: '“';
+  }
+
+  &::after {
+    content: '”';
+  }
+}
+
+.translation {
+  font-size: var(--font-size-xs);
+  line-height: 1.45;
+  font-style: italic;
+  color: color-mix(in srgb, var(--color-text) 65%, transparent);
+  margin: 0.5rem 0 0 0;
+}
+
+.meta {
+  padding-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  // No horizontal gap: the comma supplies the spacing itself, so it can
+  // sit tight against the item it follows instead of floating between
+  // two words.
+  gap: 0.15rem 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+
+  // Each fact stays whole; the line breaks between facts, never inside
+  // one, so a flag never ends up stranded from its country.
+  > span {
+    white-space: nowrap;
+  }
+}
+
+.country {
+  // Standing alone now rather than labelling a written-out name, so it
+  // gets a little more size and a help cursor to hint at the tooltip.
+  // No comma follows it, so it carries its own trailing space.
+  font-size: 1.5em;
+  line-height: 1;
+  cursor: help;
+  margin-right: 0.4rem;
+}
+
+.comma {
+  // Space goes AFTER the comma, never before, and a line that wraps
+  // breaks after it rather than orphaning it onto the next row.
+  margin-right: 0.3rem;
+}
+
+.more {
+  margin-top: 1.75rem;
+  text-align: center;
+}
+
+.moreButton {
+  appearance: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-dark-green);
+  border: 1px solid var(--color-dark-green);
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--color-mid-green);
+    border-color: var(--color-mid-green);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-mid-green);
+    outline-offset: 3px;
+  }
+}
+
+// Scoped under .wrap so it outweighs the article stylesheet's `.body p`,
+// which sets its own margin on every paragraph in the body and beats a
+// bare class. Without the extra class the spacing below silently does
+// nothing.
+.wrap .count {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  // Half a line clear of the button, so the count reads as a caption
+  // under it rather than as part of it.
+  margin: 1.45rem 0 0 0;
+  text-align: center;
+}

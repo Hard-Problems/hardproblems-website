@@ -339,6 +339,8 @@ export function surveyAsArticle(survey: SurveyDefinition): Article {
     // Shown on the card as "7 min survey" — see durationLabel.
     readingTime: survey.minutes,
     featured: false,
+    // No tabbed graphics — the survey card never renders a body.
+    tabSets: [],
     image: survey.image,
     imageAlt: `${survey.title} — take part`,
     // The Article type carries the body copy; a card never reads it,
