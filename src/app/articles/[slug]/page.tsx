@@ -135,6 +135,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const plainTitle = titleAsText(article.title);
   const title = article.seoTitle ?? `${plainTitle} — Hard Problems`;
   const description = article.seoDescription || article.excerpt;
+  // The card on Slack/LinkedIn/X can say something shorter and punchier
+  // than the search snippet. Falls back to the search description when
+  // an article does not bother to set one.
+  const socialDescription = article.ogDescription || description;
   return {
     title,
     description,
@@ -156,7 +160,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: 'article',
       title: plainTitle,
-      description,
+      description: socialDescription,
       publishedTime: article.publishedAt || undefined,
       modifiedTime: article.updatedAt || undefined,
       authors: article.authors.length
@@ -167,7 +171,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     twitter: {
       card: 'summary_large_image',
       title: plainTitle,
-      description,
+      description: socialDescription,
       images: article.image ? [article.image] : undefined
     }
   };

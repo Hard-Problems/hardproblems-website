@@ -621,7 +621,7 @@ export const CAREER_QUOTES: CareerQuote[] = [
   {
     quote:
       'exciting. I was hired as a designer here nearly 10 years ago, I’m now a sort of design and product experimental unit. I build new tools with AI that are set to become part of the stack.',
-    role: '',
+    role: 'Designer',
     country: 'United Kingdom',
     flag: '🇬🇧',
     experience: '20+ years'
@@ -865,7 +865,7 @@ export const CAREER_QUOTES: CareerQuote[] = [
   },
   {
     quote: 'if this was a script it would not be believable.',
-    role: 'Email/Retention Designer',
+    role: 'Email designer',
     country: 'Argentina',
     flag: '🇦🇷',
     experience: '1–4 years'
@@ -1201,7 +1201,7 @@ export const CAREER_QUOTES: CareerQuote[] = [
   {
     quote:
       'I’m bringing my skills to organizations where they make a difference in the world.',
-    role: "I'm a NPO Exec Director with a design background that is applied across all aspects of my job",
+    role: 'Exec Director',
     country: 'Canada',
     flag: '🇨🇦',
     experience: '20+ years'
@@ -1238,7 +1238,7 @@ export const CAREER_QUOTES: CareerQuote[] = [
   },
   {
     quote: 'Precarious and at my age this is a BIG problem.',
-    role: 'Former product manager and designer',
+    role: 'Former PM',
     country: 'Canada',
     flag: '🇨🇦',
     experience: '20+ years'
