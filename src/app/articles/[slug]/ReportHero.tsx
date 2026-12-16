@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
 import type { Article } from '../../../lib/articles';
 import { getAuthorByName, authorInternalUrl } from '../../../lib/authors';
@@ -47,12 +47,44 @@ export default function ReportHero({ article }: { article: Article }) {
     );
   });
 
+  // Art direction, not just resizing: the phone gets a different picture.
+  // <picture> + media sources is the only way the browser fetches just one
+  // of them — two <Image>s with a CSS display toggle would download both.
+  // getImageProps still runs each through the image optimiser.
+  const mobileArt =
+    hero.image && hero.imageMobile
+      ? getImageProps({
+          src: hero.imageMobile,
+          alt: hero.imageAlt ?? '',
+          width: 1664,
+          height: 918,
+          sizes: '100vw'
+        }).props
+      : null;
+
   return (
     <section className={`${styles.hero} report-dark-hero`}>
       <div
         className={`${styles.inner} ${hero.image ? '' : styles.innerTextOnly}`}
       >
         <div className={styles.text}>
+          {article.publishedAt && (
+            <p className={styles.date}>
+              <time dateTime={article.publishedAt}>{published}</time>
+              {hero.pdf && (
+                <>
+                  <span className={styles.dateSep} aria-hidden="true">
+                    {' '}
+                    &mdash;{' '}
+                  </span>
+                  <Link href={hero.pdf} className={styles.pdf}>
+                    {hero.pdfLabel ?? 'Download as PDF'}
+                  </Link>
+                </>
+              )}
+            </p>
+          )}
+
           {/* Decorative: the masthead directly above already names the
               site, so repeating it to a screen reader is noise. */}
           <p className={styles.wordmark} aria-hidden="true">
@@ -77,36 +109,31 @@ export default function ReportHero({ article }: { article: Article }) {
           {article.authors.length > 0 && (
             <p className={styles.byline}>By {names}</p>
           )}
-          {article.publishedAt && (
-            <p className={styles.date}>
-              <time dateTime={article.publishedAt}>{published}</time>
-              {hero.pdf && (
-                <>
-                  <span className={styles.dateSep} aria-hidden="true">
-                    {' '}
-                    &mdash;{' '}
-                  </span>
-                  <Link href={hero.pdf} className={styles.pdf}>
-                    {hero.pdfLabel ?? 'Download as PDF'}
-                  </Link>
-                </>
-              )}
-            </p>
-          )}
         </div>
 
         {hero.image && (
           <div className={styles.art}>
-            <Image
-              src={hero.image}
-              alt={hero.imageAlt ?? ''}
-              width={2000}
-              height={1848}
-              // Above the fold on the page's most-shared URL, so it
-              // should never wait behind the lazy-loading queue.
-              priority
-              sizes="(max-width: 860px) 90vw, 50vw"
-            />
+            <picture>
+              {mobileArt && (
+                <source
+                  media="(max-width: 860px)"
+                  srcSet={mobileArt.srcSet}
+                  sizes={mobileArt.sizes}
+                  width={1664}
+                  height={918}
+                />
+              )}
+              <Image
+                src={hero.image}
+                alt={hero.imageAlt ?? ''}
+                width={2000}
+                height={1825}
+                // Above the fold on the page's most-shared URL, so it
+                // should never wait behind the lazy-loading queue.
+                priority
+                sizes="(max-width: 860px) 100vw, 50vw"
+              />
+            </picture>
           </div>
         )}
       </div>

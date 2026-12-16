@@ -16,7 +16,11 @@
   color: #fff;
   // Taller than the <body> band (400px) at every width, so the two
   // always overlap and never leave a seam.
-  min-height: 460px;
+  min-height: 400px;
+  // 2em of air below the artwork, not the panel: the paper hangs past the
+  // panel's floor, so without this the first paragraph sits flush against
+  // the bottom of the illustration at tablet widths.
+  margin-bottom: 2.25rem;
   // `clip` and not `hidden`: the artwork has to keep overflowing
   // downward onto the white, and only the sideways overflow from its
   // negative right margin needs cutting. `hidden` would make this a
@@ -48,7 +52,7 @@
   // panel's floor, which makes the overhang below a plain function of
   // the transform rather than padding arithmetic. The type block
   // carries its own bottom spacing instead.
-  padding: 3rem 42px 0;
+  padding: 2rem 42px 0;
   box-sizing: border-box;
   display: grid;
   // The artwork takes the larger share: it is the cover image, and the
@@ -133,11 +137,15 @@
 }
 
 .byline {
-  margin-bottom: 1.5rem;
+  margin: 0;
   line-height: 1.6;
 }
 
 .date {
+  // Sits above the wordmark, inside the bottom-aligned type column, so
+  // this margin is the gap you actually see — raising it lifts the date
+  // and leaves the rest of the type where it is.
+  margin: 0 0 9rem 0;
   // Matches the byline exactly in size and colour, so the two mono
   // lines read as a pair; weight is the only thing separating them.
   text-transform: uppercase;
@@ -167,6 +175,11 @@
 // out of the cover rather than sitting inside a box.
 .art {
   min-width: 0;
+  // The grid row is as tall as the type column, which now outgrows the
+  // picture. Bottom-aligned (the row default here) that pushed the art
+  // down off the newsletter bar every time the type got taller; pinned to
+  // the row's top it stays on the bar whatever the type does.
+  align-self: start;
   // Hangs past the panel's floor and its right edge so the paper looks
   // like it is sliding out of the cover. The panel deliberately does
   // not clip: the overhang onto the white below is the effect.
@@ -177,10 +190,22 @@
   // moves the pixels without touching layout, which is the only way to
   // get a real overhang here.
   margin-right: -10%;
-  // The artwork's canvas carries ~6% transparent padding below the
-  // paper, so the first 6% of this only cancels that out; the rest is
-  // the visible overhang onto the white below.
-  transform: translateY(calc(13% - 1em));
+  // How far the paper hangs past the panel's floor. The current
+  // artwork fills its canvas, so this is very nearly all visible
+  // overhang — swap in art with transparent padding and the first few
+  // percent will go on cancelling that out instead.
+  // Desktop: the picture runs the full depth of the panel. The translate
+  // cancels .inner's top padding so the top edge meets the newsletter bar
+  // above, and the scale — anchored to that same top edge, so it stays put —
+  // regrows the picture past the panel floor to keep the overhang. The
+  // 25px to the left is pure art direction, to sit the paper better
+  // against the type.
+  transform: translate(-25px, -2rem);
+
+  img {
+    transform: scale(1.12);
+    transform-origin: top center;
+  }
 }
 
 .art img {
@@ -231,6 +256,10 @@
     gap: 0;
   }
 
+  .date {
+    margin-bottom: 2.5rem;
+  }
+
   .text {
     order: 2;
     padding-bottom: 2.5rem;
@@ -238,11 +267,16 @@
 
   .art {
     order: 1;
+    width: 88%;
+
+    img {
+      transform: none;
+    }
+
     // Back in the flow: on a phone the panel is the full width of the
     // screen and there is nothing for the paper to hang over.
     margin: 0 auto 1.5rem;
     transform: none;
-    width: 88%;
   }
 
   .title {

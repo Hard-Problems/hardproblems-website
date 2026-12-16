@@ -39,6 +39,7 @@ function parseHero(data: Record<string, unknown>): ArticleHero | undefined {
     style: 'dark',
     title: str('title'),
     image: str('image') || undefined,
+    imageMobile: str('imageMobile') || undefined,
     imageAlt: str('imageAlt') || undefined,
     pdf: str('pdf') || undefined,
     pdfLabel: str('pdfLabel') || undefined
@@ -263,6 +264,9 @@ export type ArticleHero = {
   title: string;
   // Optional: a cover can be type-only.
   image?: string;
+  // Art-directed alternative for phones: the desktop cover is a tall
+  // composition that loses its detail at 375px wide.
+  imageMobile?: string;
   imageAlt?: string;
   // Optional download offered in the cover's top corner.
   pdf?: string;
