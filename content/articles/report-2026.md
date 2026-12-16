@@ -1,6 +1,6 @@
 ---
 title: 'What we want from work in 2026'
-slug: 'what-we-want-from-work-2026'
+slug: 'report-2026'
 
 excerpt: 'A report about what makes designers and product managers satisfied in their work.'
 
