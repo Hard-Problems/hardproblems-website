@@ -127,7 +127,7 @@ export default function ReportHero({ article }: { article: Article }) {
                 src={hero.image}
                 alt={hero.imageAlt ?? ''}
                 width={2000}
-                height={1825}
+                height={1824}
                 // Above the fold on the page's most-shared URL, so it
                 // should never wait behind the lazy-loading queue.
                 priority

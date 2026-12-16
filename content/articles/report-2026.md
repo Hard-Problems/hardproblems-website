@@ -42,7 +42,7 @@ featured: true
 hero:
   style: 'dark'
   title: '2026 report'
-  image: '/images/content/report-2026-hero-v2.webp'
+  image: '/images/content/report-2026-hero-v3.webp'
   imageMobile: '/images/content/report-2026-hero-mobile-v1.webp'
   imageAlt: 'What we want from work'
   pdf: '/downloads/report-2026.pdf'
