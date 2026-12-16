@@ -1,6 +1,6 @@
 ---
 title: 'What we want from work in 2026'
-slug: 'what-we-want-from-work-2026'
+slug: 'report-2026'
 
 excerpt: 'A report about what makes designers and product managers satisfied in their work.'
 
@@ -54,7 +54,7 @@ tabSets:
     tabs:
       - label: 'Overview'
         image: '/images/content/report-2026-satisfaction-overview.jpg'
-        alt: '1 in 3 of us are unsatisfied with work in 2026. 30% said they were fairly, very or completely dissatisfied; another 13% were neutral.'
+        alt: '1 in 3 of us are unsatisfied with work in 2026. 29% said they were fairly, very or completely dissatisfied; another 13% were neutral.'
         width: 2000
         height: 1471
       - label: 'Sector'
@@ -97,9 +97,9 @@ tabSets:
         height: 1552
       - label: 'Region'
         image: '/images/content/report-2026-security-region.jpg'
-        alt: 'Indians feel the least secure at 27%, behind Canada at 30%, the EU at 37%, and the UK and the USA at 41% each — fewer than half in any region feel secure.'
+        alt: 'Indians feel the least secure at 27%, behind Canada at 30%, the EU at 37%, and the UK at 40% and the USA at 41% — fewer than half in any region feel secure.'
         width: 2000
-        height: 1553
+        height: 1552
 
   - slot: 'tabs-burnout'
     tabs:
@@ -133,7 +133,7 @@ There isn't just one answer to that question, but we found some patterns. Many p
 
 We designed this survey to compare against job satisfaction reporting in wider professional fields than just design and product. In a [2015 international survey of workers](https://www.gesis.org/en/issp/data-and-documentation/work-orientations/2015) in 37 countries, 18% were less than fairly satisfied with their job, compared with 42% of our respondents who are working.<sup id="fnref-1"><a href="#fn-1">1</a></sup>
 
-This year, we found that <mark>30% of designers and PMs who are working said they are dissatisfied with their job</mark>, and <mark>17% of designers aren't proud of anything they made this year</mark>. Those numbers seem alarmingly high to us.
+This year, we found that <mark>29% of designers and PMs who are working said they are dissatisfied with their job</mark>, and <mark>17% of designers aren't proud of anything they made this year</mark>. Those numbers seem alarmingly high to us.
 
 <div id="tabs-satisfaction"></div>
 
@@ -200,7 +200,7 @@ Four in ten of the designers and PMs we surveyed in 2026 said they often or alwa
 
 Designers and PMs in smaller organizations were less likely to say they often or always feel burnt out by their work. We can see in the data that most of these smaller teams are freelancers, agencies, and small startups.<sup id="fnref-8"><a href="#fn-8">8</a></sup> There's not much difference once the organization is over 50 people. Newsflash! If you want to avoid burnout, go small, not big.
 
-![Freelancers and people working in small orgs are a lot less burnt out — 23% for solo workers against 43% at 1000+ people.](/images/content/report-2026-burnout-org-size.jpg){.normal-width}
+![Freelancers and people working in small orgs are a lot less burnt out — 27% for solo workers against 43% at 1000+ people.](/images/content/report-2026-burnout-org-size.jpg){.normal-width}
 
 Our friends at [Design Better](https://designbetter.com/design-report) noticed the same thing in a recent survey: small companies are hiring and bigger ones are firing. So, in a team of up to 10, it's a win-win: less burnout and more open roles, assuming those teams stay less than 10 people and/or avoid the factors that contribute to burnout in 10+ orgs.
 
@@ -222,7 +222,7 @@ We're curious about why service designers feel fairly positive. About half of th
 
 76% of service designers would recommend the career, as many as product managers and more than any other large role. They are also more proud of something they made this year compared to every other role, except founders.
 
-Why is that? Well, they use AI less than most roles (57% daily or more, against 66% of everyone else) and, from what we know about service design, they're more connected to users at the ground level. Presumably, similar to founders, service designers can get closer to the impact of their work on their user base. They employ a broader range of skills working directly with people too, perhaps, like design strategy, user research and stakeholder alignment, making their job more satisfying.
+Why is that? Well, they use AI less than most roles (58% daily or more, against 67% of everyone else) and, from what we know about service design, they're more connected to users at the ground level. Presumably, similar to founders, service designers can get closer to the impact of their work on their user base. They employ a broader range of skills working directly with people too, perhaps, like design strategy, user research and stakeholder alignment, making their job more satisfying.
 
 But, it's not all sunshine and rainbows. Some service designers are just as insecure about their job prospects as other roles. We have a hunch about this, which we plan to explore in future research.
 
@@ -273,7 +273,7 @@ Part of the reason we did this survey was to understand why designers and PMs fe
 
 People who have jobs with purpose are significantly more enthusiastic, less burnt out, and much less likely to leave the industry in the next 5 years.
 
-![Purpose pays off. Against people in jobs with no purpose, people in purpose-filled jobs are more satisfied (71% against 31%), more likely to be doing the work they hoped to (73% against 31%), more likely to recommend their career (70% against 41%), less burnt out (32% against 59%) and less likely to leave within 5 years (20% against 39%).](/images/content/report-2026-purpose-pays-off.jpg){.normal-width}
+![Purpose pays off. Against people in jobs with no purpose, people in purpose-filled jobs are more satisfied (66% against 27%), more likely to be doing the work they hoped to (73% against 31%), more likely to recommend their career (70% against 41%), less burnt out (32% against 59%) and less likely to leave within 5 years (20% against 39%).](/images/content/report-2026-purpose-pays-off.jpg){.normal-width}
 
 (Note that "purpose" doesn't necessarily mean that the person works at a nonprofit that saves children's lives. In our study, many people in more typical corporate roles found their work to be meaningful.)
 
@@ -308,19 +308,19 @@ Each of these personas represents about a quarter of respondents.
 <div class="persona-grid">
 <img src="/images/content/report-2026-persona-thriving.jpg" alt="Thriving: senior talent, away from commercial tech, half of all founders surveyed. 99% satisfied, 5% burnt out, 71% fairly paid, 88% expect to stay in this career. Enjoy their work, find meaning, and plan to stay.">
 <img src="/images/content/report-2026-persona-struggling.jpg" alt="Struggling: mid-career professionals at commercial tech companies; product, UX and UI designers. 7% satisfied, 71% burnt out, 53% fairly paid, 22% expect to stay in this career. Exhausted and disengaged; paid like everyone else.">
-<img src="/images/content/report-2026-persona-underpaid-believers.jpg" alt="Underpaid Believers: skewed to junior, majority Indians. 43% satisfied, 54% burnt out, 1% fairly paid, 69% expect to stay in this career. Believe in their work and want to stay on, but feel badly paid and undervalued.">
+<img src="/images/content/report-2026-persona-underpaid-believers.jpg" alt="Underpaid Believers: skewed to junior, a lot (32%) from India. 43% satisfied, 54% burnt out, 1% fairly paid, 69% expect to stay in this career. Believe in their work and want to stay on, but feel badly paid and undervalued.">
 <img src="/images/content/report-2026-persona-on-the-way-out.jpg" alt="On the way out: heaviest AI users, commercial tech, mid-career professionals. 74% satisfied, 32% burnt out, 81% paid fairly, 46% expect to stay in this career. Well-paid and fairly content, but not committed to the field.">
 </div>
 
 It's not too surprising that some people are <mark>thriving</mark>. All of the changes in 2026 present opportunities for the people who are well-positioned to adapt. If you're in one of the other groups, you're probably sick of hearing from the thriving people on LinkedIn.
 
-And, it's not at all surprising that many people are <mark>struggling</mark>. About a quarter of respondents think they're only 22% likely to still be in their career 5 years from now, they feel burnt out, and they have really low satisfaction.
+And, it's not at all surprising that many people are <mark>struggling</mark>. Three quarters of people in this group don't expect to stay in our industry for the next 5 years. They feel burnt out and they have really low satisfaction.
 
 The other two groups are particularly interesting.
 
 A large number are what we're calling <mark>underpaid believers</mark>. They are frustrated by lower-than-expected pay, they're not very satisfied, and half of them are burnt out. But, they still expect to stay. This group is particularly strong in India but is seen elsewhere too.
 
-And the last group are possibly <mark>on the way out</mark> of our industry even though they feel that they're paid fairly and they're relatively satisfied. A lot of senior people fit this description — things are still ok for them but they feel like it's time to move on as our industry goes through an earthquake of change.
+And the last group are possibly <mark>on the way out</mark> of our industry even though they feel that they're paid fairly and they're relatively satisfied. Surprisingly, the largest group of these people are mid-career, not just seniors. Things are still ok for them but they feel like it's time to move on as our industry goes through an earthquake of change.
 
 ## In 2026 my job feels like… {#my-job-feels-like}
 
@@ -341,9 +341,9 @@ Here are many of the responses to "My job in 2026 feels like…"{.quotes-intro}
 
 Unsurprisingly, AI is a dominant theme in 2026. It's very clear AI has thrown the workplace into chaos. When we asked people to describe their career in 2026, common themes were that more work was expected in less time, and it felt like the ground was shifting under people's feet.
 
-65% of respondents use AI daily or most of the time; only 6% rarely or never use it. Use is highest in commercial tech and among design managers and PMs. 75% of both groups use AI daily.
+65% of respondents use AI daily or most of the time; only 7% rarely or never use it. Use is highest in commercial tech and among design managers and PMs: about three quarters of each use AI daily or most of the time.
 
-AI use is lowest among visual, content and other designers (43% daily use) and in the public sector and nonprofits (45% daily use).
+AI use is lowest among visual, content and other designers (43% daily use) and in the public sector and nonprofits (47% daily use).
 
 ![Most say AI makes them more productive, but a third say it reduced the quality of their work. 61% say AI lets them be more productive, 40% that it improved their skillset and 37% that it freed them up to focus. Against that, 32% say it reduced the quality of their work while 26% say it improved quality, 25% feel isolated, 22% say it has taken the fun parts of the job and 8% that it replaced them.](/images/content/report-2026-ai-productivity.png){.normal-width}
 
@@ -351,7 +351,7 @@ People are really split on whether AI is improving or reducing quality. Maybe it
 
 ![People are split about AI's impact on quality: 41% say it is improving quality, 53% say it is reducing quality, and 6% feel it is doing both at the same time.](/images/content/report-2026-ai-quality-split.png){.normal-width}
 
-Unsurprisingly, people who felt more positive about AI are much less likely to feel burnt out.
+Only a third of people who feel mostly positive about AI are burnt out, compared with more than half (55%) of those who feel mostly negative. We can't say which way this runs: burnout may make people more cautious of AI, as much as the other way round.
 
 ## People designers and PMs admire {#people-that-are-admired}
 
@@ -364,7 +364,7 @@ A few themes emerged here too:
 - **Public sector designers.** There is a lot of respect for people who impacted design in governments. People named [Dana Chisnell](https://danachisnell.com/about/), [Jen Pahlka](https://en.wikipedia.org/wiki/Jennifer_Pahlka), [Cyd Harrell](https://cydharrell.com/) (a guest on our [new podcast](/podcast)!), [Lou Downe](https://loudowne.com/), the [Government Digital Service (GDS)](https://www.gov.uk/government/organisations/government-digital-service) team in the UK, and [Sarah Gold](https://sarah.gold).
 - **Celebrities.** Some people chose design pioneers like [Dieter Rams](https://en.wikipedia.org/wiki/Dieter_Rams), [Paul Rand](https://en.wikipedia.org/wiki/Paul_Rand), or [Ray and Charles Eames](https://en.wikipedia.org/wiki/Charles_and_Ray_Eames). And modern classics like [Susan Kare](https://en.wikipedia.org/wiki/Susan_Kare) and [Jony Ive](https://en.wikipedia.org/wiki/Jony_Ive) who made their fame at Apple.
 
-We think it's important to note that we received quite a few disillusioned responses. This was an optional question, yet 3% of our survey takers took a moment to literally say: "I don't know who my heroes are anymore", "most are cashing out", "struggling to admire anyone leading in the design field", etc.
+We think it's important to note that we received quite a few disillusioned responses. This was an optional question, about 5% of people who answered (around 15 of 292) took a moment to say: "I don't know who my heroes are anymore", "most are cashing out", "struggling to admire anyone leading in the design field", etc.
 
 ### The admiration list {#the-admiration-list}
 
