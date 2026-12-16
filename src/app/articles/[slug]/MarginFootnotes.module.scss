@@ -1,0 +1,89 @@
+// Margin-note layer. Only ever used above the WIDE_AT breakpoint in
+// MarginFootnotes.tsx (1200px) — below it nothing here is applied and
+// the notes render as the ordinary list at the foot of the article.
+// Between 1200 and 1380 the gutter is narrow, so the notes are tightened
+// rather than dropped; see the media query at the end of this file.
+
+.root {
+  // The anchor the absolutely-positioned notes are measured against.
+  position: relative;
+}
+
+// Sits on top of the reading column and overflows into the right-hand
+// page margin. It never takes pointer events, so it can't shadow the
+// article text underneath even if a note runs long.
+.layer {
+  position: absolute;
+  inset: 0 0 0 0;
+  pointer-events: none;
+}
+
+.note {
+  position: absolute;
+  // Clear the 760px reading column, then run down the page margin.
+  left: calc(100% + 2.75rem);
+  // As wide as the gutter allows, capped so the notes don't sprawl on a
+  // very wide display. Width is the main lever on how many lines a note
+  // takes, and a shorter note is one that can sit beside its own
+  // citation instead of being pushed down past the one above it.
+  width: min(17rem, calc((100vw - 760px) / 2 - 4.25rem));
+  pointer-events: auto;
+
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--color-text) 72%, transparent);
+
+  // A hairline above each note, echoing the rule under the article's
+  // own section headings.
+  border-top: 1px solid color-mix(in srgb, #aed8c1 70%, transparent);
+  padding-top: 0.5rem;
+
+  p {
+    margin: 0 0 0.6em 0;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  a {
+    color: var(--color-mid-green);
+  }
+}
+
+// The citation number, set in green to match the marker in the text.
+.noteNum {
+  display: block;
+  font-weight: 700;
+  font-size: var(--font-size-xs);
+  color: var(--color-mid-green);
+  margin-bottom: 0.2rem;
+}
+
+// Applied to the bottom list once its notes are showing in the margin.
+// Safe to remove from the flow entirely: the list is the last block in
+// the body, so nothing a note is positioned against sits below it — and
+// MarginFootnotes.tsx hides it BEFORE it measures, not after.
+.listHidden {
+  display: none;
+}
+
+// 1200-1379px: the gutter is roughly 175-250px here, against 310px+ at
+// the old 1380 cut-off. The notes still fit, but only once they give up
+// some of the gap to the reading column and some of the margin to the
+// window edge, and they read better a point smaller — at this width the
+// limit on a note is how TALL it gets, since a tall note is one that
+// pushes the next one away from its own citation.
+@media only screen and (min-width: 1200px) and (max-width: 1379px) {
+  .note {
+    left: calc(100% + 1.75rem);
+    width: calc((100vw - 760px) / 2 - 2.75rem);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+  }
+
+  .noteNum {
+    font-size: 0.6875rem;
+  }
+}

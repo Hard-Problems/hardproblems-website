@@ -49,7 +49,7 @@ _We created a job board with hundreds of design jobs related to climate change, 
 
 ![Ikigai diagram showing the four overlapping qualities of an ideal job](/images/content/hard-problems-job-board-ikigai.png){.float-right}
 
-In the classic Japanese [Ikigai framework](https://imagine.jhu.edu/resources/ikigai/), the ideal job must possess at least four key qualities:
+In the classic [Ikigai framework](https://imagine.jhu.edu/resources/ikigai/), the ideal job must possess at least four key qualities:
 
 <div class="hand-drawn-checklist">
 

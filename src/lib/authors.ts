@@ -88,6 +88,14 @@ Her work is driven by a strong commitment to advancing more equitable health out
     }
   },
   {
+    slug: 'arfita-vania-dewi',
+    name: 'Arfita Vania Dewi',
+    bio: `Hi, I design products, services, and systems, usually starting with a lot of questions and a problem that isn’t quite as straightforward as it first seems. I’m curious about why things work the way they do, how they could work better, and what it takes to get there, for the people using them and what it can do to create a bigger impact to the surrounding.`,
+    links: [
+      { label: 'LinkedIn', url: 'https://www.linkedin.com/in/arfitavania/' }
+    ]
+  },
+  {
     slug: 'kane-lincoln',
     name: 'Kane Lincoln',
     bio: `Over a seven-year period, I worked for a range of start- and scale-ups operating at the intersection of technology and social good. As the first or second hire at each organisation, I learned how to code, lead teams, and deal with complexity.

@@ -87,6 +87,9 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
     'figure',
     'figcaption',
     'video',
+    // <picture> + <source media> lets one figure ship a different
+    // crop to narrow and wide screens without downloading both.
+    'picture',
     'source',
     'iframe',
     'span',
@@ -185,7 +188,7 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
       'class',
       'id'
     ],
-    source: ['src', 'type'],
+    source: ['src', 'srcset', 'media', 'sizes', 'type'],
     iframe: [
       'src',
       'width',
@@ -237,6 +240,66 @@ export type ArticleAuthor = {
   slug?: string;
 };
 
+// One tab in a tabbed graphic. `width`/`height` are the image's real
+// pixel dimensions — they let the browser reserve the right box before
+// the file loads, so switching tabs never shifts the page.
+export type ArticleTab = {
+  label: string;
+  image: string;
+  alt?: string;
+  width?: number;
+  height?: number;
+};
+
+// A set of tabbed graphics, rendered by <ArticleTabs> wherever the
+// markdown body contains the matching empty marker div:
+//
+//   tabSets:
+//     - slot: 'tabs-burnout'
+//       tabs:
+//         - label: 'By region'
+//           image: '/images/content/report-2026-burnout-region.jpg'
+//           alt: 'Burnout rates by region'
+//
+//   ...and in the body:  <div id="tabs-burnout"></div>
+//
+// Keeping the tab data in frontmatter rather than in the body means the
+// markup never has to survive the HTML sanitiser, and the labels and
+// image paths stay structured instead of being scraped back out of HTML.
+export type ArticleTabSet = {
+  slot: string;
+  tabs: ArticleTab[];
+};
+
+function parseTabSets(data: Record<string, unknown>): ArticleTabSet[] {
+  if (!Array.isArray(data.tabSets)) return [];
+  return (data.tabSets as unknown[])
+    .map((set): ArticleTabSet | null => {
+      if (!set || typeof set !== 'object') return null;
+      const s = set as Record<string, unknown>;
+      if (typeof s.slot !== 'string' || !s.slot.trim()) return null;
+      if (!Array.isArray(s.tabs)) return null;
+      const tabs = (s.tabs as unknown[])
+        .map((tab): ArticleTab | null => {
+          if (!tab || typeof tab !== 'object') return null;
+          const x = tab as Record<string, unknown>;
+          if (typeof x.label !== 'string' || typeof x.image !== 'string') {
+            return null;
+          }
+          return {
+            label: x.label,
+            image: x.image,
+            alt: typeof x.alt === 'string' ? x.alt : '',
+            width: typeof x.width === 'number' ? x.width : undefined,
+            height: typeof x.height === 'number' ? x.height : undefined
+          };
+        })
+        .filter((x): x is ArticleTab => x !== null);
+      return tabs.length ? { slot: s.slot.trim(), tabs } : null;
+    })
+    .filter((x): x is ArticleTabSet => x !== null);
+}
+
 export type Article = {
   slug: string;
   title: string;
@@ -273,6 +336,8 @@ export type Article = {
   seoTitle?: string;
   seoDescription?: string;
   canonicalUrl?: string;
+  // Tabbed graphics keyed by the marker div they replace in the body.
+  tabSets: ArticleTabSet[];
   // Render the body as a Q&A: every <h2> becomes a question with a "Q"
   // marker, and the content up to the next <h2> becomes its answer with
   // a single "A" marker. Opt-in per article — see wrapQaSections().
@@ -322,20 +387,21 @@ function wrapQaSections(html: string): string {
 }
 
 function wrapImagesInLinks(html: string): string {
-  const tagRe = /<(\/?)(a|img)\b([^>]*)>/gi;
+  const tagRe = /<(\/?)(a|picture|img)\b([^>]*)>/gi;
   let result = '';
   let lastIndex = 0;
   let anchorDepth = 0;
+  let pictureDepth = 0;
   let m: RegExpExecArray | null;
   while ((m = tagRe.exec(html)) !== null) {
     result += html.slice(lastIndex, m.index);
     const [full, slash, tagName, attrs] = m;
-    if (tagName.toLowerCase() === 'a') {
-      if (slash === '/') {
-        anchorDepth = Math.max(0, anchorDepth - 1);
-      } else {
-        anchorDepth++;
-      }
+    const name = tagName.toLowerCase();
+    if (name === 'a' || name === 'picture') {
+      const depth = name === 'a' ? anchorDepth : pictureDepth;
+      const next = slash === '/' ? Math.max(0, depth - 1) : depth + 1;
+      if (name === 'a') anchorDepth = next;
+      else pictureDepth = next;
       result += full;
     } else {
       const isFloatRight =
@@ -345,7 +411,13 @@ function wrapImagesInLinks(html: string): string {
       const isDivider =
         /class\s*=\s*["'][^"']*\barticle-divider\b[^"']*["']/i.test(attrs);
       const srcMatch = attrs.match(/\bsrc\s*=\s*["']([^"']+)["']/i);
-      if (anchorDepth > 0 || isFloatRight || isDivider || !srcMatch) {
+      if (
+        anchorDepth > 0 ||
+        pictureDepth > 0 ||
+        isFloatRight ||
+        isDivider ||
+        !srcMatch
+      ) {
         result += full;
       } else {
         result += `<a href="${srcMatch[1]}" target="_blank" rel="noopener noreferrer" class="article-image-link">${full}</a>`;
@@ -410,6 +482,7 @@ function readArticleFile(filename: string): Article | null {
     seoTitle: data.seoTitle,
     seoDescription: data.seoDescription,
     canonicalUrl: data.canonicalUrl,
+    tabSets: parseTabSets(data as Record<string, unknown>),
     qa: isQa,
     content,
     contentHtml

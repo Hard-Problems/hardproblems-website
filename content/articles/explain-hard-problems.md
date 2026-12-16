@@ -62,7 +62,7 @@ There is a fundamental misalignment between many designers' professional aspirat
 
 Mahima echoed this frustration, noting that while human-centered design programs in India train students to tackle community health crises and childhood malnutrition, the market offers virtually no employment for such roles upon graduation. This structural disconnect, I argued, explains a widespread "malaise" and historic burnout within the design community, as highly compensated tech workers increasingly realize their labor yields little societal value compared to lower-paid professions like nursing or teaching.
 
-Invoking the Japanese philosophical framework of [Ikigai](https://en.wikipedia.org/wiki/Ikigai), I asserted that while many contemporary designers successfully align what they love, what they're skilled at, and what pays well, they fundamentally neglect what the world actually needs.
+Invoking the concept of [Ikigai](https://en.wikipedia.org/wiki/Ikigai), I asserted that while many contemporary designers successfully align what they love, what they're skilled at, and what pays well, they fundamentally neglect what the world actually needs.
 
 I emphasized my personal ethos by referencing a tattoo on my wrist: "Don't make anything unless it's necessary, but if it's necessary don't hesitate to make it beautiful."
 

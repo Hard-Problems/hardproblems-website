@@ -1,0 +1,195 @@
+// The people respondents named as someone whose work they admire.
+//
+// One column, deliberately. A two-up grid made this read as a directory
+// of cards to skim past; a single column of rows reads as a list of
+// people, which is what it is — and it gives the reason room to sit on
+// one or two lines instead of five.
+
+.wrap {
+  margin: 1.5em 0 2.5em;
+}
+
+// Scoped under `.wrap` on purpose. The article stylesheet sets
+// `.body ul { padding-left: 1.5rem }`, and an element+class selector
+// outweighs a bare class, so a plain `.list { padding: 0 }` lost and the
+// whole list sat indented — the icon column no longer lined up with the
+// left edge of the prose above it. Two classes outrank it.
+.wrap .list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.person {
+  display: grid;
+  // Fixed image column, everything else fluid, so every name in the list
+  // starts on the same vertical line.
+  grid-template-columns: 48px 1fr;
+  gap: 0 0.8rem;
+  // No rule between rows — the avatar column and the gap do the
+  // separating on their own. Slightly more padding than when a hairline
+  // carried the grouping, so the rows still read as distinct entries.
+  padding: 0.85rem 0;
+}
+
+// Every tile is framed the same way — photo or initials — so the column
+// reads as one set of objects: contents fill the box, inset by a 4px
+// white matte, inside a 1.5px black rule. `border-box` keeps the frame
+// within the 48px track, so every name starts on one vertical line —
+// which leaves a 37px picture, the matte and rule taking 11px of it.
+.avatar {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  background: #fff;
+  border: 1.5px solid #000;
+  padding: 4px;
+}
+
+// Three classes deep on purpose. The article stylesheet styles every
+// image in the body — `height: auto; margin: 2em auto`, plus a desktop
+// rule `.body img:not(.float-right)` that widens each image and shifts
+// it with margin-left/translateX so it bleeds into the page margins.
+// That selector weighs the same as a two-class one, so it was winning on
+// source order and leaving each photo stranded at the bottom of its
+// frame. At three classes this outranks it outright instead of relying
+// on which stylesheet loads last — the bleed's +50% margin and -50%
+// transform happened to cancel at this tile size, which would have
+// broken silently the next time the tile was resized.
+// Fills the matte so the whole picture is the hit area, not just a
+// box around it.
+.avatarLink {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.list .person .avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  transform: none;
+  // Square — `cover` keeps faces from stretching when the source photo
+  // isn't square itself.
+  object-fit: cover;
+}
+
+// Fills the matte the way a photo does, so a missing picture reads as a
+// tile in the same frame rather than as a gap in the column.
+.initials {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-pale-green);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-dark-green);
+}
+
+.text {
+  min-width: 0;
+}
+
+// Name and mention count share a baseline; the count is secondary, so it
+// is small and grey rather than a coloured pill competing with the link.
+//
+// Note the `.text` scoping on all three paragraphs: the article
+// stylesheet sets `.body p { margin: 0 0 1.2rem }`, which outweighs a
+// bare class and was adding a stray line of space under every one.
+.text .name {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.4;
+
+  a {
+    text-decoration: none;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-mid-green) 55%, transparent);
+
+    &:hover {
+      border-bottom-color: var(--color-mid-green);
+    }
+  }
+}
+
+.mentions {
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+  color: color-mix(in srgb, var(--color-text) 50%, transparent);
+  white-space: nowrap;
+}
+
+// Inline continuation of the name, so it takes the name's weight off
+// and sits at the same size rather than dropping to its own line.
+.role {
+  font-weight: 400;
+  color: color-mix(in srgb, var(--color-text) 65%, transparent);
+}
+
+// Greyed back so it reads as an absence rather than as something the
+// person who named them actually wrote.
+.text .reason.noReason {
+  color: color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+
+.text .reason {
+  margin: 0.2rem 0 0 0;
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+  // Reasons are one or two sentences; a measure keeps them from running
+  // the full width of a wide article column.
+  max-width: 46rem;
+}
+
+.more {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.moreButton {
+  appearance: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-dark-green);
+  border: 1px solid var(--color-dark-green);
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background: var(--color-mid-green);
+    border-color: var(--color-mid-green);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-mid-green);
+    outline-offset: 3px;
+  }
+}
+
+// Scoped under .wrap so it outweighs the article stylesheet's `.body p`,
+// which sets its own margin on every paragraph in the body and beats a
+// bare class. Without the extra class the spacing below silently does
+// nothing.
+.wrap .count {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  // Half a line clear of the button, so the count reads as a caption
+  // under it rather than as part of it.
+  margin: 1.45rem 0 0 0;
+  text-align: center;
+}

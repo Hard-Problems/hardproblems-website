@@ -30,7 +30,7 @@ image: '/images/content/thumb-daniel-burka-piece.jpg'
 imageAlt: 'Ikigai Venn diagram showing the four overlapping circles of a fulfilling career'
 
 seoTitle: 'The Missing Piece in Your Design Career'
-seoDescription: 'Many senior designers feel burned out despite great salaries. The Japanese concept of ikigai reveals why — and what to do about it.'
+seoDescription: 'Many senior designers feel burned out despite great salaries. The concept of ikigai reveals why — and what to do about it.'
 
 canonicalUrl: ''
 ---
@@ -43,7 +43,7 @@ Every few months, someone in my LinkedIn network proudly announces they've left 
 
 Don't get me wrong, part of me is genuinely happy for them. But I also feel a twinge of disappointment. Another highly skilled person, someone who benefited from decades of strong tech salaries and opportunities, is checking out of the field for good. They often express relief at leaving the corporate grind.
 
-It may be a bit cliché, but the Japanese concept of [ikigai](https://en.wikipedia.org/wiki/Ikigai) — often translated as "reason for being" — helps explain why so many senior technologists feel unfulfilled and burned out, despite all the objectively great parts of a tech career.
+It may be a bit cliché, but the concept of [ikigai](https://en.wikipedia.org/wiki/Ikigai) — often translated as "reason for being" — helps explain why so many senior technologists feel unfulfilled and burned out, despite all the objectively great parts of a tech career.
 
 ![Ikigai Venn diagram showing the four overlapping circles: what you love, what you are good at, what you can be paid for, and what the world needs](/images/content/daniel-burka-ikigai.png)
 

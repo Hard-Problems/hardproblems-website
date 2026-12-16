@@ -89,22 +89,35 @@
   letter-spacing: 0.05em;
 }
 
-// Mobile: stack each byline piece on its own line and hide the dot
-// separators. Each part is wrapped in a `<span>` in the JSX; the
-// separator " · " is a child `<span aria-hidden="true">` inside that
-// wrapper.
+// The date and the reading time are one unit of metadata, so they sit
+// together on a line of their own beneath the authors rather than
+// running on from the byline. A block, not a flex row: the author list
+// above is free to wrap over as many lines as it needs and this stays
+// put underneath it.
+.bylineMeta {
+  display: block;
+  margin-top: 0.75em;
+}
+
+// Keep each byline fact whole, along with the dot that introduces it.
+// Without this the date breaks at its own spaces, so a line ending
+// mid-date leaves a bare "15" hanging and "Dec 2026" starting the next
+// line, which reads as a stray number rather than a date; pinning only
+// the date instead left the dot stranded at the end of the line above.
+// Each part is wrapped in its own span containing its separator, so
+// this is exactly the set that should not break — and it leaves the
+// author list, the only part long enough to need to wrap, free to do so.
+.byline > span + span,
+.bylineMeta > span {
+  white-space: nowrap;
+}
+
+// Mobile: the metadata line is short enough to stay whole ("15 DEC 2026
+// · 18 MIN READ" fits a phone), so only the author line needs its own
+// row — which `.bylineMeta` already gives it at every width.
 @media only screen and (max-width: 999px) {
   .byline > span {
-    display: block;
-    margin-bottom: 0.75em;
-  }
-
-  .byline > span:last-child {
     margin-bottom: 0;
-  }
-
-  .byline > span > span[aria-hidden='true'] {
-    display: none;
   }
 
   // Drop the date + reading-time spans to xs so the meta line reads
@@ -117,6 +130,135 @@
 
 // Author byline link — keeps the byline's gray color (the wrapping
 // <strong> below provides the visual emphasis) and only changes on hover.
+// Persona cards — four separate images laid out as one band. One column
+// on a phone, two up on tablets, four across on desktop, where the row
+// also bleeds into the side margins the way a full-width image does.
+// Each card is 991px wide against roughly 300px of display at four up,
+// so it stays sharp at 2x and 3x without the upscaling that made the
+// single composite look soft.
+.body :global(.persona-grid) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 2.5em 0;
+
+  // The article stylesheet gives every body image its own margin and a
+  // desktop bleed; inside the grid the container owns both, so each
+  // cell has to be reset or the cards drift out of their tracks.
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    transform: none;
+  }
+
+  @media only screen and (min-width: 700px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  // Desktop fans the four out as a loose row of overlapping cards, each
+  // tilted a little, the way the set was drawn. Flex rather than grid
+  // here because the overlap comes from negative margins, which grid
+  // tracks resist. The angles and offsets are deliberately uneven — a
+  // repeating pattern reads as a mistake rather than as hand-placed.
+  @media only screen and (min-width: 1000px) {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: calc(100% + 160px);
+    margin-left: 50%;
+    // The row is wider and taller once the cards tilt, so it needs more
+    // clearance from the text above and below than the stacked layouts.
+    // The bottom gap is the larger of the two: the heading that follows
+    // starts a new section, and the tilted lower corners reach further
+    // down into it than a straight edge would.
+    margin-top: 3.5em;
+    margin-bottom: 6em;
+    transform: translateX(-50%);
+
+    // The article wraps every body image in a lightbox <a>, so the flex
+    // items are those links, not the images. The tilt has to go on the
+    // wrapper — put it on the image and all four become :nth-child(1)
+    // of their own link and share one angle.
+    > * {
+      display: block;
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      // Each card keeps its own white fill and drawn border, so the
+      // overlap reads as a stack rather than as clipping.
+      background: #fff;
+    }
+
+    // The overlap stays single-digit on purpose. The cards carry only
+    // ~6.5% of white margin inside their drawn border before the bars
+    // begin, and they shrink as the window narrows — at a 1000px window
+    // that margin is about 15px, so anything larger starts covering the
+    // bar labels on the card underneath.
+    // Left card sits on top, so the row layers the way the eye reads it.
+    > *:nth-child(1) {
+      z-index: 4;
+      transform: rotate(-2.1deg) translateY(-6px);
+    }
+
+    > *:nth-child(2) {
+      z-index: 3;
+      margin-left: -7px;
+      transform: rotate(1.4deg) translateY(5px);
+    }
+
+    > *:nth-child(3) {
+      z-index: 2;
+      margin-left: -6px;
+      transform: rotate(-1.1deg) translateY(-3px);
+    }
+
+    > *:nth-child(4) {
+      z-index: 1;
+      margin-left: -8px;
+      transform: rotate(2deg) translateY(7px);
+    }
+  }
+
+  @media only screen and (min-width: 1500px) {
+    width: calc(100% + 480px);
+  }
+}
+
+// Inline video. Scoped to its own class on purpose: the quote bricks
+// render <figure> inside .body too, so a bare element rule here would
+// restyle all 205 of them. The caption underneath is the article's
+// usual `_text_{.caption}` line, which pulls itself up with a negative
+// top margin — so this keeps the 2em bottom margin images use, or the
+// caption would sit too far from the video.
+.body :global(.video-figure) {
+  margin: 2em auto;
+
+  // Two thirds of the reading column on desktop. Left full width on
+  // mobile, where the column is already narrow enough that shrinking it
+  // further would make the UI in the clip unreadable.
+  @media only screen and (min-width: 1000px) {
+    width: 66%;
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// Each author's name is one unit. Every name sits in its own <strong>
+// (linked or not), so pinning that keeps "Mahima Chandak" from breaking
+// across the line and reading as two people. The byline still wraps
+// between names, which is the only place it should.
+.byline strong {
+  white-space: nowrap;
+}
+
 .authorLink,
 .authorLink:visited {
   color: inherit;
@@ -285,6 +427,14 @@
     margin: 0 0 1.2rem 0;
   }
 
+  // Extra breathing room above the line that introduces the quote wall,
+  // so it reads as the start of that block rather than as a trailing
+  // sentence of the themes list. Needs the element plus the class to
+  // outrank `.body p` above, which sets the margin shorthand.
+  p:global(.quotes-intro) {
+    margin-top: 1em;
+  }
+
   // Byline lives inside .body now (injected after the intro). Bump
   // specificity to .body .byline so its bottom margin wins over the
   // generic `.body p` rule above. Mobile uses a tighter gap because
@@ -294,8 +444,19 @@
   }
 
   @media only screen and (min-width: 1000px) {
+    // The byline is one line of facts, not body copy, so it runs past
+    // the 760px reading column instead of wrapping inside it — four
+    // authors plus the date and reading time need about 950px. Same
+    // centring trick the full-width images use: a 50% left margin plus
+    // a half-width shift keeps it centred on the column's axis at any
+    // width. The `min()` stops it reaching past the viewport at exactly
+    // 1000px, where the section's 42px gutters leave only 916px. Width
+    // and margin have to live here, beside the bottom margin: a bare
+    // `.byline` elsewhere loses to this two-class selector.
     .byline {
-      margin: 0 0 10em 0;
+      width: min(960px, calc(100vw - 84px));
+      margin: 0 0 10em 50%;
+      transform: translateX(-50%);
     }
   }
 
@@ -771,6 +932,32 @@
   pre:has(code:global(.wrap-text)) {
     white-space: pre-wrap;
     word-wrap: break-word;
+  }
+
+  // Highlighter pen for a sentence in the body — write `<mark>…</mark>`
+  // around it. Drawn as a gradient rather than a flat background so the
+  // ends taper the way a marker stroke does, and sitting a little
+  // proud of the text on each side so it reads as a stroke laid over
+  // the words rather than a label behind them.
+  //
+  // `box-decoration-break: clone` is what makes it survive a line
+  // break: without it a highlight spanning two lines gets one stroke
+  // stretched across the whole box, leaving the second line's leading
+  // edge unpainted.
+  mark {
+    background: linear-gradient(
+      101deg,
+      transparent 0.4%,
+      var(--color-light-green) 1.8%,
+      var(--color-light-green) 97.5%,
+      transparent 99.2%
+    );
+    color: inherit;
+    padding: 0.12em 0.22em;
+    margin: 0 -0.12em;
+    border-radius: 0.15em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   // Inline highlight for distinguishing key tokens inside a code block.
@@ -1441,4 +1628,85 @@
     max-width: 100%;
     margin: 1.5rem 0;
   }
+}
+
+// --- Footnotes -------------------------------------------------------
+// Authored once, as a numbered list at the foot of the article with
+// `<sup id="fnref-N"><a href="#fn-N">N</a></sup>` markers in the copy.
+// On a wide desktop MarginFootnotes.tsx lifts copies of the notes into
+// the right-hand page margin and hides the list; everywhere else — and
+// with JavaScript off — what you see is exactly what the markdown says:
+// a list you reach by a same-page anchor link.
+
+.body sup[id^='fnref-'] {
+  font-size: 0.72em;
+  line-height: 0;
+  font-weight: 700;
+  margin-left: 0.1em;
+}
+
+.body sup[id^='fnref-'] a,
+.body sup[id^='fnref-'] a:visited {
+  color: var(--color-mid-green);
+  text-decoration: none;
+  // A slightly larger hit area than the glyph, so the marker is
+  // tappable on a phone where it is the only way to reach the note.
+  padding: 0.35em 0.25em;
+  margin: -0.35em -0.25em;
+}
+
+.body sup[id^='fnref-'] a:hover,
+.body sup[id^='fnref-'] a:focus {
+  color: var(--color-dark-green);
+  text-decoration: underline;
+}
+
+.body :global(.footnotes) {
+  margin-top: 4.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid color-mix(in srgb, #aed8c1 60%, transparent);
+}
+
+.body :global(.footnotes) h2 {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 1.5rem 0;
+}
+
+.body :global(.footnotes-list) {
+  font-size: var(--font-size-sm);
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-text) 80%, transparent);
+  padding-left: 1.5rem;
+}
+
+.body :global(.footnotes-list) > li {
+  margin: 0 0 1.1rem 0;
+  // Clear the sticky site header when an anchor jumps here.
+  scroll-margin-top: 6rem;
+}
+
+// Highlight whichever note the reader just jumped to, so a list of ten
+// doesn't leave them hunting for the one they asked for.
+.body :global(.footnotes-list) > li:target {
+  background: var(--color-pick-bg);
+  box-shadow: 0 0 0 0.4rem var(--color-pick-bg);
+  border-radius: 2px;
+}
+
+.body :global(.footnote-back) {
+  margin-left: 0.4em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+// A <picture> wrapping an article image — used where a figure needs a
+// different crop on wide screens (e.g. the report's four personas, which
+// run 2x2 on a phone and 4-across on desktop). The <img> inside keeps
+// all the usual article-image styling; the wrapper just has to stop
+// being an inline box so the image's auto margins still centre it.
+.body picture {
+  display: block;
 }
