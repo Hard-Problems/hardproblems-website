@@ -89,15 +89,15 @@ tabSets:
         image: '/images/content/report-2026-security-role.jpg'
         alt: 'Founders feel the most secure at 55%. Design managers are the least, at 21%.'
         width: 2000
-        height: 1553
+        height: 1552
       - label: 'Sector'
         image: '/images/content/report-2026-security-sector.jpg'
         alt: 'People who work inside government or charities feel much more secure than others. Public sector 63%, nonprofit 54%, big tech 16%.'
         width: 2000
-        height: 1553
+        height: 1552
       - label: 'Region'
         image: '/images/content/report-2026-security-region.jpg'
-        alt: 'Indians feel the least secure at 27%, behind Canada at 30%, the EU at 37%, the UK at 40% and the USA at 41% — fewer than half in any region feel secure.'
+        alt: 'Indians feel the least secure at 27%, behind Canada at 30%, the EU at 37%, and the UK and the USA at 41% each — fewer than half in any region feel secure.'
         width: 2000
         height: 1553
 
@@ -161,13 +161,13 @@ The good news is 83% of people made something they're proud of. But that also me
 
 ## Career recommendations are thin on the ground {#dont-recommend}
 
-We asked everyone: "Would you recommend a career in [your field] to a younger friend?" A startling number — 38% — said no.
+We asked everyone: "Would you recommend a career in [your field] to a younger friend?" A startling number (38%) said "no".
 
 People working on design production itself are least likely to recommend their careers. Only about half did, consistent with [Lenny's Newsletter's](https://www.lennysnewsletter.com/p/how-tech-workers-are-feeling-in-2026) observation of whether tech workers would recommend their own field.
 
 There's no clear pattern by seniority. If anything, people with under 5 years' experience are the most likely to recommend the career (69%), and those with 5–9 years the least (55%).
 
-![Many designers would not recommend their careers. Half of UX designers wouldn't.](/images/content/report-2026-recommend.jpg){.normal-width}
+![Many designers would not recommend their careers. Almost half of UX designers wouldn't (49%), then graphic designers at 45% and design managers at 44%. Product managers and service designers are lowest, both at 24%.](/images/content/report-2026-recommend.jpg){.normal-width}
 
 ### People who see AI as harming their work are less likely to recommend their profession {#ai-is-a-key-driver}
 
@@ -198,7 +198,7 @@ Four in ten of the designers and PMs we surveyed in 2026 said they often or alwa
 
 ### Less burnout in smaller organizations {#less-burnout-in-smaller-orgs}
 
-Designers and PMs in smaller organizations were less likely to say they often or always feel burnt out by their work. We can see in the data that most of these smaller teams are freelancers, agencies, and small startups. There's not much difference once the organization is over 50 people. Newsflash! If you want to avoid burnout, go small, not big.
+Designers and PMs in smaller organizations were less likely to say they often or always feel burnt out by their work. We can see in the data that most of these smaller teams are freelancers, agencies, and small startups.<sup id="fnref-8"><a href="#fn-8">8</a></sup> There's not much difference once the organization is over 50 people. Newsflash! If you want to avoid burnout, go small, not big.
 
 ![Freelancers and people working in small orgs are a lot less burnt out — 23% for solo workers against 43% at 1000+ people.](/images/content/report-2026-burnout-org-size.jpg){.normal-width}
 
@@ -218,11 +218,11 @@ With power comes great satisfaction, apparently. It's not surprising, but it's a
 
 ### Service designers are positive outliers {#service-designers-are-outliers}
 
-We're curious about why service designers feel fairly positive. We can see that most service designers in the survey work in government or nonprofits, and people who work in those places tend to feel a strong sense of purpose.<sup id="fnref-8"><a href="#fn-8">8</a></sup> It's particularly interesting when you compare service designers to other roles in nonprofits or government: service designers are much happier comparatively.
+We're curious about why service designers feel fairly positive. About half of the service designers in the survey (20 of 38) work in government or nonprofits, and people who work in those places tend to feel a strong sense of purpose.<sup id="fnref-9"><a href="#fn-9">9</a></sup> Service designers in government and nonprofits seem happier than their colleagues: 80% are satisfied with their jobs, compared to 62% of people in other roles. With only 20 service designers in that group, the gap could be chance. But service designers in other sectors are also fairly satisfied (72%), which hints that the role itself may play a part.
 
-75% of service designers also recommended a career in service design, more than other roles in their fields. They are also more proud of something they made this year compared to every other role, except founders.
+76% of service designers would recommend the career, as many as product managers and more than any other large role. They are also more proud of something they made this year compared to every other role, except founders.
 
-Why is that? Well, we can see they use less AI than other roles and, from what we know about service design, they're more connected to users at the ground level. Presumably, similar to founders, service designers can get closer to the impact of their work on their user base. They employ a broader range of skills working directly with people too, perhaps, like design strategy, user research and stakeholder alignment, making their job more satisfying.
+Why is that? Well, they use AI less than most roles (57% daily or more, against 66% of everyone else) and, from what we know about service design, they're more connected to users at the ground level. Presumably, similar to founders, service designers can get closer to the impact of their work on their user base. They employ a broader range of skills working directly with people too, perhaps, like design strategy, user research and stakeholder alignment, making their job more satisfying.
 
 But, it's not all sunshine and rainbows. Some service designers are just as insecure about their job prospects as other roles. We have a hunch about this, which we plan to explore in future research.
 
@@ -230,21 +230,22 @@ But, it's not all sunshine and rainbows. Some service designers are just as inse
 
 ## Purpose makes work satisfying {#purpose-drives-satisfaction}
 
-We designed a lot of our survey to align with the Japanese concept of [_Ikigai_](https://en.wikipedia.org/wiki/Ikigai), "a reason for being". Why do we get out of bed in the morning to do what we do? Generally, there are four factors: purpose, pay, skill, and being useful to society.
+We designed a lot of our survey to align with the Japanese concept of [_Ikigai_](https://en.wikipedia.org/wiki/Ikigai), "a reason for being". Why do we get out of bed in the morning to do what we do? Generally, there are four factors: doing what you love, being good at it, being paid for it, and doing what the world needs.
 
 The survey results supported this:
 
-- **Purpose** stands out. People who feel their work helps society told us they're more satisfied with their jobs and they enjoy their work more.
+- **Enjoyment** matters most. People who are enthusiastic about their work are by far the most satisfied.
+- **Usefulness to society** stands out. People who feel their work helps society told us they're more satisfied with their jobs and they enjoy their work more.
 - **Pay** is different. People who feel fairly paid are more satisfied with their jobs, but they don't enjoy the work any more than people who feel underpaid. Fair pay makes a job feel like a good situation without necessarily making the work more enjoyable.
 - **Skill** doesn't have a lot of effect. In our data, people who feel skilled at their job enjoy their work more, but it barely changes how satisfied they are with their job overall.
 
-So according to _Ikigai_, a great job needs: work that matters, fair pay, and work you feel that you're good at. Only a quarter of people in our survey had strong scores across the board.
+So according to _Ikigai_, a great job needs: work you enjoy, work that matters, fair pay, and work you feel you're good at. Only a quarter of people in our survey had strong scores across the board.
 
-![Only a quarter of people have all 4 parts of Ikigai: 26% score on loving it, being good at it, being paid for it and the world needing it.](/images/content/report-2026-ikigai.jpg){.normal-width}
+![Only a quarter of people have all 4 parts of Ikigai: 26% score on all of loving it (61%), being good at it (87%), being paid for it (54%) and the world needing it (69%).](/images/content/report-2026-ikigai.jpg){.normal-width}
 
 ### Low pay is a big factor {#low-pay-is-a-big-factor}
 
-We were surprised how many designers felt underpaid. Especially in the tech-centric cities in the USA, high-end designers can have exorbitant salaries. A typical staff product designer at a big tech company in San Francisco can earn $500,000 in 2026! Yet according to our data, almost half of junior designers and PMs feel underpaid, and so does 25% of everyone else.
+We were surprised how many junior designers and PMs felt underpaid. Especially in the tech-centric cities in the USA, high-end designers can have exorbitant salaries. A typical staff product designer at a big tech company in San Francisco can earn $500,000 in 2026! Yet according to our data, almost half of junior designers and PMs feel underpaid, and so does 25% of everyone else.
 
 We think people likely benchmark themselves against the peers in engineering or leadership who usually make higher salaries. Designers and PMs who aren't in San Francisco or New York City get paid a lot less, and many people don't get paid the big bucks at Google and Anthropic.
 
@@ -260,9 +261,9 @@ In one part of the survey, people were asked to pick between two jobs. The jobs 
 
 _The job choice exercise from our survey_{.caption}
 
-Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. A job that "directly does good in the world" was a lot more likely to be chosen than one that "helps businesses grow". Almost everyone we surveyed seemed like they would give up part of their pay to do work that had more benefit to society.
+Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. A job that "directly does good in the world" was a lot more likely to be chosen than one that "helps businesses grow". On average, people were willing to give up part of their pay to do work that had more benefit to society. When a "does good" job paid less than a "helps businesses grow" job, people took it 46% of the time.
 
-It's pretty well established that people feel losing pay more than gaining it.<sup id="fnref-9"><a href="#fn-9">9</a></sup> In our choice experiment, we found that a 30% cut hurt about twice as much as a 30% pay raise helped. So in practice, doing good balances out a pay cut of about 20%. A fair interpretation of the data is to say that <mark>people would take a pay cut of about ⅕ to ⅓ of their pay to do work that benefits society directly.</mark>
+It's pretty well established that people feel losing pay more than gaining it.<sup id="fnref-10"><a href="#fn-10">10</a></sup> In our choice experiment, we found that a 30% cut hurt about twice as much as a 30% pay raise helped. So in practice, doing good balances out a pay cut of about 20%. Its pull falls between that of a 15% and a 30% pay cut. A fair interpretation of the data is to say that <mark>people would take a pay cut of about ⅕ to ⅓ of their pay to do work that benefits society directly.</mark>
 
 This is encouraging albeit as fabricated survey choices with nothing at stake. When push comes to shove, real job offers carry more risk and people may not actually be willing to carry through with their good intentions. "Doing good in the world" means different things to different people, so there's wiggle room there too.
 
@@ -272,28 +273,28 @@ Part of the reason we did this survey was to understand why designers and PMs fe
 
 People who have jobs with purpose are significantly more enthusiastic, less burnt out, and much less likely to leave the industry in the next 5 years.
 
-![Purpose pays off. People in purpose-filled jobs are more satisfied, more likely to be doing the work they hoped to, more likely to recommend their career, less burnt out and less likely to leave within 5 years.](/images/content/report-2026-purpose-pays-off.jpg){.normal-width}
+![Purpose pays off. Against people in jobs with no purpose, people in purpose-filled jobs are more satisfied (71% against 31%), more likely to be doing the work they hoped to (73% against 31%), more likely to recommend their career (70% against 41%), less burnt out (32% against 59%) and less likely to leave within 5 years (20% against 39%).](/images/content/report-2026-purpose-pays-off.jpg){.normal-width}
 
 (Note that "purpose" doesn't necessarily mean that the person works at a nonprofit that saves children's lives. In our study, many people in more typical corporate roles found their work to be meaningful.)
 
-If we look at "purpose" as a factor in our survey we were honestly a bit surprised how high the scores were: 69% of respondents thought their work benefits society. But, compare it to the same question, asked to a broad swath of European workers, and 75% of workers across industries felt like their job had meaning in the world. With that lens, the respondents in our survey are more pessimistic than the average worker in Europe.
+We were surprised at first by how many respondents, 69%, said their work benefits society. But that turns out to be fairly typical: in the 2015 International Social Survey Programme, 75% of workers across 37 countries said their job was useful to society, including 69% in Great Britain and 80% in the US.
 
 The power of purpose over pay warrants more study.
 
-## If not purpose, then what _are_ we prioritizing? {#what-are-we-prioritizing}
+## What people prioritize changes with experience {#what-are-we-prioritizing}
 
 We asked designers what they would prioritize in their career now. We found that priorities shift along with experience:
 
 - **Juniors** prioritize career growth, money, and creative freedom.
 - **Mid-career people** start to prioritize purpose and autonomy.
-- **Seniors** seek purpose and autonomy more than money, career growth, or creative freedom.
-- **_Everyone_** prioritizes work/life balance, being on a great team, and having a great manager.
+- **Seniors** put purpose and work/life balance first; money, career growth and creative freedom matter less. Autonomy rises with experience but still ranks below money (30% vs 38%).
+- **_Everyone_** prioritizes work/life balance and being on a great team.
 
 ![With experience people seek more purpose. Money takes lower priority — it falls from 1st among people with under 5 years' experience to 4th among those with 20 or more.](/images/content/report-2026-priorities.jpg){.normal-width}
 
 ### Our thoughts: {#our-thoughts-priorities}
 
-- <mark>**Craft may not be as valued as you'd think.**</mark> It's interesting, despite how much the term "craft" seems to be discussed by designers online, in our survey "craft" wasn't that important to anyone and was even less important as people gained seniority.<sup id="fnref-10"><a href="#fn-10">10</a></sup> Surprisingly, "craft" wasn't any more important to people who identified as graphic or brand designers.
+- <mark>**Craft may not be as valued as you'd think.**</mark> It's interesting, despite how much the term "craft" seems to be discussed by designers online, in our survey "craft" wasn't that important to anyone and was even less important as people gained seniority.<sup id="fnref-11"><a href="#fn-11">11</a></sup> Surprisingly, "craft" wasn't any more important to people who identified as graphic (n=24) or brand designers (n=9). Product designers picked craft most (23%).
 - <mark>**Money is important early.**</mark> Young people are eager to land a high-paying job at a big tech employer to prove their worth and gain status. I.e., "Yay, I'm one of them, a designer, and my parents/friends have heard of it, even if they don't actually know what design is." And perhaps to get on the high-earning ladder before larger commitments kick in like starting a family or becoming a homeowner.
 - <mark>**Autonomy is less important to newcomers**</mark>, likely because they are still learning, eager for mentorship and it's anticipated that you will be told what to do, when to do it, and even how. However, with more experience, designers and PMs naturally seek more autonomy in order to have more ownership over the outcomes they're shaping. But interestingly it levels out mid-career.
 - <mark>**Career growth follows a predictable trajectory.**</mark> Matters a lot at the outset and less so further into your career as one starts to think about retiring, perhaps.
@@ -311,7 +312,7 @@ Each of these personas represents about a quarter of respondents.
 <img src="/images/content/report-2026-persona-on-the-way-out.jpg" alt="On the way out: heaviest AI users, commercial tech, mid-career professionals. 74% satisfied, 32% burnt out, 81% paid fairly, 46% expect to stay in this career. Well-paid and fairly content, but not committed to the field.">
 </div>
 
-It's not too surprising that some people are <mark>thriving</mark>. All of the change in 2026 presents opportunities for the people who are well-positioned to adapt. If you're in one of the other groups, you're probably sick of hearing from the thriving people on LinkedIn.
+It's not too surprising that some people are <mark>thriving</mark>. All of the changes in 2026 present opportunities for the people who are well-positioned to adapt. If you're in one of the other groups, you're probably sick of hearing from the thriving people on LinkedIn.
 
 And, it's not at all surprising that many people are <mark>struggling</mark>. About a quarter of respondents think they're only 22% likely to still be in their career 5 years from now, they feel burnt out, and they have really low satisfaction.
 
@@ -344,6 +345,8 @@ Unsurprisingly, AI is a dominant theme in 2026. It's very clear AI has thrown th
 
 AI use is lowest among visual, content and other designers (43% daily use) and in the public sector and nonprofits (45% daily use).
 
+![Most say AI makes them more productive, but a third say it reduced the quality of their work. 61% say AI lets them be more productive, 40% that it improved their skillset and 37% that it freed them up to focus. Against that, 32% say it reduced the quality of their work while 26% say it improved quality, 25% feel isolated, 22% say it has taken the fun parts of the job and 8% that it replaced them.](/images/content/report-2026-ai-productivity.png){.normal-width}
+
 People are really split on whether AI is improving or reducing quality. Maybe it's doing both at the same time? In our experience that's totally possible.
 
 ![People are split about AI's impact on quality: 41% say it is improving quality, 53% say it is reducing quality, and 6% feel it is doing both at the same time.](/images/content/report-2026-ai-quality-split.png){.normal-width}
@@ -372,6 +375,18 @@ Everyone named below was named by someone who took the survey, with the reason t
 ### Projects and organizations that are admired {#projects-and-organizations-that-are-admired}
 
 <div id="admired-projects"></div>
+
+## Conclusion {#conclusion}
+
+We already wrote a lot, so we'll keep this conclusion short and sweet. 2026 is ending, but the ground under our feet is unlikely to stop shifting in the coming year.
+
+The big takeaways that we take from our survey data are that designers and PMs with more purpose in their work are likely to be more resilient to change and that people (a bit surprisingly!) are willing to give up some cash compensation to work on projects that have more purpose.
+
+We aren't going to tell you to embrace or shun AI, but from all of the data, AI is clearly a big factor that is shaping who is happier and who is burnt to a crisp right now. In the middle of the commotion, it's hard to know where things will land for designers and PMs.
+
+Smaller organizations might actually be better shelter in the storm. Designers and PMs at smaller companies and organizations are clearly more satisfied and less burnt out, especially compared to people at big tech companies. And, people in nonprofits and government roles are relatively satisfied too.
+
+This is our first ever report (we are a fairly new nonprofit) but we hope to make this an annual report so we can compare how everyone feels next year. Hopefully there will be fewer people who are burnt out and ready to walk out the door.
 
 ![](/images/squiggle.png){.article-divider aria-hidden="true"}
 
@@ -432,12 +447,13 @@ We are certainly not the only group to do a survey of technologists or designers
 <li id="fn-6">We asked survey takers "Think back to why you started. Are you doing the kind of work you hoped you would?" 37% of the people who currently have a job said "no." There is a lot of wiggle room for interpreting this response, not all of them negative, but it's still striking. People in the largest organizations, big tech and enterprise companies, are much more likely (half of them) to say "no." <a class="footnote-back" href="#fnref-6">↩</a></li>
 
 <li id="fn-7">Note that we grouped EU countries together for a larger N size and many countries were excluded because we had too few local responses to the survey. <a class="footnote-back" href="#fnref-7">↩</a></li>
+<li id="fn-8">The gap holds when we compare people in the same role, career stage, region and type of organization: about 12 points less burnout in organizations under 10 people. Most 'just me' respondents are self-employed.<a class="footnote-back" href="#fnref-8">↩</a></li>
 
-<li id="fn-8">People who work in government jobs or at nonprofits are much more likely to say their job has a lot of purpose. In our data, 89% of people at government or nonprofit jobs 'agree' or 'strongly agree' with the prompt "My job is useful to society" vs. 65% of respondents who don't work in those jobs. <a class="footnote-back" href="#fnref-8">↩</a></li>
+<li id="fn-9">People who work in government jobs or at nonprofits are much more likely to say their job has a lot of purpose. In our data, 89% of people at government or nonprofit jobs 'agree' or 'strongly agree' with the prompt "My job is useful to society" vs. 65% of respondents who don't work in those jobs. <a class="footnote-back" href="#fnref-9">↩</a></li>
 
-<li id="fn-9">This analysis is strongly supported by existing theories like "Loss aversion," introduced by Daniel Kahneman and Amos Tversky in 1979. People feel the pain of a loss more strongly than the pleasure of an equal gain. <a class="footnote-back" href="#fnref-9">↩</a></li>
+<li id="fn-10">This analysis is strongly supported by existing theories like "Loss aversion," introduced by Daniel Kahneman and Amos Tversky in 1979. People feel the pain of a loss more strongly than the pleasure of an equal gain. <a class="footnote-back" href="#fnref-10">↩</a></li>
 
-<li id="fn-10">Only 16% of respondents put craft among the 2–3 things that matter most to them, and that falls from 25% of people early in their career to 9% of those with 20+ years of experience. <a class="footnote-back" href="#fnref-10">↩</a></li>
+<li id="fn-11">Only 16% of respondents put craft among the 2–3 things that matter most to them, and that falls from 25% of people early in their career to 9% of those with 20+ years of experience. <a class="footnote-back" href="#fnref-11">↩</a></li>
 </ol>
 
 </div>
