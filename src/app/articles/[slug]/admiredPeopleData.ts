@@ -251,9 +251,9 @@ export const ADMIRED_PEOPLE: AdmiredPerson[] = [
   {
     name: 'Jared Spool',
     mentions: 2,
-    role: 'Founder of UIE and co-founder of Center Centre; long-time UX researcher and speaker. (jaredspool.com is now a parked domain.)',
+    role: 'Founder of UIE and co-founder of Center Centre; long-time UX researcher and speaker.',
     reason: 'For bridging UX and business, and bringing structure to chaos.',
-    url: 'https://centercentre.com/jared-spool/'
+    url: 'https://www.linkedin.com/in/jmspool/'
   },
   {
     name: 'Claire Vo',
@@ -1278,9 +1278,9 @@ export const ADMIRED_PEOPLE: AdmiredPerson[] = [
   {
     name: 'Josh Seiden',
     mentions: 1,
-    role: 'Co-author of Lean UX and author of Outcomes Over Output; design and product consultant. (https on this domain fails; http returns 200.)',
+    role: 'Co-author of Lean UX and author of Outcomes Over Output; design and product consultant.',
     reason: 'For bridging UX and the real business world.',
-    url: 'http://joshseiden.com/'
+    url: 'https://www.joshuaseiden.com/'
   },
   {
     name: 'Saeideh Bakhshi',
