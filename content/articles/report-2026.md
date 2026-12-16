@@ -192,7 +192,7 @@ People who aren't doing the work they expected are half as likely to be satisfie
 
 ## 39% of designers and PMs feel burnt out by their work {#burnt-out}
 
-Four in ten of the designers and PMs we surveyed in 2026 said they often or always feel burnt out by their work. The rate was highest in the United States (45%), followed by India (41%), and the United Kingdom (37%). Burnout was also more common at mid-size and large companies.<sup id="fnref-7"><a href="#fn-7">7</a></sup>
+Four in ten of the designers and PMs we surveyed in 2026 said they often or always feel burnt out by their work. The rate was highest in the United States (45%), followed by India (41%), and the United Kingdom (37%).<sup id="fnref-7"><a href="#fn-7">7</a></sup> Burnout was also more common at mid-size and large companies.
 
 <div id="tabs-burnout"></div>
 
@@ -218,7 +218,7 @@ With power comes great satisfaction, apparently. It's not surprising, but it's a
 
 ### Service designers are positive outliers {#service-designers-are-outliers}
 
-We're curious about why service designers feel fairly positive. About half of the service designers in the survey (20 of 38) work in government or nonprofits, and people who work in those places tend to feel a strong sense of purpose.<sup id="fnref-9"><a href="#fn-9">9</a></sup> Service designers in government and nonprofits seem happier than their colleagues: 80% are satisfied with their jobs, compared to 62% of people in other roles. With only 20 service designers in that group, the gap could be chance. But service designers in other sectors are also fairly satisfied (72%), which hints that the role itself may play a part.
+We're curious about why service designers feel fairly positive. About half of the service designers in the survey (20 of 38) work in government or nonprofits, and people who work in those places tend to feel a strong sense of purpose.<sup id="fnref-9"><a href="#fn-9">9</a></sup> Service designers in government and nonprofits seem happier than their colleagues: 80% are satisfied with their jobs, compared to 62% of people in other roles at government and nonprofit organizations. With only 20 service designers in that group, the gap could be chance. But service designers in other sectors are also fairly satisfied (72%), which hints that the role itself may play a part.
 
 76% of service designers would recommend the career, as many as product managers and more than any other large role. They are also more proud of something they made this year compared to every other role, except founders.
 
@@ -245,7 +245,7 @@ So according to _Ikigai_, a great job needs: work you enjoy, work that matters, 
 
 ### Low pay is a big factor {#low-pay-is-a-big-factor}
 
-We were surprised how many junior designers and PMs felt underpaid. Especially in the tech-centric cities in the USA, high-end designers can have exorbitant salaries. A typical staff product designer at a big tech company in San Francisco can earn $500,000 in 2026! Yet according to our data, almost half of junior designers and PMs feel underpaid, and so does 25% of everyone else.
+We were surprised how many junior designers and PMs felt underpaid. Especially in the tech-centric cities in the USA, high-end designers can have exorbitant salaries. A typical staff product designer at a big tech company in San Francisco makes about $500,000 a year!<sup id="fnref-10"><a href="#fn-10">10</a></sup> Yet according to our data, almost half of junior designers and PMs feel underpaid, and so does 25% of everyone else.
 
 We think people likely benchmark themselves against the peers in engineering or leadership who usually make higher salaries. Designers and PMs who aren't in San Francisco or New York City get paid a lot less, and many people don't get paid the big bucks at Google and Anthropic.
 
@@ -253,7 +253,7 @@ We think people likely benchmark themselves against the peers in engineering or 
 
 We found very strong evidence that people are willing to sacrifice pay for a job with more purpose (at least in theory).
 
-In one part of the survey, people were asked to pick between two jobs. The jobs differed in pay, mission, the type of organisation, the brand, and the work. Because the combinations were mixed at random, we can see how much each factor changed what people picked.
+In one part of the survey, people were asked to pick between two jobs. The jobs differed in pay, mission, the type of organization, the brand, and the work. Because the combinations were mixed at random, we can see how much each factor changed what people picked.
 
 <figure class="video-figure">
   <video src="/videos/job-choice-ui.mp4" width="1032" height="504" autoplay loop muted playsinline controls></video>
@@ -263,7 +263,7 @@ _The job choice exercise from our survey_{.caption}
 
 Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. A job that "directly does good in the world" was a lot more likely to be chosen than one that "helps businesses grow". On average, people were willing to give up part of their pay to do work that had more benefit to society. When a "does good" job paid less than a "helps businesses grow" job, people took it 46% of the time.
 
-It's pretty well established that people feel losing pay more than gaining it.<sup id="fnref-10"><a href="#fn-10">10</a></sup> In our choice experiment, we found that a 30% cut hurt about twice as much as a 30% pay raise helped. So in practice, doing good balances out a pay cut of about 20%. Its pull falls between that of a 15% and a 30% pay cut. A fair interpretation of the data is to say that <mark>people would take a pay cut of about ⅕ to ⅓ of their pay to do work that benefits society directly.</mark>
+It's pretty well established that people feel losing pay more than gaining it.<sup id="fnref-11"><a href="#fn-11">11</a></sup> In our choice experiment, we found that a 30% cut hurt about twice as much as a 30% pay raise helped. So in practice, doing good balances out a pay cut of about 20%. Its pull falls between that of a 15% and a 30% pay cut. A fair interpretation of the data is to say that <mark>people would take a pay cut of about ⅕ to ⅓ of their pay to do work that benefits society directly.</mark>
 
 This is encouraging albeit as fabricated survey choices with nothing at stake. When push comes to shove, real job offers carry more risk and people may not actually be willing to carry through with their good intentions. "Doing good in the world" means different things to different people, so there's wiggle room there too.
 
@@ -285,7 +285,7 @@ The power of purpose over pay warrants more study.
 
 We asked designers what they would prioritize in their career now. We found that priorities shift along with experience:
 
-- **Juniors** prioritize career growth, money, and creative freedom.
+- **Juniors** prioritize money and career growth, and care more about creative freedom than more experienced people do.
 - **Mid-career people** start to prioritize purpose and autonomy.
 - **Seniors** put purpose and work/life balance first; money, career growth and creative freedom matter less. Autonomy rises with experience but still ranks below money (30% vs 38%).
 - **_Everyone_** prioritizes work/life balance and being on a great team.
@@ -294,7 +294,7 @@ We asked designers what they would prioritize in their career now. We found that
 
 ### Our thoughts: {#our-thoughts-priorities}
 
-- <mark>**Craft may not be as valued as you'd think.**</mark> It's interesting, despite how much the term "craft" seems to be discussed by designers online, in our survey "craft" wasn't that important to anyone and was even less important as people gained seniority.<sup id="fnref-11"><a href="#fn-11">11</a></sup> Surprisingly, "craft" wasn't any more important to people who identified as graphic (n=24) or brand designers (n=9). Product designers picked craft most (23%).
+- <mark>**Craft may not be as valued as you'd think.**</mark> It's interesting, despite how much the term "craft" seems to be discussed by designers online, in our survey "craft" wasn't that important to anyone and was even less important as people gained seniority.<sup id="fnref-12"><a href="#fn-12">12</a></sup> Surprisingly, "craft" wasn't any more important to people who identified as graphic (n=24) or brand designers (n=9). Product designers picked craft most (23%).
 - <mark>**Money is important early.**</mark> Young people are eager to land a high-paying job at a big tech employer to prove their worth and gain status. I.e., "Yay, I'm one of them, a designer, and my parents/friends have heard of it, even if they don't actually know what design is." And perhaps to get on the high-earning ladder before larger commitments kick in like starting a family or becoming a homeowner.
 - <mark>**Autonomy is less important to newcomers**</mark>, likely because they are still learning, eager for mentorship and it's anticipated that you will be told what to do, when to do it, and even how. However, with more experience, designers and PMs naturally seek more autonomy in order to have more ownership over the outcomes they're shaping. But interestingly it levels out mid-career.
 - <mark>**Career growth follows a predictable trajectory.**</mark> Matters a lot at the outset and less so further into your career as one starts to think about retiring, perhaps.
@@ -330,7 +330,7 @@ People are really worried about AI taking over their jobs, AI slop reducing the 
 
 - "Everyone thinks they can design now"
 - "Building the plane while flying it"
-- "Juniors are being shut out of the job"
+- "I'm thankful I'm not a junior right now"
 - "Janitors of the digital products industry"
 
 Here are many of the responses to "My job in 2026 feels like…"{.quotes-intro}
@@ -359,10 +359,10 @@ We think that it's important that professionals have people who they can look up
 
 A few themes emerged here too:
 
-- **Truth tellers.** The top people who were nominated many times were described as speaking the truth about the industry. People like [Erika Hall](https://www.muledesign.com/about-us), [Mike Monteiro](https://www.mikemonteiro.com/), [Sara Wachter-Boettcher](https://www.sarawb.com/), [Pavel Samsonov](https://pavelsamsonov.com/), and [Timnit Gebru](https://dair-institute.org/team/timnit-gebru/).
+- **Truth tellers.** Many of the people nominated were described as speaking the truth about the industry. People like [Erika Hall](https://www.muledesign.com/about-us), [Mike Monteiro](https://www.mikemonteiro.com/), [Sara Wachter-Boettcher](https://www.sarawb.com/), [Pavel Samsonov](https://pavelsamsonov.com/), and [Timnit Gebru](https://dair-institute.org/team/timnit-gebru/).
 - **Teachers and mentors.** Sharing through teaching, writing, mentoring and giving tools away free is also important. People like [Lou Rosenfeld](https://en.wikipedia.org/wiki/Louis_Rosenfeld), [Vitaly Friedman](https://www.smashingmagazine.com/author/vitaly-friedman/), [Julie Zhuo](https://www.juliezhuo.com/), [Josh Puckett](https://joshpuckett.me/), [Aaron Gustafson](https://www.aaron-gustafson.com/about/), [Indi Young](https://indiyoung.com/), [Lenny Rachitsky](https://www.lennysnewsletter.com/about), and [Brian Lovin](https://brianlovin.com/about).
 - **Public sector designers.** There is a lot of respect for people who impacted design in governments. People named [Dana Chisnell](https://danachisnell.com/about/), [Jen Pahlka](https://en.wikipedia.org/wiki/Jennifer_Pahlka), [Cyd Harrell](https://cydharrell.com/) (a guest on our [new podcast](/podcast)!), [Lou Downe](https://loudowne.com/), the [Government Digital Service (GDS)](https://www.gov.uk/government/organisations/government-digital-service) team in the UK, and [Sarah Gold](https://sarah.gold).
-- **Celebrities.** Some people chose design pioneers like [Dieter Rams](https://en.wikipedia.org/wiki/Dieter_Rams), [Paul Rand](https://en.wikipedia.org/wiki/Paul_Rand), or [Ray and Charles Eames](https://en.wikipedia.org/wiki/Charles_and_Ray_Eames). And modern classics like [Susan Kare](https://en.wikipedia.org/wiki/Susan_Kare) and [Jony Ive](https://en.wikipedia.org/wiki/Jony_Ive) who made their fame at Apple.
+- **Celebrities.** Some people chose design pioneers like [Dieter Rams](https://en.wikipedia.org/wiki/Dieter_Rams) and [Massimo Vignelli](https://en.wikipedia.org/wiki/Massimo_Vignelli). And modern classics like [Paula Scher](https://www.pentagram.com/about/paula-scher), [Debbie Millman](https://debbiemillman.com/), and [Jony Ive](https://en.wikipedia.org/wiki/Jony_Ive).
 
 We think it's important to note that we received quite a few disillusioned responses. This was an optional question, about 5% of people who answered (around 15 of 292) took a moment to say: "I don't know who my heroes are anymore", "most are cashing out", "struggling to admire anyone leading in the design field", etc.
 
@@ -451,9 +451,11 @@ We are certainly not the only group to do a survey of technologists or designers
 
 <li id="fn-9">People who work in government jobs or at nonprofits are much more likely to say their job has a lot of purpose. In our data, 89% of people at government or nonprofit jobs 'agree' or 'strongly agree' with the prompt "My job is useful to society" vs. 65% of respondents who don't work in those jobs. <a class="footnote-back" href="#fnref-9">↩</a></li>
 
-<li id="fn-10">This analysis is strongly supported by existing theories like "Loss aversion," introduced by Daniel Kahneman and Amos Tversky in 1979. People feel the pain of a loss more strongly than the pleasure of an equal gain. <a class="footnote-back" href="#fnref-10">↩</a></li>
+<li id="fn-10">According to <a href="https://www.levels.fyi">Levels.fyi</a>, a Level 6 designer at <a href="https://www.levels.fyi/companies/google/salaries/product-designer/locations/san-francisco-bay-area">Google</a> makes around $528,000 USD and at <a href="https://www.levels.fyi/companies/meta/salaries/product-designer/locations/san-francisco-bay-area">Meta</a> about $466,000 USD. <a class="footnote-back" href="#fnref-10">↩</a></li>
 
-<li id="fn-11">Only 16% of respondents put craft among the 2–3 things that matter most to them, and that falls from 25% of people early in their career to 9% of those with 20+ years of experience. <a class="footnote-back" href="#fnref-11">↩</a></li>
+<li id="fn-11">This analysis is strongly supported by existing theories like "Loss aversion," introduced by Daniel Kahneman and Amos Tversky in 1979. People feel the pain of a loss more strongly than the pleasure of an equal gain. <a class="footnote-back" href="#fnref-11">↩</a></li>
+
+<li id="fn-12">Only 16% of respondents put craft among the 2–3 things that matter most to them, and that falls from 25% of people early in their career to 9% of those with 20+ years of experience. <a class="footnote-back" href="#fnref-12">↩</a></li>
 </ol>
 
 </div>
