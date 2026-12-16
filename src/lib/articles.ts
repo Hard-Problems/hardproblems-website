@@ -335,6 +335,12 @@ export type Article = {
   thumbnailVideoWebm?: string;
   seoTitle?: string;
   seoDescription?: string;
+  // Overrides `seoDescription` for the OpenGraph/Twitter card only.
+  // Search results and a shared link want different lengths: Google
+  // cuts a description off around 155 characters, while a social card
+  // has room but is read at a glance. Left unset, both use
+  // `seoDescription`, which is how every other article behaves.
+  ogDescription?: string;
   canonicalUrl?: string;
   // Tabbed graphics keyed by the marker div they replace in the body.
   tabSets: ArticleTabSet[];
@@ -481,6 +487,7 @@ function readArticleFile(filename: string): Article | null {
     thumbnailVideoWebm: data.thumbnailVideoWebm,
     seoTitle: data.seoTitle,
     seoDescription: data.seoDescription,
+    ogDescription: data.ogDescription,
     canonicalUrl: data.canonicalUrl,
     tabSets: parseTabSets(data as Record<string, unknown>),
     qa: isQa,

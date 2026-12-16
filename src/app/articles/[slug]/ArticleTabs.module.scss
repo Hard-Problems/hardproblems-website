@@ -72,6 +72,27 @@
   border-radius: 2px;
 }
 
+// Mobile: tighten the row so a five-tab set fits on one line instead of
+// orphaning the last label on a second row. Only the spacing and the
+// type scale change — no tab is hidden or moved behind a scroller,
+// because a reader who cannot see "Region" will never think to look
+// for it.
+@media only screen and (max-width: 700px) {
+  .tabList {
+    gap: 0.2rem 0.85rem;
+    margin-bottom: 0.7rem;
+  }
+
+  .tab,
+  .tabActive {
+    font-size: var(--font-size-xs);
+    padding: 0.1rem 0 0.4rem;
+    // The marker thins with the type so it stays in proportion to a
+    // 12px label rather than sitting under it like a highlighter.
+    border-bottom-width: 2px;
+  }
+}
+
 // Every panel occupies the same grid cell, so the box is as tall as the
 // tallest chart in the set and switching tabs never moves the page.
 .panels {
