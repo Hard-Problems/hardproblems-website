@@ -336,7 +336,7 @@ export const ADMIRED_PEOPLE: AdmiredPerson[] = [
     name: 'David Hoang',
     mentions: 1,
     role: 'VP Head of Design, Rovo & AI at Atlassian',
-    reason: 'For clear thinking about how design fits into organisations.',
+    reason: 'For clear thinking about how design fits into organizations.',
     url: 'https://www.davidhoang.com/'
   },
   {
@@ -344,7 +344,7 @@ export const ADMIRED_PEOPLE: AdmiredPerson[] = [
     mentions: 1,
     role: 'Author of The Design of Everyday Things',
     reason:
-      'For consistently championing human-centred design that makes everyday life easier.',
+      'For consistently championing human-centered design that makes everyday life easier.',
     url: 'https://jnd.org/about-don-norman/about-don-norman/',
     image: '/images/admired/don-norman.jpg'
   },
@@ -735,7 +735,7 @@ export const ADMIRED_PEOPLE: AdmiredPerson[] = [
     mentions: 1,
     role: 'Web standards and accessibility',
     reason:
-      'For mentoring others and building tools and education for everyone, with humility and humour.',
+      'For mentoring others and building tools and education for everyone, with humility and humor.',
     url: 'https://www.aaron-gustafson.com/about/',
     image: '/images/admired/aaron-gustafson.jpg'
   },
@@ -762,7 +762,7 @@ export const ADMIRED_PEOPLE: AdmiredPerson[] = [
     image: '/images/admired/sarah-wynn-williams.jpg'
   },
   {
-    name: 'Adam StJohn Lawrence',
+    name: 'Adam Lawrence',
     mentions: 1,
     role: 'Co-author of This is Service Design Doing',
     reason:
@@ -978,7 +978,7 @@ export const ADMIRED_PEOPLE: AdmiredPerson[] = [
     reason: 'For openly talking about design and building.'
   },
   {
-    name: 'Sophia V. Prater',
+    name: 'Sophia Prater',
     mentions: 1,
     role: 'Originator of Object-Oriented UX (OOUX)',
     reason:
@@ -1243,7 +1243,7 @@ export const ADMIRED_PEOPLE: AdmiredPerson[] = [
     image: '/images/admired/marc-rettig.jpg'
   },
   {
-    name: 'Jennifer Romano Bergstrom',
+    name: 'Jennifer Romano',
     mentions: 1,
     role: 'UX researcher, co-editor of Eye Tracking in User Experience Design',
     reason:
@@ -1357,7 +1357,7 @@ export const ADMIRED_PEOPLE: AdmiredPerson[] = [
   {
     name: 'Amelia Wattenberger',
     mentions: 1,
-    role: 'Designer and developer known for data visualisation and explorations of AI interfaces.',
+    role: 'Designer and developer known for data visualization and explorations of AI interfaces.',
     url: 'https://wattenberger.com/'
   },
   {

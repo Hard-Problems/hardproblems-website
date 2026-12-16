@@ -1,10 +1,10 @@
-// Every organisation and project named in answers to "Whose work in
+// Every organization and project named in answers to "Whose work in
 // design or product do you admire?", from the 780-response survey.
 // `mentions` is how many people named them; `reason` and `note` were
 // written by hand when the answers were read, and every link was checked
 // by hand at the time.
 //
-// `note` says what the thing is, for readers who do not recognise the
+// `note` says what the thing is, for readers who do not recognize the
 // name. `image` is set only where an icon has been placed in
 // public/images/admired-projects/.
 //
@@ -23,7 +23,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'GOV.UK and the Government Digital Service',
     mentions: 14,
-    note: 'GDS organisation page on GOV.UK',
+    note: 'GDS organization page on GOV.UK',
     reason:
       'For standards, a design system and an accessibility-first approach that made UK services more digital and inspired similar efforts worldwide.',
     url: 'https://www.gov.uk/government/organisations/government-digital-service',
@@ -61,7 +61,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
     mentions: 4,
     note: 'Systems-change research and design lab',
     reason:
-      'For thinking beyond human-centred design, so people, animals and the planet can flourish.',
+      'For thinking beyond human-centered design, so people, animals and the planet can flourish.',
     url: 'https://darkmatterlabs.org',
     image: '/images/admired-projects/dark-matter-labs.png'
   },
@@ -165,7 +165,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'Coral Gardeners',
     mentions: 2,
-    note: 'Coral reef restoration organisation',
+    note: 'Coral reef restoration organization',
     url: 'https://coralgardeners.org/',
     image: '/images/admired-projects/coral-gardeners.png'
   },
@@ -373,7 +373,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'Barbican Centre',
     mentions: 1,
-    note: 'London arts centre',
+    note: 'London arts center',
     reason: 'For consistent, engaging branding over many years.',
     url: 'https://www.barbican.org.uk',
     image: '/images/admired-projects/barbican-centre.png'
@@ -463,7 +463,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'Care City',
     mentions: 1,
-    note: 'Not-for-profit health and care innovation centre',
+    note: 'Not-for-profit health and care innovation center',
     reason:
       'For a small team doing impactful work to improve health and care services in north-east London.',
     url: 'https://www.carecity.org',
@@ -508,7 +508,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
     mentions: 1,
     note: 'User research repository',
     reason:
-      "For genuinely helping researchers, and prioritising features, AI ones included, without taking away people's agency.",
+      "For genuinely helping researchers, and prioritizing features, AI ones included, without taking away people's agency.",
     url: 'https://condens.io',
     image: '/images/admired-projects/condens.png'
   },
@@ -523,7 +523,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
     name: 'Contra',
     mentions: 1,
     note: 'Commission-free freelance platform for independent creatives',
-    reason: 'For an amazing design organisation.',
+    reason: 'For an amazing design organization.',
     url: 'https://contra.com/',
     image: '/images/admired-projects/contra.png'
   },
@@ -560,13 +560,13 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'Democratic Socialists of America',
     mentions: 1,
-    note: 'US political organisation',
+    note: 'US political organization',
     url: 'https://www.dsausa.org'
   },
   {
-    name: "Design Council's design economy reports",
+    name: "Design Council's Design Economy reports",
     mentions: 1,
-    note: "Design Council's Design Economy programme page",
+    note: "Design Council's Design Economy program page",
     url: 'https://www.designcouncil.org.uk/our-work/design-economy/',
     image:
       '/images/admired-projects/design-council-s-design-economy-reports.png'
@@ -650,7 +650,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'Fathom Information Design',
     mentions: 1,
-    note: 'Boston data visualisation and information design studio',
+    note: 'Boston data visualization and information design studio',
     url: 'https://fathom.info/',
     image: '/images/admired-projects/fathom-information-design.png'
   },
@@ -680,7 +680,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'Global Burden of Disease study',
     mentions: 1,
-    note: "IHME's GBD research programme",
+    note: "IHME's GBD research program",
     reason:
       "For the enormous challenge and scope of measuring the world's health.",
     url: 'https://www.healthdata.org/research-analysis/gbd',
@@ -720,7 +720,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'Greenpeace International',
     mentions: 1,
-    note: 'Environmental organisation',
+    note: 'Environmental organization',
     url: 'https://www.greenpeace.org/global/',
     image: '/images/admired-projects/greenpeace-international.png'
   },
@@ -757,7 +757,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'Helen Hamlyn Centre for Design',
     mentions: 1,
-    note: 'Royal College of Art inclusive design centre',
+    note: 'Royal College of Art inclusive design center',
     reason: 'For important work in inclusive design.',
     url: 'https://www.rca.ac.uk/research-innovation/helen-hamlyn-centre/',
     image: '/images/admired-projects/helen-hamlyn-centre-for-design.png'
@@ -767,14 +767,14 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
     mentions: 1,
     note: 'Youth mental health nonprofit',
     reason:
-      'For using tech and research to support the mental health of young people, often marginalised ones.',
+      'For using tech and research to support the mental health of young people, often marginalized ones.',
     url: 'https://hopelab.org',
     image: '/images/admired-projects/hopelab.png'
   },
   {
     name: 'IBM Design',
     mentions: 1,
-    note: "IBM's design programme",
+    note: "IBM's design program",
     reason: 'For design at a corporate scale.',
     url: 'https://www.ibm.com/design',
     image: '/images/admired-projects/ibm-design.png'
@@ -810,14 +810,14 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'InHouse Records',
     mentions: 1,
-    note: 'Record label running music education programmes inside and outside UK prisons',
+    note: 'Record label running music education programs inside and outside UK prisons',
     url: 'https://www.inhouse-records.com/',
     image: '/images/admired-projects/inhouse-records.png'
   },
   {
     name: 'IREAD',
     mentions: 1,
-    note: 'Charity building early childhood centres',
+    note: 'Charity building early childhood centers',
     url: 'https://www.iread.org/',
     image: '/images/admired-projects/iread.png'
   },
@@ -843,7 +843,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
     mentions: 1,
     note: 'STEAM magnet school, New Port Richey, Pasco County FL',
     reason:
-      'For a tailored, hands-on programme for autistic students, protected through grants when budgets were cut.',
+      'For a tailored, hands-on program for autistic students, protected through grants when budgets were cut.',
     url: 'https://jmmes.pasco.k12.fl.us',
     image: '/images/admired-projects/james-m-marlowe-elementary-school.png'
   },
@@ -1107,7 +1107,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'Our Future Health',
     mentions: 1,
-    note: 'UK health research programme',
+    note: 'UK health research program',
     url: 'https://ourfuturehealth.org.uk',
     image: '/images/admired-projects/our-future-health.png'
   },
@@ -1133,7 +1133,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'PeopleForBikes',
     mentions: 1,
-    note: 'Cycling advocacy organisation',
+    note: 'Cycling advocacy organization',
     url: 'https://www.peopleforbikes.org',
     image: '/images/admired-projects/peopleforbikes.svg'
   },
@@ -1287,7 +1287,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
     image: '/images/admired-projects/studio-lutalica.png'
   },
   {
-    name: 'Studio PingPong',
+    name: 'Studio Ping Pong',
     mentions: 1,
     note: 'Design studio, Bangalore and Kolkata',
     url: 'https://studiopingpong.com/',
@@ -1313,7 +1313,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
     name: 'TCS marathons',
     mentions: 1,
     note: 'TCS portal for its sponsored marathons',
-    reason: 'For organising huge marathons that raise millions for charity.',
+    reason: 'For organizing huge marathons that raise millions for charity.',
     url: 'https://www.tcsmarathons.com'
   },
   {
@@ -1338,7 +1338,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'Test, Learn and Grow',
     mentions: 1,
-    note: 'Cabinet Office-led programme bringing test-and-learn methods to UK public service delivery',
+    note: 'Cabinet Office-led program bringing test-and-learn methods to UK public service delivery',
     url: 'https://testlearnandgrow.blog.gov.uk/',
     image: '/images/admired-projects/test-learn-and-grow.png'
   },
@@ -1363,7 +1363,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'The School for Moral Ambition',
     mentions: 1,
-    note: "Movement and fellowship programme helping talented people work on the world's most pressing problems",
+    note: "Movement and fellowship program helping talented people work on the world's most pressing problems",
     url: 'https://www.moralambition.org/',
     image: '/images/admired-projects/the-school-for-moral-ambition.png'
   },
@@ -1400,7 +1400,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
   {
     name: 'Titan Company',
     mentions: 1,
-    note: 'Indian watch and jewellery company',
+    note: 'Indian watch and jewelry company',
     url: 'https://www.titancompany.in',
     image: '/images/admired-projects/titan-company.png'
   },
@@ -1432,7 +1432,7 @@ export const ADMIRED_PROJECTS: AdmiredProject[] = [
     note: 'App for privately sharing unreleased music'
   },
   {
-    name: 'US Digital Service Playbook',
+    name: 'US Digital Services Playbook',
     mentions: 1,
     note: 'playbook.cio.gov redirects here',
     reason:
