@@ -342,6 +342,21 @@
     font-size: var(--font-size-md);
   }
 
+  // The report's human-written disclaimer. Markdown puts the class on
+  // the <em> the underscores produce, not the <p>, so it needs
+  // `display: block` before the centring and width mean anything —
+  // the same reason `.intro` below does it.
+  :global(.report-note),
+  em:global(.report-note) {
+    display: block;
+    text-align: center;
+    margin-inline: auto;
+
+    @media only screen and (min-width: 1000px) {
+      max-width: 70%;
+    }
+  }
+
   // Lede paragraph — matches the site-wide `p.intro` style used on
   // /about, /jobs, etc. The `<em>` wrapper from markdown source
   // (`*text*{.intro}`) is overridden so it doesn't render italic, and

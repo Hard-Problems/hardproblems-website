@@ -26,6 +26,25 @@ export function getAuthorImage(authorSlug: string | undefined): string | null {
   return null;
 }
 
+// Reads the optional `hero:` block. Anything missing its style, title
+// or image is ignored rather than half-rendered — a cover with no
+// artwork is worse than no cover.
+function parseHero(data: Record<string, unknown>): ArticleHero | undefined {
+  const h = data.hero;
+  if (!h || typeof h !== 'object') return undefined;
+  const o = h as Record<string, unknown>;
+  const str = (k: string) => (typeof o[k] === 'string' ? (o[k] as string) : '');
+  if (o.style !== 'dark' || !str('title')) return undefined;
+  return {
+    style: 'dark',
+    title: str('title'),
+    image: str('image') || undefined,
+    imageAlt: str('imageAlt') || undefined,
+    pdf: str('pdf') || undefined,
+    pdfLabel: str('pdfLabel') || undefined
+  };
+}
+
 // Reads the byline out of an article's frontmatter. Two shapes are
 // supported:
 //
@@ -232,6 +251,24 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
 // once the date arrives — `unlisted` never does.
 export type ArticleStatus = 'draft' | 'review' | 'published' | 'unlisted';
 
+// An article that opens with a full-bleed cover instead of the usual
+// kicker-and-headline. Set in frontmatter under `hero:`; absent on
+// every ordinary article, which is what keeps this opt-in.
+//
+// `title` is the display line on the cover ("2026 report") and is NOT
+// the article's title — the real one still lives in `title` and is
+// what the <h1> announces to a screen reader and to Google.
+export type ArticleHero = {
+  style: 'dark';
+  title: string;
+  // Optional: a cover can be type-only.
+  image?: string;
+  imageAlt?: string;
+  // Optional download offered in the cover's top corner.
+  pdf?: string;
+  pdfLabel?: string;
+};
+
 // One name on an article's byline. `slug` is set when the name matches
 // an entry in the AUTHORS registry, and is what gives that author an
 // avatar and a link to /authors/<slug>.
@@ -333,6 +370,7 @@ export type Article = {
   // is still used as the poster/fallback and as the OG/social image.
   thumbnailVideo?: string; // path under /public (mp4); webm sibling auto-used
   thumbnailVideoWebm?: string;
+  hero?: ArticleHero;
   seoTitle?: string;
   seoDescription?: string;
   // Overrides `seoDescription` for the OpenGraph/Twitter card only.
@@ -485,6 +523,7 @@ function readArticleFile(filename: string): Article | null {
     imageAlt: data.imageAlt,
     thumbnailVideo: data.thumbnailVideo,
     thumbnailVideoWebm: data.thumbnailVideoWebm,
+    hero: parseHero(data),
     seoTitle: data.seoTitle,
     seoDescription: data.seoDescription,
     ogDescription: data.ogDescription,

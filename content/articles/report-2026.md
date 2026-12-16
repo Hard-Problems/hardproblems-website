@@ -39,6 +39,12 @@ readingTime: 18
 
 featured: true
 
+hero:
+  style: 'dark'
+  title: '2026 report'
+  pdf: '/downloads/report-2026.pdf'
+  pdfLabel: 'Download as PDF'
+
 image: '/images/content/thumb-2026-report.jpg'
 imageAlt: 'What we want from work in 2026'
 
@@ -116,11 +122,7 @@ tabSets:
         height: 1809
 ---
 
-# What we want from work in 2026 {#what-we-want-from-work-in-2026}
-
-_A report about what makes designers and product managers satisfied in their work._{.intro}
-
-_We can't believe we need to write this, but this is a human-written report. We used AI in the analysis and for a little bit of light editing, but the words you're reading now were written by our team._
+_We can't believe we need to write this, but this is a human-written report. We used AI in the analysis and for a little bit of light editing, but the words you're reading now were written by our team._{.report-note}
 
 ![](/images/squiggle.png){.article-divider aria-hidden="true"}
 
@@ -128,9 +130,7 @@ AI is burning up so much of the oxygen in the room that right now it's often har
 
 2026 has been a heck of a year. When we asked designers what it felt like, we got some [wild responses](#my-job-feels-like): "My job in 2026 feels like an exciting rollercoaster, but I'm not always sure that I'm tall enough to ride, even though I'm fabulous at it." The changes brought on by AI are clearly disruptive to a lot of people, while others are cautiously excited about new opportunities.
 
-There isn't just one answer to that question, but we found some patterns. Many people are **unsatisfied** with their jobs. **Four in ten people** often or always feel burnt out by their work. And **meaning still matters**. People who do work that's meaningful to them are significantly more likely to be optimistic about their work, and the future.
-
-[Download this report as a PDF](/downloads/report-2026.pdf) (37 pages, 4.8 MB){.pdf-download}
+Many people are **unsatisfied** with their jobs. **Four in ten people** often or always feel burnt out by their work. And **meaning still matters**. People who do work that's meaningful to them are significantly more likely to be optimistic about their work, and the future.
 
 ## Many designers are unsatisfied in 2026 {#many-designers-are-unsatisfied}
 
