@@ -1,0 +1,298 @@
+// Cover panel for the annual report. See ReportHero.tsx for how the
+// dark area continues up behind the masthead.
+
+.hero {
+  // Bleeds past the article measure to both viewport edges. `100%`
+  // here is the content box the panel sits in, so the two negative
+  // margins each reach from its edge out to the viewport's.
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  width: 100vw;
+  max-width: 100vw;
+  position: relative;
+  // Deeper than --color-dark-green, which is a button colour and goes
+  // muddy at this size. Must match the band painted on <body>.
+  background: var(--report-hero-bg);
+  color: #fff;
+  // Taller than the <body> band (400px) at every width, so the two
+  // always overlap and never leave a seam.
+  min-height: 400px;
+  // 2em of air below the artwork, not the panel: the paper hangs past the
+  // panel's floor, so without this the first paragraph sits flush against
+  // the bottom of the illustration at tablet widths.
+  margin-bottom: 2.25rem;
+  // `clip` and not `hidden`: the artwork has to keep overflowing
+  // downward onto the white, and only the sideways overflow from its
+  // negative right margin needs cutting. `hidden` would make this a
+  // scroll container and clip both axes.
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+.inner {
+  // Lines the cover's type up with the masthead above it. The site's
+  // content sits inside a 1400px column with a 48px body gutter and a
+  // further 42px of section padding; this reproduces both, so "Hard
+  // Problems." in the cover starts at exactly the same x as "Home" in
+  // the nav at every width.
+  max-width: min(1400px, calc(100% - 6rem));
+  width: 100%;
+  margin: 0 auto;
+  // Makes this the sizing reference for the cover title below, so the
+  // title scales with the column it sits in rather than with the
+  // viewport. Past 1400px the panel stops widening but the viewport
+  // does not, so vw units would have kept growing the type after the
+  // column had stopped — or, capped to stop that, left it floating
+  // short of the artwork on wide screens.
+  container-type: inline-size;
+  // No bottom padding: the artwork's own box ends flush with the
+  // panel's floor, which makes the overhang below a plain function of
+  // the transform rather than padding arithmetic. The type block
+  // carries its own bottom spacing instead.
+  padding: 2rem 42px 0;
+  box-sizing: border-box;
+  display: grid;
+  // The artwork takes the larger share: it is the cover image, and the
+  // type block only needs to hold a short line.
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr);
+  align-items: end;
+  gap: 1rem;
+}
+
+// A cover with no artwork is a single column; the title keeps its size
+// (it is measured against the panel, not the column) and simply has
+// more room beside it.
+.innerTextOnly {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.text {
+  // Holds the type clear of the panel's floor now that `.inner` has no
+  // bottom padding of its own.
+  padding-bottom: 3.5rem;
+  min-width: 0;
+}
+
+.wordmark {
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 700;
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  letter-spacing: -0.04rem;
+  color: #fff;
+  margin: 0 0 1.5rem 0;
+  display: inline-block;
+}
+
+.period {
+  color: var(--report-hero-accent);
+}
+
+.title {
+  // next/font exposes the family as `--font-instrument-serif` (set in
+  // layout.tsx). `display: 'optional'` there means Georgia stands in
+  // when the font is not already cached, which is why the fallbacks
+  // match the site's other serif headings rather than a generic serif.
+  font-family: var(--font-instrument-serif), Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  // 9.5cqw puts the line at ~95% of the text column at every width:
+  // big enough to run right up to the artwork, with just enough slack
+  // that the wider Georgia fallback still clears it.
+  font-size: clamp(3.2rem, 9.5cqw, 12rem);
+  line-height: 0.95;
+  // One line is the whole point of the cover word — it is sized to fit
+  // rather than allowed to break after "2026".
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  color: var(--report-hero-accent);
+  margin: 0 0 1.25rem 0;
+  // The site's global `h1` rule centres headings. In the cover the
+  // title is one item in a left-aligned column, so it opts out.
+  text-align: left;
+}
+
+// Sans, against the serif title above it and the mono byline below —
+// three voices, so the eye reads them as three separate things rather
+// than one block of cover text.
+.subtitle {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-md);
+  line-height: 1.4;
+  color: #fff;
+  // Holds the sentence to two or three lines so it stays a standfirst
+  // rather than spreading into a paragraph.
+  max-width: 34ch;
+  margin: 0 0 1.5rem 0;
+}
+
+.byline,
+.date {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: #fff;
+  margin: 0;
+}
+
+.byline {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.date {
+  // Sits above the wordmark, inside the bottom-aligned type column, so
+  // this margin is the gap you actually see — raising it lifts the date
+  // and leaves the rest of the type where it is.
+  margin: 0 0 9rem 0;
+  // Matches the byline exactly in size and colour, so the two mono
+  // lines read as a pair; weight is the only thing separating them.
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.authorLink,
+.authorLink:visited {
+  color: var(--report-hero-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+// Hover goes lighter rather than to another hue: the names stay
+// recognisably the same colour and the state change is unmistakable
+// against the dark panel.
+.authorLink:hover,
+.authorLink:focus {
+  color: color-mix(in srgb, var(--report-hero-accent) 45%, #fff);
+  text-decoration-color: currentColor;
+}
+
+// The artwork sits in the grid but is allowed to run past the panel's
+// bottom edge, which is what makes the paper look like it is falling
+// out of the cover rather than sitting inside a box.
+.art {
+  min-width: 0;
+  // The grid row is as tall as the type column, which now outgrows the
+  // picture. Bottom-aligned (the row default here) that pushed the art
+  // down off the newsletter bar every time the type got taller; pinned to
+  // the row's top it stays on the bar whatever the type does.
+  align-self: start;
+  // Hangs past the panel's floor and its right edge so the paper looks
+  // like it is sliding out of the cover. The panel deliberately does
+  // not clip: the overhang onto the white below is the effect.
+  //
+  // The drop is a transform, not a negative margin. A negative margin
+  // on a grid item shrinks the row it sits in, so the panel simply got
+  // shorter and the artwork stayed politely inside it. A transform
+  // moves the pixels without touching layout, which is the only way to
+  // get a real overhang here.
+  margin-right: -10%;
+  // How far the paper hangs past the panel's floor. The current
+  // artwork fills its canvas, so this is very nearly all visible
+  // overhang — swap in art with transparent padding and the first few
+  // percent will go on cancelling that out instead.
+  // Desktop: the picture runs the full depth of the panel. The translate
+  // cancels .inner's top padding so the top edge meets the newsletter bar
+  // above, and the scale — anchored to that same top edge, so it stays put —
+  // regrows the picture past the panel floor to keep the overhang. The
+  // 25px to the left is pure art direction, to sit the paper better
+  // against the type.
+  transform: translate(-25px, -2rem);
+
+  img {
+    transform: scale(1.12);
+    transform-origin: top center;
+  }
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+// Now a run-in link on the date line rather than a corner link, so it
+// inherits that line's mono / uppercase / bold treatment and only sets
+// its own colour.
+.dateSep {
+  color: color-mix(in srgb, #fff 45%, transparent);
+}
+
+.pdf,
+.pdf:visited {
+  font-weight: 400;
+  // Opts out of the date line's uppercasing — the date is a stamp, the
+  // link is a sentence. Letter-spacing goes with it, since the tracking
+  // is there to open up caps.
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--report-hero-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.pdf:hover,
+.pdf:focus {
+  color: color-mix(in srgb, var(--report-hero-accent) 45%, #fff);
+}
+
+// ---------------------------------------------------------------
+// Mobile: one column. The artwork goes first in the visual order so
+// the cover still reads as a cover, with the type under it.
+// ---------------------------------------------------------------
+@media only screen and (max-width: 860px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 100%;
+    padding: 1.5rem 1.25rem 0;
+    gap: 0;
+  }
+
+  .date {
+    margin-bottom: 2.5rem;
+  }
+
+  .text {
+    order: 2;
+    padding-bottom: 2.5rem;
+  }
+
+  .art {
+    order: 1;
+    width: 88%;
+
+    img {
+      transform: none;
+    }
+
+    // Back in the flow: on a phone the panel is the full width of the
+    // screen and there is nothing for the paper to hang over.
+    margin: 0 auto 1.5rem;
+    transform: none;
+  }
+
+  .title {
+    // The cover word is allowed to wrap on a phone — a nowrap line
+    // this large would force the panel wider than the screen.
+    white-space: normal;
+    // No artwork alongside on a phone, so the line fills the screen
+    // instead of the column.
+    font-size: clamp(3rem, 19vw, 5rem);
+  }
+
+  .title {
+    margin-bottom: 1.5rem;
+  }
+
+  .wordmark {
+    margin-bottom: 1rem;
+  }
+}

@@ -27,6 +27,7 @@ import ArticleTabs from './ArticleTabs';
 import AdmiredPeople from './AdmiredPeople';
 import AdmiredProjects from './AdmiredProjects';
 import CareerQuotes from './CareerQuotes';
+import ReportHero from './ReportHero';
 import MarginFootnotes from './MarginFootnotes';
 import styles from './article.module.scss';
 
@@ -306,24 +307,30 @@ export default async function ArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <NewsletterModule variant="under-nav" />
+      {/* An article with a `hero:` block opens with a full-bleed cover
+          that carries its own title, byline and date, so the usual
+          kicker row and in-body byline are suppressed below. */}
+      {article.hero && <ReportHero article={article} />}
       <section className={styles.articleWrap}>
         <article className={styles.article}>
-          <header className={styles.header}>
-            {article.articleType && (
-              <p className={styles.preTitleLabel}>
-                <Link
-                  href={`/articles/type/${articleTypeSlug(article.articleType)}`}
-                >
-                  {article.articleType}
-                </Link>
-              </p>
-            )}
-          </header>
+          {!article.hero && (
+            <header className={styles.header}>
+              {article.articleType && (
+                <p className={styles.preTitleLabel}>
+                  <Link
+                    href={`/articles/type/${articleTypeSlug(article.articleType)}`}
+                  >
+                    {article.articleType}
+                  </Link>
+                </p>
+              )}
+            </header>
+          )}
 
           <MarginFootnotes>
             <div className={styles.body}>
               <div dangerouslySetInnerHTML={{ __html: before }} />
-              <ArticleByline article={article} />
+              {!article.hero && <ArticleByline article={article} />}
               {(() => {
                 // Rich blocks an article can drop into its body with
                 // an empty marker div: tabbed graphics, named per

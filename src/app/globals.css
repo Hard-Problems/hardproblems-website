@@ -2551,3 +2551,199 @@ body.survey-focus .survey-privacy {
   flex-shrink: 0;
   stroke-width: 1.8;
 }
+
+/* ------------------------------------------------------------------
+   Dark report cover.
+
+   An article can open with a full-bleed dark panel (see ReportHero).
+   The panel paints its own area, but the masthead above it belongs to
+   the root layout and knows nothing about the page underneath — so the
+   page flags itself with `.report-dark-hero` and these rules reach back
+   up to recolour the chrome.
+
+   `:has()` is what makes that possible without a body class, a route
+   check in the layout, or a flash of dark-on-dark text while JS boots:
+   it is pure CSS, server-rendered, and reverts the moment the reader
+   navigates to a page without the marker.
+   ------------------------------------------------------------------ */
+:root {
+  --report-hero-bg: #0a3b25;
+  --report-hero-accent: #7ae2a4;
+}
+
+/* The band behind the masthead. Deliberately a fixed height rather
+   than something measured: it only has to be taller than the chrome
+   (320px at the worst breakpoint) and shorter than the panel below it
+   (460px minimum), and anywhere in that window the two dark areas
+   overlap into one. */
+body:has(.report-dark-hero) {
+  background-image: linear-gradient(
+    to bottom,
+    var(--report-hero-bg) 0,
+    var(--report-hero-bg) 400px,
+    #fff 400px
+  );
+  background-repeat: no-repeat;
+}
+
+body:has(.report-dark-hero) .site-tagline,
+body:has(.report-dark-hero) .site-tagline a {
+  color: color-mix(in srgb, #fff 82%, transparent);
+}
+
+body:has(.report-dark-hero) .site-tagline-rotator,
+body:has(.report-dark-hero) .site-tagline-rotator-icon {
+  color: var(--report-hero-accent);
+}
+
+body:has(.report-dark-hero) .site-header {
+  border-top-color: color-mix(in srgb, #fff 22%, transparent);
+  border-bottom-color: color-mix(in srgb, #fff 22%, transparent);
+}
+
+body:has(.report-dark-hero) .site-logo,
+body:has(.report-dark-hero) .site-logo:link,
+body:has(.report-dark-hero) .site-logo:visited,
+body:has(.report-dark-hero) .site-header-nav a,
+body:has(.report-dark-hero) .site-header-nav a:link,
+body:has(.report-dark-hero) .site-header-nav a:visited,
+body:has(.report-dark-hero) .site-nav a,
+body:has(.report-dark-hero) .site-nav a:link,
+body:has(.report-dark-hero) .site-nav a:visited,
+body:has(.report-dark-hero) .site-nav-more-button {
+  color: #fff;
+}
+
+body:has(.report-dark-hero) .site-header-nav a:hover,
+body:has(.report-dark-hero) .site-header-nav a:focus,
+body:has(.report-dark-hero) .site-nav a:hover,
+body:has(.report-dark-hero) .site-nav a:focus,
+body:has(.report-dark-hero) .site-nav-more-button:hover {
+  color: var(--report-hero-accent);
+}
+
+/* Night-mode treatment for the newsletter band on the cover. The band
+   is a 5% white wash rather than a bordered card: enough to separate it
+   from the panel, not enough to read as a light rectangle punched into
+   the artwork.
+
+   Two things here are load-bearing, both of them past mistakes:
+
+   1. Only the pill carries a tint. The <input> inside it must stay
+      transparent — give it one too and its square corners show through
+      the pill's 100px radius as a lighter rectangle.
+   2. The envelope rule is scoped to a direct child. The submit button
+      lives inside the same field, so an unscoped `svg` rule recolours
+      its arrow as well, and the stock button is a solid white disc —
+      a white arrow on white, i.e. no visible control at all. */
+body:has(.report-dark-hero) .newsletter-module--under-nav {
+  background: color-mix(in srgb, #fff 5%, transparent);
+  border: 0;
+}
+
+body:has(.report-dark-hero) .newsletter-module--under-nav,
+body:has(.report-dark-hero) .newsletter-module--under-nav p,
+body:has(.report-dark-hero) .newsletter-module--under-nav label,
+body:has(.report-dark-hero) .newsletter-form-label {
+  color: #fff;
+}
+
+/* Same green as the author names on the cover, so the two links on the
+   dark ground read as one treatment. White here was legible but it
+   made the link indistinguishable from the sentence around it. */
+body:has(.report-dark-hero) .newsletter-form-label a,
+body:has(.report-dark-hero) .newsletter-form-label a:visited,
+body:has(.report-dark-hero) .newsletter-module--under-nav a {
+  color: var(--report-hero-accent);
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+body:has(.report-dark-hero) .newsletter-form-label a:hover,
+body:has(.report-dark-hero) .newsletter-form-label a:focus {
+  color: color-mix(in srgb, var(--report-hero-accent) 45%, #fff);
+}
+
+/* The pill sits on the band, so it is lifted a little further than the
+   band is off the panel — otherwise the field disappears into it. */
+body:has(.report-dark-hero) .newsletter-form-field {
+  background: color-mix(in srgb, #fff 7%, transparent);
+  border-color: color-mix(in srgb, #fff 25%, transparent);
+}
+
+body:has(.report-dark-hero) .newsletter-form-field:focus-within {
+  border-color: var(--report-hero-accent);
+}
+
+body:has(.report-dark-hero) .newsletter-form-field input,
+body:has(.report-dark-hero) .newsletter-form input[type='email'] {
+  background: transparent;
+  border-color: transparent;
+  color: #fff;
+}
+
+body:has(.report-dark-hero) .newsletter-form-field input::placeholder {
+  color: color-mix(in srgb, #fff 60%, transparent);
+}
+
+body:has(.report-dark-hero) .newsletter-form-field > svg {
+  color: color-mix(in srgb, #fff 70%, transparent);
+}
+
+/* Same border as the field pill it sits inside, so the control reads as
+   part of the field rather than a separate chip tacked onto the end. */
+body:has(.report-dark-hero) .newsletter-form-submit {
+  background: transparent;
+  border-color: color-mix(in srgb, #fff 25%, transparent);
+  color: #fff;
+}
+
+body:has(.report-dark-hero) .newsletter-form-submit svg {
+  color: #fff;
+}
+
+body:has(.report-dark-hero) .newsletter-form-submit:hover,
+body:has(.report-dark-hero) .newsletter-form-submit:focus {
+  background: var(--report-hero-accent);
+  border-color: var(--report-hero-accent);
+  color: var(--report-hero-bg);
+}
+
+body:has(.report-dark-hero) .newsletter-form-submit:hover svg,
+body:has(.report-dark-hero) .newsletter-form-submit:focus svg {
+  color: var(--report-hero-bg);
+}
+
+/* `.container section` gives every article section 42px of side padding
+   and 84px below. The cover is full-bleed and sets its own, but that
+   rule (0,1,1) out-specifies a CSS-module class (0,1,0) and was quietly
+   adding an 84px dark strip under the artwork — which is why the paper
+   could not reach the panel's edge however far it was pushed. */
+.container section.report-dark-hero {
+  padding: 0;
+}
+
+/* The phone-width nav is a separate bar from the desktop header's
+   two link groups, so it needs its own pass. */
+body:has(.report-dark-hero) .site-nav-bar,
+body:has(.report-dark-hero) .site-nav-scroll {
+  background: transparent;
+}
+
+/* Its rule is #b7ddc8 — a pale green tuned for white pages, which on
+   the dark panel reads as a bright white line above the newsletter
+   band. Same 22% white as the header's rules above it. */
+body:has(.report-dark-hero) .site-nav-bar {
+  border-bottom-color: color-mix(in srgb, #fff 22%, transparent);
+}
+
+body:has(.report-dark-hero) .site-nav-bar a,
+body:has(.report-dark-hero) .site-nav-bar a:link,
+body:has(.report-dark-hero) .site-nav-bar a:visited,
+body:has(.report-dark-hero) .site-nav-bar button {
+  color: #fff;
+}
+
+body:has(.report-dark-hero) .site-nav-bar a:hover,
+body:has(.report-dark-hero) .site-nav-bar a:focus {
+  color: var(--report-hero-accent);
+}

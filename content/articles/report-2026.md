@@ -39,7 +39,16 @@ readingTime: 18
 
 featured: true
 
-image: '/images/content/thumb-2026-report.jpg'
+hero:
+  style: 'dark'
+  title: '2026 report'
+  image: '/images/content/report-2026-hero-v3.webp'
+  imageMobile: '/images/content/report-2026-hero-mobile-v1.webp'
+  imageAlt: 'What we want from work'
+  pdf: '/downloads/report-2026.pdf'
+  pdfLabel: 'Download as PDF'
+
+image: '/images/content/thumb-2026-report-v2.jpg'
 imageAlt: 'What we want from work in 2026'
 
 seoTitle: 'What we want from work in 2026 — the Hard Problems report'
@@ -116,11 +125,7 @@ tabSets:
         height: 1809
 ---
 
-# What we want from work in 2026 {#what-we-want-from-work-in-2026}
-
-_A report about what makes designers and product managers satisfied in their work._{.intro}
-
-_We can't believe we need to write this, but this is a human-written report. We used AI in the analysis and for a little bit of light editing, but the words you're reading now were written by our team._
+_We can't believe we need to write this, but this is a human-written report. We used AI in the analysis and for a little bit of light editing, but the words you're reading now were written by our team._{.report-note}
 
 ![](/images/squiggle.png){.article-divider aria-hidden="true"}
 
@@ -128,9 +133,7 @@ AI is burning up so much of the oxygen in the room that right now it's often har
 
 2026 has been a heck of a year. When we asked designers what it felt like, we got some [wild responses](#my-job-feels-like): "My job in 2026 feels like an exciting rollercoaster, but I'm not always sure that I'm tall enough to ride, even though I'm fabulous at it." The changes brought on by AI are clearly disruptive to a lot of people, while others are cautiously excited about new opportunities.
 
-There isn't just one answer to that question, but we found some patterns. Many people are **unsatisfied** with their jobs. **Four in ten people** often or always feel burnt out by their work. And **meaning still matters**. People who do work that's meaningful to them are significantly more likely to be optimistic about their work, and the future.
-
-[Download this report as a PDF](/downloads/report-2026.pdf) (37 pages, 4.8 MB){.pdf-download}
+Many people are **unsatisfied** with their jobs. **Four in ten people** often or always feel burnt out by their work. And **meaning still matters**. People who do work that's meaningful to them are significantly more likely to be optimistic about their work, and the future.
 
 ## Many designers are unsatisfied in 2026 {#many-designers-are-unsatisfied}
 
@@ -267,6 +270,8 @@ _The job choice exercise from our survey_{.caption}
 Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. A job that "directly does good in the world" was a lot more likely to be chosen than one that "helps businesses grow". On average, people were willing to give up part of their pay to do work that had more benefit to society. When a "does good" job paid less than a "helps businesses grow" job, people took it 46% of the time.
 
 It's pretty well established that people feel losing pay more than gaining it.<sup id="fnref-11"><a href="#fn-11">11</a></sup> In our choice experiment, we found that a 30% cut hurt about twice as much as a 30% pay raise helped. So in practice, doing good balances out a pay cut of about 20%. Its pull falls between that of a 15% and a 30% pay cut. A fair interpretation of the data is to say that <mark>people would take a pay cut of about ⅕ to ⅓ of their pay to do work that benefits society directly.</mark>
+
+![People would give up 31% of their pay for a job that directly does good in the world, far ahead of a nonprofit or charity (11%), making new products (10%), a household-name brand (10%) or an early-stage startup (10%). Willingness rises with experience, from 22% under 5 years to 42% at 20+ years.](/images/content/report-2026-pay-tradeoff.webp){.normal-width}
 
 This is encouraging albeit as fabricated survey choices with nothing at stake. When push comes to shove, real job offers carry more risk and people may not actually be willing to carry through with their good intentions. "Doing good in the world" means different things to different people, so there's wiggle room there too.
 
