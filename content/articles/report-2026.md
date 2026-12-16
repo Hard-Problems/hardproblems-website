@@ -131,13 +131,13 @@ _We can't believe we need to write this, but this is a human-written report. We 
 
 AI is burning up so much of the oxygen in the room that right now it's often hard to tell what the big picture looks like. What's actually making designers feel satisfied right now?
 
-2026 has been a heck of a year. When we asked designers what it felt like, we got some [wild responses](#my-job-feels-like): "My job in 2026 feels like an exciting rollercoaster, but I'm not always sure that I'm tall enough to ride, even though I'm fabulous at it." The changes brought on by AI are clearly disruptive to a lot of people, while others are cautiously excited about new opportunities.
+2026 has been a heck of a year. When we asked designers what it felt like, we got some [wild responses](https://www.hardproblems.com/articles/report-2026#my-job-feels-like), like: "My job in 2026 feels like an exciting rollercoaster, but I'm not always sure that I'm tall enough to ride, even though I'm fabulous at it." The changes brought on by AI are clearly disruptive to a lot of people, while others are cautiously excited about new opportunities.
 
 Many people are **unsatisfied** with their jobs. **Four in ten people** often or always feel burnt out by their work. And **meaning still matters**. People who do work that's meaningful to them are significantly more likely to be optimistic about their work, and the future.
 
 ## Many designers are unsatisfied in 2026 {#many-designers-are-unsatisfied}
 
-We designed this survey to compare against job satisfaction reporting in wider professional fields than just design and product. In a [2015 international survey of workers](https://www.gesis.org/en/issp/data-and-documentation/work-orientations/2015) in 37 countries, 18% were less than fairly satisfied with their job, compared with 42% of our respondents who are working.<sup id="fnref-1"><a href="#fn-1">1</a></sup>
+We designed this survey to compare against job satisfaction reporting in wider professional fields than just design and product. Among our respondents who are working, 42% are not very satisfied with their job, compared with 18% of workers in a [2015 international survey](https://www.gesis.org/en/issp/data-and-documentation/work-orientations/2015) spanning 37 countries.<sup id="fnref-1"><a href="#fn-1">1</a></sup>
 
 This year, we found that <mark>29% of designers and PMs who are working said they are dissatisfied with their job</mark>, and <mark>17% of designers aren't proud of anything they made this year</mark>. Those numbers seem alarmingly high to us.
 
