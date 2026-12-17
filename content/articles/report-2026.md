@@ -52,8 +52,8 @@ image: '/images/content/thumb-2026-report-v2.jpg'
 imageAlt: 'What we want from work in 2026'
 
 seoTitle: 'What we want from work in 2026 — the Hard Problems report'
-seoDescription: 'We asked designers and product managers what makes work satisfying in 2026. A third are unsatisfied, four in ten burnt out, and enjoyment matters most.'
-ogDescription: 'A third are unsatisfied, four in ten are burnt out, and enjoying the work matters most, with purpose and fair pay about equal.'
+seoDescription: "We asked designers and product managers what makes work satisfying in 2026. 42% aren't satisfied, four in ten are burnt out, and enjoyment matters most."
+ogDescription: "42% of designers and PMs aren't satisfied at work, four in ten are burnt out, and enjoying the work matters most, with purpose and fair pay about equal."
 
 canonicalUrl: ''
 
@@ -137,9 +137,9 @@ Many people are **unsatisfied** with their jobs. **Four in ten people** often or
 
 ## Many designers are unsatisfied in 2026 {#many-designers-are-unsatisfied}
 
-We designed this survey to compare against job satisfaction reporting in wider professional fields than just design and product. It uses the same seven-point scale, so the answers line up. Among our respondents who are working, 42% rated their job below "fairly satisfied" — against 18% of workers in a [2015 international survey](https://www.gesis.org/en/issp/data-and-documentation/work-orientations/2015) spanning 37 countries.<sup id="fnref-1"><a href="#fn-1">1</a></sup>
+Among working designers and product managers we surveyed, 29% are dissatisfied with their job and another 13% are neutral. <mark>That means 42% aren't satisfied.</mark> For comparison, in a [big international survey in 2015](https://www.gesis.org/en/issp/data-and-documentation/work-orientations/2015) of all kinds of workers, only 18% weren't satisfied.<sup id="fnref-1"><a href="#fn-1">1</a></sup>
 
-That 42% isn't all outright unhappiness. <mark>29% of designers and PMs who are working said they are dissatisfied with their job</mark>; the other 13% sat on the fence at "neither satisfied nor dissatisfied". <mark>17% of designers aren't proud of anything they made this year</mark>. Those numbers seem alarmingly high to us.
+And <mark>17% of designers aren't proud of anything they made this year</mark>. Those numbers seem alarmingly high to us.
 
 <div id="tabs-satisfaction"></div>
 
@@ -253,7 +253,7 @@ So according to _Ikigai_, a great job needs: work you enjoy, work that matters, 
 
 We were surprised how many junior designers and PMs felt underpaid. Especially in the tech-centric cities in the USA, high-end designers can have exorbitant salaries. A typical staff product designer at a big tech company in San Francisco makes about $500,000 a year!<sup id="fnref-10"><a href="#fn-10">10</a></sup> Yet according to our data, almost half of junior designers and PMs feel underpaid, and so does 24% of everyone else.
 
-We think people likely benchmark themselves against the peers in engineering or leadership who usually make higher salaries. Designers and PMs who aren't in San Francisco or New York City get paid a lot less, and many people don't get paid the big bucks at Google and Anthropic.
+We think people likely benchmark themselves against the peers in engineering or leadership who usually make higher salaries. Designers and PMs who aren't in San Francisco or New York City get paid a lot less, and many people don't get paid the big bucks at Google and Meta.
 
 ## Less pay for more purpose {#less-pay-for-more-purpose}
 
@@ -267,7 +267,7 @@ In one part of the survey, people were asked to pick between two jobs. The jobs 
 
 _The job choice exercise from our survey_{.caption}
 
-Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. A job that "directly does good in the world" was a lot more likely to be chosen than one that "helps businesses grow". On average, people were willing to give up part of their pay to do work that had more benefit to society. When a "does good" job paid less than a "helps businesses grow" job, people took it 46% of the time.
+Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. A job that "directly does good in the world" was a lot more likely to be chosen than one that "helps businesses grow". On average, people were willing to give up part of their pay to do work that had more benefit to society.
 
 Priced in pay, that preference is worth about **31% of salary** — the gap between a job that "directly does good in the world" and one that "helps businesses to grow". No other feature we tested came close; the next best were worth about 10%.
 
@@ -355,11 +355,11 @@ Unsurprisingly, AI is a dominant theme in 2026. It's very clear AI has thrown th
 
 AI use is lowest among visual, content and other designers (43% daily use) and in the public sector and nonprofits (47% daily use).
 
-![Most say AI makes them more productive, but a third say it reduced the quality of their work. 61% say AI lets them be more productive, 40% that it improved their skillset and 37% that it freed them up to focus. Against that, 32% say it reduced the quality of their work while 26% say it improved quality, 25% feel isolated, 22% say it has taken the fun parts of the job and 8% that it replaced them.](/images/content/report-2026-ai-productivity.png){.normal-width}
+![Most say AI makes them more productive, but a third say it reduced the quality of their work. 61% say AI lets them be more productive, 40% that it improved their skillset and 37% that it freed them up to focus. Against that, 32% say it reduced the quality of their work while 26% say it improved quality, 25% feel isolated, 22% say it has taken the fun parts of the job and 8% that it replaced them.](/images/content/report-2026-ai-productivity-v2.png){.normal-width}
 
-People are really split on whether AI is improving or reducing quality. Maybe it's doing both at the same time? In our experience that's totally possible.
+People are really split on whether AI is improving or reducing quality. About half of everyone (55%) had a view either way; among them, more said reducing than improving. Maybe it's doing both at the same time? In our experience that's totally possible.
 
-![People are split about AI's impact on quality: 41% say it is improving quality, 53% say it is reducing quality, and 6% feel it is doing both at the same time.](/images/content/report-2026-ai-quality-split.png){.normal-width}
+![People are split about AI's impact on quality. Of the 425 respondents who had a view either way, 41% say it is improving quality, 53% say it is reducing quality, and 6% feel it is doing both at the same time.](/images/content/report-2026-ai-quality-split-v2.png){.normal-width}
 
 Only a third of people who feel mostly positive about AI are burnt out, compared with more than half (55%) of those who feel mostly negative. We can't say which way this runs: burnout may make people more cautious of AI, as much as the other way round.
 
@@ -444,7 +444,7 @@ We are certainly not the only group to do a survey of technologists or designers
 ## Footnotes {#footnotes}
 
 <ol class="footnotes-list">
-<li id="fn-1">The baseline data we're using from the 2015 <a href="https://search.gesis.org/research_data/ZA6770">International Social Survey Programme</a> is over 10 years old. It's possible that other workers feel less satisfied now, with the proliferation of AI and post-Covid, but we still think the gap between this study and our survey of designers and PMs is meaningful. <a class="footnote-back" href="#fnref-1">↩</a></li>
+<li id="fn-1">The baseline data we're using from the 2015 <a href="https://search.gesis.org/research_data/ZA6770">International Social Survey Programme</a> is over 10 years old. It's possible that other workers feel less satisfied now, with the proliferation of AI and post-Covid, but we still think the gap between this study and our survey of designers and PMs is meaningful. Both surveys use the same seven-point scale, so the answers line up. Also, "aren't satisfied" means anyone who answered below "fairly satisfied", including neutral, in both surveys. <a class="footnote-back" href="#fnref-1">↩</a></li>
 
 <li id="fn-2">People who are proud of something they made are much more likely to be satisfied in their jobs. Among people who are proud of their work, 64% are satisfied. Among those who aren't proud of anything they made, 74% aren't satisfied (54% are dissatisfied). The link holds even when we account for other things that shape satisfaction, like purpose, enjoyment and fair pay, so pride is not just a stand-in for having a good job. We can't say which way it works though. Making work that you're proud of may make a job more satisfying or people in satisfying jobs may get more chances to make work they're proud of. Likely, it's a bit of both. <a class="footnote-back" href="#fnref-2">↩</a></li>
 
