@@ -96,7 +96,7 @@ tabSets:
         width: 1520
         height: 1126
       - label: 'Role'
-        image: '/images/content/report-2026-security-role.png'
+        image: '/images/content/report-2026-security-role-v2.png'
         alt: 'Founders feel the most secure at 55%. Design managers are the least, at 21%.'
         width: 2280
         height: 1770
@@ -119,7 +119,7 @@ tabSets:
         width: 2280
         height: 1638
       - label: 'By role'
-        image: '/images/content/report-2026-burnout-role.png'
+        image: '/images/content/report-2026-burnout-role-v2.png'
         alt: 'Design managers are the most burnt out at 52%. Service designers are the least, at 18%.'
         width: 2280
         height: 1809
@@ -137,9 +137,9 @@ Many people are **unsatisfied** with their jobs. **Four in ten people** often or
 
 ## Many designers are unsatisfied in 2026 {#many-designers-are-unsatisfied}
 
-We designed this survey to compare against job satisfaction reporting in wider professional fields than just design and product. Among our respondents who are working, 42% are not very satisfied with their job, compared with 18% of workers in a [2015 international survey](https://www.gesis.org/en/issp/data-and-documentation/work-orientations/2015) spanning 37 countries.<sup id="fnref-1"><a href="#fn-1">1</a></sup>
+We designed this survey to compare against job satisfaction reporting in wider professional fields than just design and product. It uses the same seven-point scale, so the answers line up. Among our respondents who are working, 42% rated their job below "fairly satisfied" — against 18% of workers in a [2015 international survey](https://www.gesis.org/en/issp/data-and-documentation/work-orientations/2015) spanning 37 countries.<sup id="fnref-1"><a href="#fn-1">1</a></sup>
 
-This year, we found that <mark>29% of designers and PMs who are working said they are dissatisfied with their job</mark>, and <mark>17% of designers aren't proud of anything they made this year</mark>. Those numbers seem alarmingly high to us.
+That 42% isn't all outright unhappiness. <mark>29% of designers and PMs who are working said they are dissatisfied with their job</mark>; the other 13% sat on the fence at "neither satisfied nor dissatisfied". <mark>17% of designers aren't proud of anything they made this year</mark>. Those numbers seem alarmingly high to us.
 
 <div id="tabs-satisfaction"></div>
 
@@ -167,7 +167,7 @@ The good news is 83% of people made something they're proud of. But that also me
 
 ## Career recommendations are thin on the ground {#dont-recommend}
 
-We asked everyone: "Would you recommend a career in [your field] to a younger friend?" A startling number (38%) said "no".
+We asked everyone: "Would you recommend a career in [your field] to a younger friend?" A startling number (39%) said "no".
 
 People working on design production itself are least likely to recommend their careers. Only about half did, consistent with [Lenny's Newsletter's](https://www.lennysnewsletter.com/p/how-tech-workers-are-feeling-in-2026) observation of whether tech workers would recommend their own field.
 
@@ -251,7 +251,7 @@ So according to _Ikigai_, a great job needs: work you enjoy, work that matters, 
 
 ### Low pay is a big factor {#low-pay-is-a-big-factor}
 
-We were surprised how many junior designers and PMs felt underpaid. Especially in the tech-centric cities in the USA, high-end designers can have exorbitant salaries. A typical staff product designer at a big tech company in San Francisco makes about $500,000 a year!<sup id="fnref-10"><a href="#fn-10">10</a></sup> Yet according to our data, almost half of junior designers and PMs feel underpaid, and so does 25% of everyone else.
+We were surprised how many junior designers and PMs felt underpaid. Especially in the tech-centric cities in the USA, high-end designers can have exorbitant salaries. A typical staff product designer at a big tech company in San Francisco makes about $500,000 a year!<sup id="fnref-10"><a href="#fn-10">10</a></sup> Yet according to our data, almost half of junior designers and PMs feel underpaid, and so does 24% of everyone else.
 
 We think people likely benchmark themselves against the peers in engineering or leadership who usually make higher salaries. Designers and PMs who aren't in San Francisco or New York City get paid a lot less, and many people don't get paid the big bucks at Google and Anthropic.
 
@@ -269,7 +269,9 @@ _The job choice exercise from our survey_{.caption}
 
 Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. A job that "directly does good in the world" was a lot more likely to be chosen than one that "helps businesses grow". On average, people were willing to give up part of their pay to do work that had more benefit to society. When a "does good" job paid less than a "helps businesses grow" job, people took it 46% of the time.
 
-It's pretty well established that people feel losing pay more than gaining it.<sup id="fnref-11"><a href="#fn-11">11</a></sup> In our choice experiment, we found that a 30% cut hurt about twice as much as a 30% pay raise helped. So in practice, doing good balances out a pay cut of about 20%. Its pull falls between that of a 15% and a 30% pay cut. A fair interpretation of the data is to say that <mark>people would take a pay cut of about ⅕ to ⅓ of their pay to do work that benefits society directly.</mark>
+Priced in pay, that preference is worth about **31% of salary** — the gap between a job that "directly does good in the world" and one that "helps businesses to grow". No other feature we tested came close; the next best were worth about 10%.
+
+That figure averages pay rises and pay cuts together, and people don't feel the two equally: losing pay stings more than gaining it.<sup id="fnref-11"><a href="#fn-11">11</a></sup> In our choice experiment a 30% cut hurt about twice as much as a 30% raise helped. Measured against cuts alone, doing good is worth a cut of about **23%** — more than 15%, less than 30%. Either way, <mark>people would give up somewhere between a quarter and a third of their pay to do work that benefits society directly.</mark>
 
 ![People would give up 31% of their pay for a job that directly does good in the world, far ahead of a nonprofit or charity (11%), making new products (10%), a household-name brand (10%) or an early-stage startup (10%). Willingness rises with experience, from 22% under 5 years to 42% at 20+ years.](/images/content/report-2026-pay-tradeoff.webp){.normal-width}
 
