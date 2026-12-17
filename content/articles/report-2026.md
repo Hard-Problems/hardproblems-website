@@ -145,7 +145,7 @@ And <mark>17% of designers aren't proud of anything they made this year</mark>. 
 
 ### People feel insecure {#people-feel-insecure}
 
-After the dot com bubble burst in the early 2000s, tech and design seemed like future-proof jobs — heck, we thought that we were inventing the future. It shouldn't surprise anyone that optimism has worn away, after mass layoffs and AI creating so much churn in the workplace.
+After the dot com bubble burst in the early 2000s, tech and design seemed like future-proof jobs — heck, we thought that we were inventing the future. It shouldn't surprise anyone that optimism has worn away after mass layoffs and AI creating so much churn in the workplace.
 
 From our study, <mark>**1 in 4 people feel very or fairly insecure**</mark> in their role. And while 35% feel secure, only **6% feel rock solid.** Other studies, like Lenny's Newsletter, [have pointed out](https://www.lennysnewsletter.com/i/195557892/how-worried-are-you-about-layoffs) similar worries about layoffs.
 
@@ -167,11 +167,11 @@ The good news is 83% of people made something they're proud of. But that also me
 
 ## Career recommendations are thin on the ground {#dont-recommend}
 
-We asked everyone: "Would you recommend a career in [your field] to a younger friend?" A startling number (39%) said "no".
+We asked everyone: "Would you recommend a career in [your field] to a younger friend?" A startling number (39%) said "no."
 
 People working on design production itself are least likely to recommend their careers. Only about half did, consistent with [Lenny's Newsletter's](https://www.lennysnewsletter.com/p/how-tech-workers-are-feeling-in-2026) observation of whether tech workers would recommend their own field.
 
-There's no clear pattern by seniority. If anything, people with under 5 years' experience are the most likely to recommend the career (69%), and those with 5–9 years the least (55%).
+There's no clear pattern by seniority. If anything, people with under 5 years' experience are the most likely to recommend the career (69%) and those with 5–9 years the least (55%).
 
 ![Many designers would not recommend their careers. Almost half of UX designers wouldn't (49%), then graphic designers at 45% and design managers at 44%. Product managers and service designers are lowest, both at 24%.](/images/content/report-2026-recommend.png){.normal-width}
 
@@ -208,7 +208,7 @@ Designers and PMs in smaller organizations were less likely to say they often or
 
 ![Freelancers and people working in small orgs are a lot less burnt out — 27% for solo workers against 43% at 1000+ people.](/images/content/report-2026-burnout-org-size.png){.normal-width}
 
-Our friends at [Design Better](https://designbetter.com/design-report) noticed the same thing in a recent survey: small companies are hiring and bigger ones are firing. So, in a team of up to 10, it's a win-win: less burnout and more open roles, assuming those teams stay less than 10 people and/or avoid the factors that contribute to burnout in 10+ orgs.
+Our friends at [Design Better](https://designbetter.com/design-report) noticed the same thing in a recent survey: small companies are hiring and bigger ones are firing. So in a team of up to 10, it's a win-win: less burnout and more open roles, assuming those teams stay less than 10 people and/or avoid the factors that contribute to burnout in 10+ orgs.
 
 As the [Design Better team says](https://designbetter.com/design-report#:~:text=Small%20companies%20play%20to%20a,design%20has%20less%20influence%20there):
 
@@ -228,15 +228,15 @@ We're curious about why service designers feel fairly positive. About half of th
 
 76% of service designers would recommend the career, as many as product managers and more than any other large role. They are also more proud of something they made this year compared to every other role, except founders.
 
-Why is that? Well, they use AI less than most roles (58% daily or more, against 67% of everyone else) and, from what we know about service design, they're more connected to users at the ground level. Presumably, similar to founders, service designers can get closer to the impact of their work on their user base. They employ a broader range of skills working directly with people too, perhaps, like design strategy, user research and stakeholder alignment, making their job more satisfying.
+Why is that? Well, they use AI less than most roles (58% daily or more, against 67% of everyone else) and, from what we know about service design, they're more connected to users at the ground level. Presumably, similar to founders, service designers can get closer to the impact of their work on their user base. They employ a broader range of skills working directly with people too, like design strategy, user research and stakeholder alignment, making their job more satisfying.
 
-But, it's not all sunshine and rainbows. Some service designers are just as insecure about their job prospects as other roles. We have a hunch about this, which we plan to explore in future research.
+But it's not all sunshine and rainbows. Some service designers are just as insecure about their job prospects as other roles. We have a hunch about this, which we plan to explore in future research.
 
 **PS:** If you're not familiar with service design, check out [this explanation](https://www.nngroup.com/articles/service-design-101/) and consider picking up Lou Downe's excellent book [_Good Services_](https://good.services/).
 
 ## Purpose makes work satisfying {#purpose-drives-satisfaction}
 
-We designed a lot of our survey to align with the concept of [_Ikigai_](https://en.wikipedia.org/wiki/Ikigai), "a reason for being". Why do we get out of bed in the morning to do what we do? Generally, there are four factors: doing what you love, being good at it, being paid for it, and doing what the world needs.
+We designed a lot of our survey to align with the concept of [_Ikigai_](https://en.wikipedia.org/wiki/Ikigai), "a reason for being." Why do we get out of bed in the morning to do what we do? Generally, there are four factors: doing what you love, being good at it, being paid for it, and doing what the world needs.
 
 The survey results supported this:
 
@@ -267,9 +267,9 @@ In one part of the survey, people were asked to pick between two jobs. The jobs 
 
 _The job choice exercise from our survey_{.caption}
 
-Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. A job that "directly does good in the world" was a lot more likely to be chosen than one that "helps businesses grow". On average, people were willing to give up part of their pay to do work that had more benefit to society.
+Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. A job that "directly does good in the world" was a lot more likely to be chosen than one that "helps businesses to grow." On average, people were willing to give up part of their pay to do work that had more benefit to society.
 
-Priced in pay, that preference is worth about **31% of salary** — the gap between a job that "directly does good in the world" and one that "helps businesses to grow". No other feature we tested came close; the next best were worth about 10%.
+Priced in pay, that preference is worth about **31% of salary** — the gap between a job that "directly does good in the world" and one that "helps businesses to grow." No other feature we tested came close; the next best were worth about 10%.
 
 That figure averages pay rises and pay cuts together, and people don't feel the two equally: losing pay stings more than gaining it.<sup id="fnref-11"><a href="#fn-11">11</a></sup> In our choice experiment a 30% cut hurt about twice as much as a 30% raise helped. Measured against cuts alone, doing good is worth a cut of about **23%** — more than 15%, less than 30%. Either way, <mark>people would give up somewhere between a quarter and a third of their pay to do work that benefits society directly.</mark>
 
@@ -324,17 +324,17 @@ Each of these personas represents about a quarter of respondents.
 
 It's not too surprising that some people are <mark>thriving</mark>. All of the changes in 2026 present opportunities for the people who are well-positioned to adapt. If you're in one of the other groups, you're probably sick of hearing from the thriving people on LinkedIn.
 
-And, it's not at all surprising that many people are <mark>struggling</mark>. Three quarters of people in this group don't expect to stay in our industry for the next 5 years. They feel burnt out and they have really low satisfaction.
+And it's not at all surprising that many people are <mark>struggling</mark>. Three quarters of people in this group don't expect to stay in our industry for the next 5 years. They feel burnt out and they have really low satisfaction.
 
 The other two groups are particularly interesting.
 
-A large number are what we're calling <mark>underpaid believers</mark>. They are frustrated by lower-than-expected pay, they're not very satisfied, and half of them are burnt out. But, they still expect to stay. This group is particularly strong in India but is seen elsewhere too.
+A large number are what we're calling <mark>underpaid believers</mark>. They are frustrated by lower-than-expected pay, they're not very satisfied, and half of them are burnt out. But they still expect to stay. This group is particularly strong in India but is seen elsewhere too.
 
 And the last group are possibly <mark>on the way out</mark> of our industry even though they feel that they're paid fairly and they're relatively satisfied. Surprisingly, the largest group of these people are mid-career, not just seniors. Things are still ok for them but they feel like it's time to move on as our industry goes through an earthquake of change.
 
 ## In 2026 my job feels like… {#my-job-feels-like}
 
-It can be difficult to know how people feel just by asking quantitative questions. So, we asked people how they felt about their careers in 2026 and got some wildly creative responses.
+It can be difficult to know how people feel just by asking quantitative questions. So we asked people how they felt about their careers in 2026 and got some wildly creative responses.
 
 People are really worried about AI taking over their jobs, AI slop reducing the quality of design, and the pressure to keep up as everything changes quickly. A decent number of people have a feeling of sinking doom. We found a few themes:
 
@@ -394,7 +394,7 @@ The big takeaways that we take from our survey data are that designers and PMs w
 
 We aren't going to tell you to embrace or shun AI, but from all of the data, AI is clearly a big factor that is shaping who is happier and who is burnt to a crisp right now. In the middle of the commotion, it's hard to know where things will land for designers and PMs.
 
-Smaller organizations might actually be better shelter in the storm. Designers and PMs at smaller companies and organizations are clearly less burnt out, and tend to be more satisfied, especially compared to people at big tech companies. And, people in nonprofits and government roles are relatively satisfied too.
+Smaller organizations might actually be better shelter in the storm. Designers and PMs at smaller companies and organizations are clearly less burnt out and tend to be more satisfied, especially compared to people at big tech companies. And people in nonprofits and government roles are relatively satisfied too.
 
 This is our first ever report (we are a fairly new nonprofit) but we hope to make this an annual report so we can compare how everyone feels next year. Hopefully there will be fewer people who are burnt out and ready to walk out the door.
 
