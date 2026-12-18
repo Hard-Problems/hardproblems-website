@@ -351,9 +351,7 @@ AI use is lowest among visual, content and other designers (43% daily use) and i
 
 ![Most say AI makes them more productive, but a third say it reduced the quality of their work. 61% say AI lets them be more productive, 40% that it improved their skillset and 37% that it freed them up to focus. Against that, 32% say it reduced the quality of their work while 26% say it improved quality, 25% feel isolated, 22% say it has taken the fun parts of the job and 8% that it replaced them.](/images/content/report-2026-ai-productivity-v2.png){.normal-width}
 
-People are really split on whether AI is improving or reducing quality. About half of everyone (55%) had a view either way; among them, more said reducing than improving. Maybe it's doing both at the same time? In our experience that's totally possible.
-
-![People are split about AI's impact on quality. Of the 425 respondents who had a view either way, 41% say it is improving quality, 53% say it is reducing quality, and 6% feel it is doing both at the same time.](/images/content/report-2026-ai-quality-split-v2.png){.normal-width}
+People are split on whether AI is improving or reducing quality: 32% say it has reduced the quality of their work and 26% say it has improved it. A few say both, and in our experience that's totally possible.
 
 Only a third of people who feel mostly positive about AI are burnt out, compared with more than half (55%) of those who feel mostly negative. We can't say which way this runs: burnout may make people more cautious of AI, as much as the other way round.
 
