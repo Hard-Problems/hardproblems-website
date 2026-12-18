@@ -63,8 +63,8 @@ tabSets:
   - slot: 'tabs-satisfaction'
     tabs:
       - label: 'Overview'
-        image: '/images/content/report-2026-satisfaction-overview.png'
-        alt: '1 in 3 of us are unsatisfied with work in 2026. 29% said they were fairly, very or completely dissatisfied; another 13% were neutral.'
+        image: '/images/content/report-2026-satisfaction-overview-v2.png'
+        alt: '42% of designers and PMs are unsatisfied with work in 2026. 29% said they were fairly, very or completely dissatisfied; another 13% were neutral.'
         width: 2280
         height: 1677
       - label: 'Sector'
@@ -253,7 +253,7 @@ We think people likely benchmark themselves against the peers in engineering or 
 
 ## Less pay for more purpose {#less-pay-for-more-purpose}
 
-We found strong evidence that people would sacrifice some pay for a job with more purpose (at least in theory).
+We found strong evidence that people would trade some pay for a job with more purpose (at least in theory).
 
 In one part of the survey, people were asked to pick between two jobs. The jobs differed in pay, mission, the type of organization, the brand, and the work. Because the combinations were mixed at random, we can see how much each factor changed what people picked.
 
@@ -263,15 +263,13 @@ In one part of the survey, people were asked to pick between two jobs. The jobs 
 
 _The job choice exercise from our survey_{.caption}
 
-Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. People chose a job that "directly does good in the world" nearly half the time (46%) even when it paid less than one that "helps businesses grow."
+Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. People still chose a job that "directly does good in the world" nearly half the time (46%), even when it paid less than one that "helps businesses grow."
 
-Priced in pay, that preference is worth about **31% of salary** — the gap between a job that "directly does good in the world" and one that "helps businesses to grow." No other feature we tested came close; the next best were worth about 10%.
+It's pretty well established that people feel losing pay more than gaining it.<sup id="fnref-11"><a href="#fn-11">11</a></sup> In our choice experiment, we found that a 30% pay cut hurt about twice as much as a 30% pay raise helped. So we measured purpose against pay cuts. Doing good outweighed a 15% pay cut but not a 30% cut. A fair interpretation is that, on average, <mark>people would take a pay cut of about 22% to do work that directly benefits society.</mark> No other feature we tested came close.
 
-It's pretty well established that people feel losing pay more than gaining it.<sup id="fnref-11"><a href="#fn-11">11</a></sup> In our choice experiment, we found that a 30% cut hurt about twice as much as a 30% pay raise helped. A fair interpretation is that <mark>people would take a pay cut of about a fifth to do work that directly benefits society.</mark>
+![Doing good is worth about a 22% pay cut. People would take a pay cut for a job that directly does good in the world (22%), far ahead of a nonprofit or charity (9%), making new products (8%), an early-stage startup (8%), a household brand like Google (8%) or some benefit to society (6%). Willingness rises with experience, from 22% under 5 years to 42% at 20+ years.](/images/content/report-2026-pay-tradeoff-v2.webp){.normal-width}
 
-![People would give up 31% of their pay for a job that directly does good in the world, far ahead of a nonprofit or charity (11%), making new products (10%), a household-name brand (10%) or an early-stage startup (10%). Willingness rises with experience, from 22% under 5 years to 42% at 20+ years.](/images/content/report-2026-pay-tradeoff.webp){.normal-width}
-
-This is encouraging albeit as fabricated survey choices with nothing at stake. When push comes to shove, real job offers carry more risk and people may not actually be willing to carry through with their good intentions. "Doing good in the world" means different things to different people, so there's wiggle room there too.
+This is encouraging, but let's keep in mind that these were hypothetical choices with nothing at stake. When push comes to shove, real job offers carry more risk and people may not actually be willing to carry through with their good intentions. "Doing good in the world" means different things to different people, so there's wiggle room there too.
 
 ## Purpose matters {#purpose-matters}
 
@@ -285,7 +283,7 @@ People who have jobs with purpose are significantly more enthusiastic, less burn
 
 We were surprised at first by how many respondents, 69%, said their work benefits society. But that turns out to be fairly typical: in the 2015 International Social Survey Programme, 75% of workers across 37 countries said their job was useful to society, including 69% in Great Britain and 80% in the US.
 
-The power of purpose over pay warrants more study.
+Purpose doesn't beat pay, but it comes closer than anything else we tested. How people weigh the two warrants more study.
 
 ## What people prioritize changes with experience {#what-are-we-prioritizing}
 
@@ -386,7 +384,7 @@ Everyone named below was named by someone who took the survey, with the reason t
 
 We already wrote a lot, so we'll keep this conclusion short and sweet. 2026 is ending, but the ground under our feet is unlikely to stop shifting in the coming year.
 
-The big takeaways that we take from our survey data are that designers and PMs with more purpose in their work are likely to be more resilient to change and that people (a bit surprisingly!) are willing to give up some cash compensation to work on projects that have more purpose.
+Our two big takeaways: designers and PMs who find purpose in their work are more satisfied, less burnt out and less likely to leave, which may make them more resilient to change. And, a bit surprisingly, people say they would give up some pay, on average, to work on projects that have more purpose.
 
 We aren't going to tell you to embrace or shun AI, but from all of the data, AI is clearly a big factor that is shaping who is happier and who is burnt to a crisp right now. In the middle of the commotion, it's hard to know where things will land for designers and PMs.
 
