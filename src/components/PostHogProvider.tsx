@@ -247,6 +247,24 @@ if (typeof window !== 'undefined') {
         return event;
       }
     });
+    // Timezone, as a privacy-preserving stand-in for geography. IPs are
+    // anonymised on this project, so GeoIP is unavailable and the only
+    // location-ish signal we otherwise have is browser language — which is a
+    // setting people rarely change when they move, and reads `en-US` the
+    // world over. The IANA zone ("Europe/London") is coarse, is already
+    // readable by any script on the page, and identifies nobody, so it costs
+    // nothing against the cookieless posture above.
+    //
+    // Registered as a super property, so it rides along on every event from
+    // this page load onward rather than needing to be added per capture.
+    try {
+      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (timezone) posthog.register({ timezone });
+    } catch {
+      // Intl can be absent or locked down in hardened browsers. No timezone
+      // is a missing dimension, not a broken page.
+    }
+
     posthogInitialised = true;
   }
 }

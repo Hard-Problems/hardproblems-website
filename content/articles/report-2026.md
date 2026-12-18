@@ -125,10 +125,6 @@ tabSets:
         height: 1809
 ---
 
-_We can't believe we need to write this, but this is a human-written report. We used AI in the analysis and for a little bit of light editing, but the words you're reading now were written by our team._{.report-note}
-
-![](/images/squiggle.png){.article-divider aria-hidden="true"}
-
 AI is burning up so much of the oxygen in the room that right now it's often hard to tell what the big picture looks like. What's actually making designers feel satisfied right now?
 
 2026 has been a heck of a year. When we asked designers what it felt like, we got some [wild responses](https://www.hardproblems.com/articles/report-2026#my-job-feels-like), like: "My job in 2026 feels like an exciting rollercoaster, but I'm not always sure that I'm tall enough to ride, even though I'm fabulous at it." The changes brought on by AI are clearly disruptive to a lot of people, while others are cautiously excited about new opportunities.
@@ -257,7 +253,7 @@ We think people likely benchmark themselves against the peers in engineering or 
 
 ## Less pay for more purpose {#less-pay-for-more-purpose}
 
-We found very strong evidence that people are willing to sacrifice pay for a job with more purpose (at least in theory).
+We found strong evidence that people would sacrifice some pay for a job with more purpose (at least in theory).
 
 In one part of the survey, people were asked to pick between two jobs. The jobs differed in pay, mission, the type of organization, the brand, and the work. Because the combinations were mixed at random, we can see how much each factor changed what people picked.
 
@@ -267,11 +263,11 @@ In one part of the survey, people were asked to pick between two jobs. The jobs 
 
 _The job choice exercise from our survey_{.caption}
 
-Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. A job that "directly does good in the world" was a lot more likely to be chosen than one that "helps businesses to grow." On average, people were willing to give up part of their pay to do work that had more benefit to society.
+Pay mattered most, which isn't surprising. Mission came second, well ahead of everything else. People chose a job that "directly does good in the world" nearly half the time (46%) even when it paid less than one that "helps businesses grow."
 
 Priced in pay, that preference is worth about **31% of salary** — the gap between a job that "directly does good in the world" and one that "helps businesses to grow." No other feature we tested came close; the next best were worth about 10%.
 
-That figure averages pay rises and pay cuts together, and people don't feel the two equally: losing pay stings more than gaining it.<sup id="fnref-11"><a href="#fn-11">11</a></sup> In our choice experiment a 30% cut hurt about twice as much as a 30% raise helped. Measured against cuts alone, doing good is worth a cut of about **23%** — more than 15%, less than 30%. Either way, <mark>people would give up somewhere between a quarter and a third of their pay to do work that benefits society directly.</mark>
+It's pretty well established that people feel losing pay more than gaining it.<sup id="fnref-11"><a href="#fn-11">11</a></sup> In our choice experiment, we found that a 30% cut hurt about twice as much as a 30% pay raise helped. A fair interpretation is that <mark>people would take a pay cut of about a fifth to do work that directly benefits society.</mark>
 
 ![People would give up 31% of their pay for a job that directly does good in the world, far ahead of a nonprofit or charity (11%), making new products (10%), a household-name brand (10%) or an early-stage startup (10%). Willingness rises with experience, from 22% under 5 years to 42% at 20+ years.](/images/content/report-2026-pay-tradeoff.webp){.normal-width}
 
