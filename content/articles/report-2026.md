@@ -135,7 +135,7 @@ Many people are **unsatisfied** with their jobs. **Four in ten people** often or
 
 Among working designers and product managers we surveyed, 29% are dissatisfied with their job and another 13% are neutral. <mark>That means 42% aren't satisfied.</mark> For comparison, in a [big international survey in 2015](https://www.gesis.org/en/issp/data-and-documentation/work-orientations/2015) of all kinds of workers, only 18% weren't satisfied.<sup id="fnref-1"><a href="#fn-1">1</a></sup>
 
-And <mark>17% of designers aren't proud of anything they made this year</mark>. Those numbers seem alarmingly high to us.
+And <mark>17% aren't proud of anything they made this year</mark>. Those numbers seem alarmingly high to us.
 
 <div id="tabs-satisfaction"></div>
 
@@ -149,7 +149,7 @@ We surveyed across role, sector, and region, with differing results on insecurit
 
 - **Role:** Design managers are by far the least secure, while founders reported feeling the most secure.
 - **Sector:** People who work in government or charities feel more secure than people who work in an agency, are employed at a company, or self-employed.
-- **Region:** Respondents in India feel less secure (27% vs 41% in the US), but most of that gap is about seniority: 77% of them have under 10 years' experience, against 17% in the US.
+- **Region:** Only 27% of respondents in India feel secure, against 41% in the US, but most of that gap is about seniority: 77% of them have under 10 years' experience, against 17% in the US.
 
 <div id="tabs-security"></div>
 
@@ -157,7 +157,7 @@ We surveyed across role, sector, and region, with differing results on insecurit
 
 While there are a lot of factors that make people satisfied at work, we also asked designers and PMs if they were proud of something that they made in 2026. Shipping good work that makes our users happy can be really satisfying. Our data shows a strong correlation<sup id="fnref-2"><a href="#fn-2">2</a></sup> between people who are proud of their work and people who are very satisfied. Our data also shows that people who were not proud of something they made in 2026 are much more likely to be burnt out<sup id="fnref-3"><a href="#fn-3">3</a></sup> and twice as likely to leave the industry in the next 5 years.
 
-The good news is 83% of people made something they're proud of. But that also means that 1 in 6 of people<sup id="fnref-4"><a href="#fn-4">4</a></sup> aren't proud of anything they made this entire year! If you narrow it down by role, almost a third of UX designers and a quarter of content designers (4 out of 16) weren't proud of anything they made all year. That's distressing.
+The good news is 83% of people made something they're proud of. But that also means that 1 in 6 people<sup id="fnref-4"><a href="#fn-4">4</a></sup> aren't proud of anything they made this entire year! If you narrow it down by role, almost a third of UX designers and a quarter of content designers (4 out of 16) weren't proud of anything they made all year. That's distressing.
 
 ![30% of UX designers aren't proud of a thing they made in 2026, against an average of 17%.](/images/content/report-2026-proud.png){.normal-width}
 
@@ -384,7 +384,7 @@ We already wrote a lot, so we'll keep this conclusion short and sweet. 2026 is e
 
 Our two big takeaways: designers and PMs who find purpose in their work are more satisfied, less burnt out and less likely to leave, which may make them more resilient to change. And, a bit surprisingly, people say they would give up some pay, on average, to work on projects that have more purpose.
 
-We aren't going to tell you to embrace or shun AI, but from all of the data, AI is clearly a big factor that is shaping who is happier and who is burnt to a crisp right now. In the middle of the commotion, it's hard to know where things will land for designers and PMs.
+We aren't going to tell you to embrace or shun AI, but how people feel about AI is closely tied to who is happier and who is burnt to a crisp right now. In the middle of the commotion, it's hard to know where things will land for designers and PMs.
 
 Smaller organizations might actually be better shelter in the storm. Designers and PMs at smaller companies and organizations are clearly less burnt out and tend to be more satisfied, especially compared to people at big tech companies. And people in nonprofits and government roles are relatively satisfied too.
 
@@ -436,7 +436,7 @@ We are certainly not the only group to do a survey of technologists or designers
 ## Footnotes {#footnotes}
 
 <ol class="footnotes-list">
-<li id="fn-1">The baseline data we're using from the 2015 <a href="https://search.gesis.org/research_data/ZA6770">International Social Survey Programme</a> is over 10 years old. It's possible that other workers feel less satisfied now, with the proliferation of AI and post-Covid, but we still think the gap between this study and our survey of designers and PMs is meaningful. Both surveys use the same seven-point scale, so the answers line up. Also, "aren't satisfied" means anyone who answered below "fairly satisfied", including neutral, in both surveys. <a class="footnote-back" href="#fnref-1">↩</a></li>
+<li id="fn-1">The baseline data comes from the 2015 <a href="https://search.gesis.org/research_data/ZA6770">International Social Survey Programme</a>, which is over 10 years old. Other workers may feel less satisfied now, after Covid and with the spread of AI. The samples also differ: the 2015 survey used random samples of workers in each country, while ours is opt-in, recruited through our newsletter and shares, so some of the gap may reflect who chose to take part. Even so, we think the gap is big enough to be meaningful. Both surveys use the same seven-point scale, and in both, "aren't satisfied" means anyone who answered below "fairly satisfied", including neutral. <a class="footnote-back" href="#fnref-1">↩</a></li>
 
 <li id="fn-2">People who are proud of something they made are much more likely to be satisfied in their jobs. Among people who are proud of their work, 64% are satisfied. Among those who aren't proud of anything they made, 74% aren't satisfied (54% are dissatisfied). The link holds even when we account for other things that shape satisfaction, like purpose, enjoyment and fair pay, so pride is not just a stand-in for having a good job. We can't say which way it works though. Making work that you're proud of may make a job more satisfying or people in satisfying jobs may get more chances to make work they're proud of. Likely, it's a bit of both. <a class="footnote-back" href="#fnref-2">↩</a></li>
 
